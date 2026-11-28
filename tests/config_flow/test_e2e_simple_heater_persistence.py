@@ -763,9 +763,7 @@ class TestSimpleHeaterLegacyTolerancesPersistence:
         assert CONF_COOL_TOLERANCE not in config_entry.data
 
         # Step 4: Open options flow
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         options_flow = OptionsFlowHandler(config_entry)
         options_flow.hass = hass

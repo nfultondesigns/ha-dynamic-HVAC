@@ -10,9 +10,7 @@ from custom_components.dynamic_thermostat.const import CONF_SENSOR
 from custom_components.dynamic_thermostat.managers.environment_manager import (
     EnvironmentManager,
 )
-from custom_components.dynamic_thermostat.managers.preset_manager import (
-    PresetManager,
-)
+from custom_components.dynamic_thermostat.managers.preset_manager import PresetManager
 from custom_components.dynamic_thermostat.preset_env.preset_env import PresetEnv
 
 

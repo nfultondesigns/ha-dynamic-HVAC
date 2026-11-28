@@ -5,9 +5,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dynamic_thermostat.config_flow import (
-    DynamicThermostatConfigFlow,
-)
+from custom_components.dynamic_thermostat.config_flow import DynamicThermostatConfigFlow
 from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_HEATER,

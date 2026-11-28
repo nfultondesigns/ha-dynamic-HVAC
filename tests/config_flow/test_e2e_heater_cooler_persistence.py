@@ -1191,9 +1191,7 @@ class TestHeaterCoolerModeSpecificTolerancesPersistence:
         assert config_entry.data[CONF_HOT_TOLERANCE] == 0.5
 
         # Step 4: Open options flow
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         options_flow = OptionsFlowHandler(config_entry)
         options_flow.hass = hass

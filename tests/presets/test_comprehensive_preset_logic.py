@@ -20,13 +20,9 @@ async def test_comprehensive_preset_logic():
         from homeassistant.config_entries import ConfigEntry
         from homeassistant.const import CONF_NAME
 
-        from custom_components.dynamic_thermostat.config_flow import (
-            ConfigFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
         from custom_components.dynamic_thermostat.const import SYSTEM_TYPE_AC_ONLY
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         # Test 1: Config Flow - No presets selected
         print("\n📋 Test 1: Config Flow - No presets selected")

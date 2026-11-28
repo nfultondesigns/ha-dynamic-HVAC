@@ -17,21 +17,15 @@ from custom_components.dynamic_thermostat.hvac_device.climate_child import (
     acquire_climate_child,
 )
 from custom_components.dynamic_thermostat.hvac_device.fan_device import FanDevice
-from custom_components.dynamic_thermostat.hvac_device.fan_speed import (
-    FanSpeedControl,
-)
+from custom_components.dynamic_thermostat.hvac_device.fan_speed import FanSpeedControl
 from custom_components.dynamic_thermostat.managers.environment_manager import (
     EnvironmentManager,
 )
-from custom_components.dynamic_thermostat.managers.feature_manager import (
-    FeatureManager,
-)
+from custom_components.dynamic_thermostat.managers.feature_manager import FeatureManager
 from custom_components.dynamic_thermostat.managers.hvac_power_manager import (
     HvacPowerManager,
 )
-from custom_components.dynamic_thermostat.managers.opening_manager import (
-    OpeningManager,
-)
+from custom_components.dynamic_thermostat.managers.opening_manager import OpeningManager
 from tests import common
 
 

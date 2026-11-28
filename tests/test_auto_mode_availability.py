@@ -14,9 +14,7 @@ from custom_components.dynamic_thermostat.const import (
     CONF_HUMIDITY_SENSOR,
     CONF_SENSOR,
 )
-from custom_components.dynamic_thermostat.managers.feature_manager import (
-    FeatureManager,
-)
+from custom_components.dynamic_thermostat.managers.feature_manager import FeatureManager
 
 
 def _make_feature_manager(config: dict) -> FeatureManager:

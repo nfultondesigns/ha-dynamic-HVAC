@@ -235,9 +235,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: name field is omitted in options flow
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         # Create a mock config entry
         config_entry = Mock()
@@ -269,9 +267,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Options flow pre-fills runtime tuning parameters from existing config
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         config_entry = Mock()
         config_entry.data = {
@@ -324,9 +320,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: All existing config fields are preserved when updating runtime parameters
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         config_entry = Mock()
         config_entry.data = {
@@ -364,9 +358,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: System type is preserved in the config entry (not editable in options flow)
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         config_entry = Mock()
         config_entry.data = {
@@ -403,9 +395,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Flow completes without error - all steps navigate successfully
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         config_entry = Mock()
         config_entry.data = {
@@ -432,9 +422,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Updated runtime tuning parameters are collected correctly
         """
-        from custom_components.dynamic_thermostat.options_flow import (
-            OptionsFlowHandler,
-        )
+        from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
         config_entry = Mock()
         config_entry.data = {
