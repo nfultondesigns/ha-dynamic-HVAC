@@ -238,7 +238,7 @@ homeassistant:
   container_name: dual_thermostat_homeassistant
   volumes:
     - ./config:/config:rw
-    - ./custom_components/dual_smart_thermostat:/config/custom_components/dual_smart_thermostat:ro
+    - ./custom_components/dynamic_thermostat:/config/custom_components/dynamic_thermostat:ro
   ports:
     - "8123:8123"
   environment:
@@ -456,7 +456,7 @@ jobs:
 ## File Structure
 
 ```
-dual_smart_thermostat/
+dynamic_thermostat/
 ├── Dockerfile.dev              # Development Docker image
 ├── docker-compose.yml          # Docker Compose configuration
 ├── .dockerignore              # Files excluded from Docker builds
@@ -499,7 +499,6 @@ production thermostats on that instance. Use `dst_test_*` entries for testing.
 - [Home Assistant Developer Docs](https://developers.home-assistant.io/)
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
 - [pytest Documentation](https://docs.pytest.org/)
-- [Project CLAUDE.md](./CLAUDE.md) - Development guidelines
 
 ## Getting Help
 

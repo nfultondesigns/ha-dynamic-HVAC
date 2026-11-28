@@ -3,7 +3,7 @@
 https://github.com/swingerman/ha-dual-smart-thermostat/issues/506
 
 User's exact configuration from issue:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     unique_id: thermostat woonkamer achter
     name: Thermostat woonkamer achter
     heater: input_boolean.heater_living_room_back
@@ -30,7 +30,7 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DEFAULT_TOLERANCE, DOMAIN
+from custom_components.dynamic_thermostat.const import DEFAULT_TOLERANCE, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 

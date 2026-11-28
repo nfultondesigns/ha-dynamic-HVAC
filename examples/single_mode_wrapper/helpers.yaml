@@ -1,6 +1,6 @@
 # Helper entities for Single-Mode Thermostat Wrapper
 #
-# These helpers are used by the dual smart thermostat and automation.
+# These helpers are used by the dynamic thermostat and automation.
 # Add these to your configuration.yaml
 
 # Input Booleans - Act as dummy switches for the dual thermostat

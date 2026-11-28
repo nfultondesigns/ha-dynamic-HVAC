@@ -6,14 +6,14 @@ from homeassistant.const import CONF_NAME
 import pytest
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.climate import PLATFORM_SCHEMA
-from custom_components.dual_smart_thermostat.climate_roles import (
+from custom_components.dynamic_thermostat.climate import PLATFORM_SCHEMA
+from custom_components.dynamic_thermostat.climate_roles import (
     applicable_offset_keys,
     normalize_climate_roles,
     setpoint_unsupported,
 )
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import CONF_HEATER, CONF_SENSOR
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import CONF_HEATER, CONF_SENSOR
 
 
 @pytest.fixture
@@ -42,7 +42,7 @@ class TestConfigFlowValidation:
         }
 
         with patch(
-            "custom_components.dual_smart_thermostat.config_flow.validate_config_with_models"
+            "custom_components.dynamic_thermostat.config_flow.validate_config_with_models"
         ) as mock_validate:
             mock_validate.return_value = True
 
@@ -66,10 +66,10 @@ class TestConfigFlowValidation:
         }
 
         with patch(
-            "custom_components.dual_smart_thermostat.config_flow.validate_config_with_models"
+            "custom_components.dynamic_thermostat.config_flow.validate_config_with_models"
         ) as mock_validate:
             with patch(
-                "custom_components.dual_smart_thermostat.config_flow._LOGGER"
+                "custom_components.dynamic_thermostat.config_flow._LOGGER"
             ) as mock_logger:
                 mock_validate.return_value = False
 
@@ -94,7 +94,7 @@ class TestConfigFlowValidation:
         }
 
         with patch(
-            "custom_components.dual_smart_thermostat.config_flow.validate_config_with_models"
+            "custom_components.dynamic_thermostat.config_flow.validate_config_with_models"
         ) as mock_validate:
             mock_validate.return_value = True
 
@@ -111,7 +111,7 @@ class TestOptionsFlowValidation:
     async def test_options_flow_validates_config(self):
         """Test that options flow validation is called when needed."""
         # Simple test to verify validate_config_with_models can be called
-        from custom_components.dual_smart_thermostat.config_validation import (
+        from custom_components.dynamic_thermostat.config_validation import (
             validate_config_with_models,
         )
 
@@ -142,7 +142,7 @@ class TestOptionsFlowValidation:
 def test_platform_schema_rejects_climate_where_roles_cannot_be_climate(extra) -> None:
     """YAML fails validation, with a clear message, instead of crashing at setup."""
     config = {
-        "platform": "dual_smart_thermostat",
+        "platform": "dynamic_thermostat",
         "name": "t",
         "target_sensor": "sensor.t",
         **extra,
@@ -155,7 +155,7 @@ def test_platform_schema_accepts_a_climate_heat_pump() -> None:
     """A climate heat pump is supported (only setpoint style is not)."""
     PLATFORM_SCHEMA(
         {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": "t",
             "target_sensor": "sensor.t",
             "heater": "climate.hp",
@@ -168,7 +168,7 @@ def test_platform_schema_accepts_climate_cooler() -> None:
     """Supported roles still validate."""
     PLATFORM_SCHEMA(
         {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": "t",
             "target_sensor": "sensor.t",
             "heater": "switch.heater",
@@ -179,7 +179,7 @@ def test_platform_schema_accepts_climate_cooler() -> None:
 
 def _yaml(**extra):
     return {
-        "platform": "dual_smart_thermostat",
+        "platform": "dynamic_thermostat",
         "name": "t",
         "target_sensor": "sensor.t",
         "heater": "switch.h",
@@ -369,14 +369,14 @@ def test_target_sensor_required_without_climate_role() -> None:
     """Without a climate role there is no other temperature source."""
     with pytest.raises(vol.Invalid, match="target_sensor"):
         PLATFORM_SCHEMA(
-            {"platform": "dual_smart_thermostat", "name": "t", "heater": "switch.h"}
+            {"platform": "dynamic_thermostat", "name": "t", "heater": "switch.h"}
         )
 
 
 def test_target_sensor_optional_with_climate_role() -> None:
     """Normalised at setup, not at validation."""
     cfg = PLATFORM_SCHEMA(
-        {"platform": "dual_smart_thermostat", "name": "t", "heater": "climate.ac"}
+        {"platform": "dynamic_thermostat", "name": "t", "heater": "climate.ac"}
     )
     assert "target_sensor" not in cfg
 
@@ -397,7 +397,7 @@ def test_setpoint_heat_cool_error_names_the_target_limits() -> None:
 
 def test_models_accept_a_config_without_sensor_when_a_climate_is_a_role() -> None:
     """A flow-created entry may omit target_sensor: the climate's own is used."""
-    from custom_components.dual_smart_thermostat.config_validation import (
+    from custom_components.dynamic_thermostat.config_validation import (
         validate_config_with_models,
     )
 
@@ -481,7 +481,7 @@ def test_tools_validator_agrees_with_yaml_validation(config) -> None:
     tool_valid, _, _ = module.ConfigValidator().validate_config(dict(config))
 
     try:
-        PLATFORM_SCHEMA({"platform": "dual_smart_thermostat", "name": "t", **config})
+        PLATFORM_SCHEMA({"platform": "dynamic_thermostat", "name": "t", **config})
         yaml_valid = True
     except vol.Invalid:
         yaml_valid = False
@@ -494,7 +494,7 @@ def test_a_climate_only_option_error_is_one_clean_line(hass) -> None:
     from homeassistant.config import format_schema_error
 
     config = {
-        "platform": "dual_smart_thermostat",
+        "platform": "dynamic_thermostat",
         "name": "t",
         "heater": "switch.heater",
         "target_sensor": "sensor.t",

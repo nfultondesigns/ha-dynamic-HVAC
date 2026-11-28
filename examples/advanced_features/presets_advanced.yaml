@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#presets
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Smart Thermostat"
 
     heater: switch.heater
@@ -87,7 +87,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Heater with Presets"
 #     heater: switch.heater
 #     target_sensor: sensor.temperature
@@ -106,7 +106,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Floor Heat with Preset Limits"
 #     heater: switch.floor_heater
 #     target_sensor: sensor.room_temperature
@@ -139,7 +139,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Auto-Preset Thermostat"
 #     heater: switch.heater
 #     cooler: switch.cooler
@@ -303,7 +303,7 @@ climate:
 #
 # # Then use template in climate config:
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Dynamic Preset Thermostat"
 #     heater: switch.heater
 #     cooler: switch.cooler

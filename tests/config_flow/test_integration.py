@@ -25,7 +25,7 @@ from homeassistant.data_entry_flow import FlowResult
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     ATTR_CLOSING_TIMEOUT,
     ATTR_OPENING_TIMEOUT,
     CONF_COOLER,
@@ -38,7 +38,7 @@ from custom_components.dual_smart_thermostat.const import (
     DOMAIN,
     SYSTEM_TYPE_HEATER_COOLER,
 )
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 # =============================================================================
 # FIXTURES
@@ -242,7 +242,7 @@ async def test_options_flow_with_real_config_entry(hass):
     entry.add_to_hass(hass)
 
     # Open the options flow using the correct Home Assistant API
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     flow = OptionsFlowHandler(entry)
     flow.hass = hass
@@ -295,7 +295,7 @@ async def test_options_flow_with_real_config_entry(hass):
 @pytest.mark.asyncio
 async def test_config_flow_does_not_save_transient_flags(hass):
     """Test that ConfigFlow strips transient flags before saving."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass

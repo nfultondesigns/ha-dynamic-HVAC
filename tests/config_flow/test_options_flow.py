@@ -19,7 +19,7 @@ from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     ATTR_OPENING_TIMEOUT,
     CONF_AUTO_OUTSIDE_DELTA_BOOST,
     CONF_COLD_TOLERANCE,
@@ -52,7 +52,7 @@ from custom_components.dual_smart_thermostat.const import (
     SYSTEM_TYPE_HEATER_COOLER,
     SYSTEM_TYPE_SIMPLE_HEATER,
 )
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 # ============================================================================
 # FIXTURES

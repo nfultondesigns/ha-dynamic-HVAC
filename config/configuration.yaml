@@ -150,7 +150,7 @@ switch:
             entity_id: input_boolean.window_open
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Heat Cool Room
     unique_id: heat_cool_room
     heater: switch.heater
@@ -177,7 +177,7 @@ climate:
     away_temp: 16
     precision: 0.1
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Heat Room
   #   unique_id: heat_room
   #   heater: switch.heater
@@ -199,7 +199,7 @@ climate:
   #   away_temp: 16
   #   precision: 0.1
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Cool Room
   #   unique_id: cool_room
   #   heater: switch.cooler
@@ -218,7 +218,7 @@ climate:
   #   away_temp: 16
   #   precision: 0.1
 
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Edge Case 245
     unique_id: edge_case_245
     heater: switch.heater
@@ -232,7 +232,7 @@ climate:
     precision: 0.1
     target_temp_step: 0.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 80
   #   unique_id: edge_case_80
   #   heater: switch.heater
@@ -247,7 +247,7 @@ climate:
   #     target_temp_low: 0
   #     target_temp_high: 50
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 150
   #   unique_id: edge_case_150
   #   heater: switch.heater
@@ -260,7 +260,7 @@ climate:
   #   cold_tolerance: 1.0
   #   hot_tolerance: 1.0
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 155
   #   unique_id: edge_case_155
   #   heater: switch.heater
@@ -280,7 +280,7 @@ climate:
   #   target_temp_step: 0.5
   #   initial_hvac_mode: off
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 167
   #   unique_id: edge_case_167
   #   heater: switch.heater
@@ -293,7 +293,7 @@ climate:
   #   hot_tolerance: 0.3
   #   precision: 1.0
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 175
   #   unique_id: edge_case_175
   #   heater: switch.heater
@@ -309,7 +309,7 @@ climate:
   #   target_temp_high: 20.5
   #   target_temp_low: 19.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 178
   #   unique_id: edge_case_178
   #   heater: switch.heater
@@ -339,7 +339,7 @@ climate:
   #     target_temp_low: 19
   #     target_temp_high: 21.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 184
   #   unique_id: edge_case_184
   #   heater: switch.heater
@@ -363,7 +363,7 @@ climate:
   #   precision: 0.1
   #   target_temp_step: 0.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 181
   #   unique_id: edge_case_181
   #   heater: switch.heater
@@ -383,7 +383,7 @@ climate:
   #   cold_tolerance: 0.3
   #   hot_tolerance: 0.3
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 239
   #   unique_id: edge_case_239
   #   heater: switch.heater
@@ -417,7 +417,7 @@ climate:
   #     target_temp_low: 26.5
   #     target_temp_high: 28.0
 
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Edge Case 266
     unique_id: edge_case_266
     heater: switch.heater
@@ -435,7 +435,7 @@ climate:
     precision: 0.1
     target_temp_step: 0.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 210
   #   unique_id: edge_case_210
   #   heater: switch.heater
@@ -460,7 +460,7 @@ climate:
   #   precision: 0.1
   #   target_temp_step: 0.5
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Edge Case 241
   #   unique_id: edge_case_241
   #   heater: switch.heater
@@ -484,7 +484,7 @@ climate:
   #     target_temp_high: 28
 
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Dual Humidity
   #   unique_id: dual_humidity
   #   heater: switch.heater
@@ -510,7 +510,7 @@ climate:
   #     target_temp_low: 18
   #     humidity: 60
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: Dual Heat Pump
   #   unique_id: dual_heat_pump
   #   heater: switch.heater
@@ -526,7 +526,7 @@ climate:
   #   hot_tolerance: 0.3
 
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: AUX Heat Room
   #   unique_id: aux_heat_room
   #   heater: switch.heater
@@ -542,7 +542,7 @@ climate:
   #   anti_freeze:
   #     temperature: 10
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: FAN Cool Room
   #   unique_id: fan_cool_room
   #   heater: switch.heater
@@ -554,7 +554,7 @@ climate:
   #   min_temp: 18
   #   max_temp: 25
 
-  # - platform: dual_smart_thermostat
+  # - platform: dynamic_thermostat
   #   name: FAN Only Room
   #   unique_id: fan_only_room
   #   heater: switch.fan
@@ -587,9 +587,9 @@ climate:
 logger:
   default: info
   logs:
-    custom_components.dual_smart_thermostat: debug
-    custom_components.dual_smart_thermostat.feature_steps.fan: debug
-    custom_components.dual_smart_thermostat.schemas: debug
-    custom_components.dual_smart_thermostat.options_flow: debug
+    custom_components.dynamic_thermostat: debug
+    custom_components.dynamic_thermostat.feature_steps.fan: debug
+    custom_components.dynamic_thermostat.schemas: debug
+    custom_components.dynamic_thermostat.options_flow: debug
 
 # debugpy:

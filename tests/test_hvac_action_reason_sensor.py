@@ -9,22 +9,22 @@ from homeassistant.helpers.entity import EntityCategory
 import pytest
 from pytest_homeassistant.common import mock_restore_cache
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     SET_HVAC_ACTION_REASON_SENSOR_SIGNAL,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason import (
     HVACActionReason,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason_auto import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason_auto import (
     HVACActionReasonAuto,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason_external import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason_external import (
     HVACActionReasonExternal,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason_internal import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason_internal import (
     HVACActionReasonInternal,
 )
-from custom_components.dual_smart_thermostat.sensor import (
+from custom_components.dynamic_thermostat.sensor import (
     STATE_NONE,
     HvacActionReasonSensor,
 )
@@ -171,7 +171,7 @@ async def test_sensor_restores_last_state(hass: HomeAssistant) -> None:
     from homeassistant.components.climate import DOMAIN as CLIMATE
     from homeassistant.setup import async_setup_component
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     assert await async_setup_component(
         hass,

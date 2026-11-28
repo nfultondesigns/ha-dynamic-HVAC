@@ -11,12 +11,12 @@ from homeassistant.util import dt as dt_util
 from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
-from custom_components.dual_smart_thermostat.hvac_device.climate_child import (
+from custom_components.dynamic_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.hvac_device.climate_child import (
     ClimateChild,
     peek_climate_child,
 )
-from custom_components.dual_smart_thermostat.hvac_device.climate_follow import (
+from custom_components.dynamic_thermostat.hvac_device.climate_follow import (
     ClimateFollower,
 )
 from tests import common, setup_switch
@@ -731,7 +731,7 @@ async def test_open_window_keeps_the_adopted_intent_and_applies_it_after_closing
     assert hass.states.get(AC).state == HVACMode.OFF  # the window still wins
     assert [c[0] for c in child.calls] == ["turn_off"]
     # the adoption's flag is released before the control run: nothing is held back
-    shared = hass.data["dual_smart_thermostat_climate_children"][AC]
+    shared = hass.data["dynamic_thermostat_climate_children"][AC]
     assert not any(shared.echo._adopting.values())
 
     child.calls.clear()

@@ -22,8 +22,8 @@ set -eo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="${HA_ENV_FILE:-$ROOT/.env}"
-SRC="custom_components/dual_smart_thermostat"
-DEST="/config/custom_components/dual_smart_thermostat"
+SRC="custom_components/dynamic_thermostat"
+DEST="/config/custom_components/dynamic_thermostat"
 STAGE="/config/.dst_deploy_new"   # outside custom_components so HA never loads it
 OLD="/config/.dst_deploy_old"
 
@@ -114,7 +114,7 @@ logs)
     need HA_SSH HA_SSH_KEY
     n=${1:-100}
     case "$n" in '' | *[!0-9]*) die "logs N must be a number" ;; esac
-    ssh_ha "ha core logs" | grep -i dual_smart_thermostat | tail -n "$n"
+    ssh_ha "ha core logs" | grep -i dynamic_thermostat | tail -n "$n"
     ;;
 state)
     [ -n "${1:-}" ] || die "usage: state <entity_id>"

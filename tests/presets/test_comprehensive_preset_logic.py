@@ -20,11 +20,11 @@ async def test_comprehensive_preset_logic():
         from homeassistant.config_entries import ConfigEntry
         from homeassistant.const import CONF_NAME
 
-        from custom_components.dual_smart_thermostat.config_flow import (
+        from custom_components.dynamic_thermostat.config_flow import (
             ConfigFlowHandler,
         )
-        from custom_components.dual_smart_thermostat.const import SYSTEM_TYPE_AC_ONLY
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.const import SYSTEM_TYPE_AC_ONLY
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 

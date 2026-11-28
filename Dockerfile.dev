@@ -1,4 +1,4 @@
-# Development Dockerfile for Dual Smart Thermostat Integration
+# Development Dockerfile for Dynamic Thermostat Integration
 # This image is used for testing, linting, and development outside of VS Code devcontainer.
 #
 # Build with specific Home Assistant version:
@@ -11,8 +11,8 @@ ARG PYTHON_VERSION=3.14
 FROM python:${PYTHON_VERSION}-slim-bookworm
 
 # Metadata
-LABEL maintainer="Dual Smart Thermostat Contributors"
-LABEL description="Development environment for Dual Smart Thermostat Home Assistant integration"
+LABEL maintainer="Dynamic Thermostat Contributors"
+LABEL description="Development environment for Dynamic Thermostat Home Assistant integration"
 
 # Build arguments
 ARG HA_VERSION=2026.11.3

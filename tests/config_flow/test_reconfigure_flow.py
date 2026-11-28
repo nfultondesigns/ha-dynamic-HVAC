@@ -7,8 +7,8 @@ from homeassistant.config_entries import SOURCE_RECONFIGURE
 from homeassistant.const import CONF_NAME
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_HEATER,
     CONF_SENSOR,
     CONF_SYSTEM_TYPE,
@@ -436,7 +436,7 @@ async def _reconfiguring(hass, own_entity="climate.dst_living"):
     from homeassistant.helpers import entity_registry as er
     from pytest_homeassistant.common import MockConfigEntry
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     entry = MockConfigEntry(
         domain=DOMAIN,

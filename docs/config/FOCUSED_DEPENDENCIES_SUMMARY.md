@@ -1,4 +1,4 @@
-# Dual Smart Thermostat - Focused Configuration Dependencies
+# Dynamic Thermostat - Focused Configuration Dependencies
 
 ## 🎯 Executive Summary
 
@@ -93,4 +93,4 @@ target_sensor: switch.main_unit    # Conflict!
 3. **Improve Documentation**: Update README with clear conditional parameter guidance
 4. **Testing**: Create comprehensive test cases covering all 22 dependencies
 
-This focused analysis provides everything needed to implement proper conditional parameter handling in the Dual Smart Thermostat configuration system.
+This focused analysis provides everything needed to implement proper conditional parameter handling in the Dynamic Thermostat configuration system.

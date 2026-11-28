@@ -58,7 +58,7 @@ async def test_yaml_heater_cooler_unavailable_entities_on_startup(hass: HomeAssi
     # Configure thermostat via YAML (like the user's setup)
     config = {
         CLIMATE_DOMAIN: {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": "Bedroom Thermostat",
             "unique_id": "bedroom_thermostat_yaml",
             "heater": "switch.bedroom_heater",
@@ -184,7 +184,7 @@ async def test_yaml_secondary_heater_cooler_unavailable_on_startup(hass: HomeAss
     # Configure thermostat via YAML matching user's config
     config = {
         CLIMATE_DOMAIN: {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": "Master Bedroom Thermostat",
             "unique_id": "master_bedroom_yaml",
             "heater": "binary_sensor.master_bedroom_vent",
@@ -284,7 +284,7 @@ async def test_yaml_multiple_thermostats_unavailable_entities(hass: HomeAssistan
     climate_configs = []
     for t in thermostats:
         config = {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": f"{t['name']} Thermostat",
             "unique_id": f"{t['name'].lower().replace(' ', '_')}_yaml",
             "heater": t["heater"],
@@ -383,7 +383,7 @@ async def test_yaml_heater_cooler_none_temperature_on_startup(hass: HomeAssistan
     # Configure thermostat via YAML (matching Computer Room from issue #499)
     config = {
         CLIMATE_DOMAIN: {
-            "platform": "dual_smart_thermostat",
+            "platform": "dynamic_thermostat",
             "name": "Computer Room Thermostat",
             "unique_id": "computer_room_yaml_none_temp",
             "heater": "input_boolean.computer_room_heater",

@@ -17,7 +17,7 @@ from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 from pytest_homeassistant.common import mock_restore_cache
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.const import DOMAIN
 
 from . import common, setup_humidity_sensor, setup_sensor, setup_switch_dual
 
@@ -343,7 +343,7 @@ async def test_auto_keep_alive_forwards_time_to_controller(
         times_seen.append(time)
 
     with patch(
-        "custom_components.dual_smart_thermostat.hvac_device.heater_cooler_device."
+        "custom_components.dynamic_thermostat.hvac_device.heater_cooler_device."
         "HeaterCoolerDevice.async_control_hvac",
         side_effect=_spy,
     ):

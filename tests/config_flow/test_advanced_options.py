@@ -17,8 +17,8 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(__file__), "custom_components")
 )  # noqa: E402
 
-from custom_components.dual_smart_thermostat.const import SYSTEM_TYPES  # noqa: E402
-from custom_components.dual_smart_thermostat.schemas import (  # noqa: E402
+from custom_components.dynamic_thermostat.const import SYSTEM_TYPES  # noqa: E402
+from custom_components.dynamic_thermostat.schemas import (  # noqa: E402
     get_ac_only_features_schema,
 )
 
@@ -183,7 +183,7 @@ def test_flow_determination_logic():
 
     # Read the config_flow.py to check our fix
     try:
-        with open("custom_components/dual_smart_thermostat/config_flow.py", "r") as f:
+        with open("custom_components/dynamic_thermostat/config_flow.py", "r") as f:
             content = f.read()
 
         # Check that AC features step properly redirects to advanced options
@@ -305,7 +305,7 @@ def main():
         print()
         print("🔄 To test in UI:")
         print("   1. Go to Settings → Devices & Services")
-        print("   2. Find your dual smart thermostat integration")
+        print("   2. Find your dynamic thermostat integration")
         print("   3. Click 'Configure'")
         print("   4. You should see only 5 basic toggle options")
         print("   5. Enable 'Configure advanced settings' to see more options")

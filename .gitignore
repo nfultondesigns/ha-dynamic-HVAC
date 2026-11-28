@@ -29,3 +29,5 @@ config/*
 !.claude/commands/
 !.claude/skills/
 tests/testing_config/
+pytest.log
+test-results/

@@ -6,7 +6,7 @@
 
 ## Overview
 
-Many thermostats (like Honeywell T6 ZWave) only support a single mode at a time - they can heat OR cool, but not maintain a temperature range. This example shows how to use the Dual Smart Thermostat as a "virtual wrapper" to add heat/cool mode functionality.
+Many thermostats (like Honeywell T6 ZWave) only support a single mode at a time - they can heat OR cool, but not maintain a temperature range. This example shows how to use the Dynamic Thermostat as a "virtual wrapper" to add heat/cool mode functionality.
 
 ### What This Achieves
 
@@ -28,7 +28,7 @@ Many thermostats (like Honeywell T6 ZWave) only support a single mode at a time 
 
 ```
 ┌─────────────────────────────────────┐
-│  Dual Smart Thermostat (Virtual)    │
+│  Dynamic Thermostat (Virtual)    │
 │  - Shows heat_cool mode             │
 │  - Sets target_temp_low & high      │
 │  - Uses dummy switches              │
@@ -44,7 +44,7 @@ Many thermostats (like Honeywell T6 ZWave) only support a single mode at a time 
 └─────────────────────────────────────┘
 ```
 
-> **Home Assistant 2026.10+ alternative:** a [template climate](https://www.home-assistant.io/integrations/template/#climate) can expose `heat_cool` with `target_temperature_low`/`target_temperature_high` directly, so you don't need the dummy switches. You still need the reconciliation automation, because a template climate has no control logic. Keep this Dual Smart Thermostat setup if you want its tolerances, openings, or presets in front of the real thermostat.
+> **Home Assistant 2026.10+ alternative:** a [template climate](https://www.home-assistant.io/integrations/template/#climate) can expose `heat_cool` with `target_temperature_low`/`target_temperature_high` directly, so you don't need the dummy switches. You still need the reconciliation automation, because a template climate has no control logic. Keep this Dynamic Thermostat setup if you want its tolerances, openings, or presets in front of the real thermostat.
 
 ## Prerequisites
 
@@ -95,13 +95,13 @@ Create these two helpers:
 
 *Input number helpers for tracking min/max temperatures*
 
-### Step 3: Configure Dual Smart Thermostat
+### Step 3: Configure Dynamic Thermostat
 
 Add to your `configuration.yaml`:
 
 ```yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Dual Thermostat"
     heater: input_boolean.dual_thermostat_heat_mode
     cooler: input_boolean.dual_thermostat_cool_mode

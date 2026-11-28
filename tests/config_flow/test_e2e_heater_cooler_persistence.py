@@ -31,7 +31,7 @@ from homeassistant.const import CONF_NAME
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COOLER,
     CONF_DRYER,
@@ -61,8 +61,8 @@ async def test_heater_cooler_minimal_config_persistence(hass):
     Tests the heater_cooler system type with fan feature and tolerance changes.
     This is the baseline test for persistence with minimal configuration.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()
@@ -248,7 +248,7 @@ async def test_heater_cooler_options_flow_preserves_unmodified_fields(hass):
     This validates that partial updates work correctly when only modifying
     one feature (fan) while preserving another (humidity).
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # Create entry with both heater and humidity configured
     initial_data = {
@@ -323,8 +323,8 @@ async def test_heater_cooler_all_features_full_persistence(hass):
     - Changes to multiple features persist correctly
     - Original entry.data preserved, changes in entry.options
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow with all features =====
     config_flow = ConfigFlowHandler()
@@ -570,7 +570,7 @@ async def test_heater_cooler_floor_heating_only_persistence(hass):
 
     This tests feature isolation - only floor_heating configured.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     config_flow = ConfigFlowHandler()
     config_flow.hass = hass
@@ -638,7 +638,7 @@ async def test_heater_cooler_fan_mode_persists_in_config_flow(hass):
     This is the first part of the bug - verifying if fan_mode is saved
     after initial configuration.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -684,7 +684,7 @@ async def test_heater_cooler_fan_mode_persists_in_options_flow(hass):
     This tests the second part of the bug - when user reopens options flow
     and sets fan_mode=True, it should be saved.
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # Simulate existing config with fan configured but fan_mode=False
     config_entry = MockConfigEntry(
@@ -726,7 +726,7 @@ async def test_heater_cooler_fan_mode_persists_in_options_flow(hass):
 @pytest.mark.asyncio
 async def test_heater_cooler_fan_mode_default_is_false_when_not_set(hass):
     """Test that fan_mode defaults to False when not explicitly set."""
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     config_entry = MockConfigEntry(
         domain=DOMAIN,
@@ -778,7 +778,7 @@ async def test_heater_cooler_fan_mode_true_shown_as_default_in_options_flow(hass
 
     This verifies the schema correctly pre-fills the current value.
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     config_entry = MockConfigEntry(
         domain=DOMAIN,
@@ -824,7 +824,7 @@ async def test_heater_cooler_fan_mode_true_shown_as_default_in_options_flow(hass
 @pytest.mark.asyncio
 async def test_heater_cooler_fan_mode_false_when_explicitly_set_to_false(hass):
     """Test that fan_mode stays False when explicitly set to False."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -862,7 +862,7 @@ async def test_heater_cooler_fan_mode_missing_from_user_input_when_not_changed(h
     but doesn't change it - voluptuous Optional fields with defaults don't
     get included in user_input unless explicitly changed.
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     config_entry = MockConfigEntry(
         domain=DOMAIN,
@@ -906,7 +906,7 @@ async def test_heater_cooler_fan_mode_missing_from_user_input_when_not_changed(h
 @pytest.mark.asyncio
 async def test_heater_cooler_fan_on_with_ac_false_persists_in_config_flow(hass):
     """Test that fan_on_with_ac=False is saved in config flow."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -941,7 +941,7 @@ async def test_heater_cooler_fan_on_with_ac_false_persists_in_config_flow(hass):
 @pytest.mark.asyncio
 async def test_heater_cooler_multiple_fan_booleans_false_persist_in_config_flow(hass):
     """Test that multiple False boolean values persist."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -976,7 +976,7 @@ async def test_heater_cooler_multiple_fan_booleans_false_persist_in_config_flow(
 @pytest.mark.asyncio
 async def test_heater_cooler_fan_on_with_ac_false_shown_in_options_flow(hass):
     """Test that fan_on_with_ac=False is shown correctly in options flow UI."""
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # Config entry with fan_on_with_ac explicitly set to False
     config_entry = MockConfigEntry(
@@ -1026,7 +1026,7 @@ async def test_heater_cooler_fan_on_with_ac_false_not_in_config_shows_true_defau
     hass,
 ):
     """Test that if fan_on_with_ac was never configured, it shows True default."""
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     config_entry = MockConfigEntry(
         domain=DOMAIN,
@@ -1072,8 +1072,8 @@ async def test_heater_cooler_fan_on_with_ac_false_not_in_config_shows_true_defau
 @pytest.mark.asyncio
 async def test_heater_cooler_fan_mode_true_persists_and_shows_in_options(hass):
     """Test that fan_mode=True persists and shows correctly in options flow."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # First save fan_mode=True in config flow
     flow = ConfigFlowHandler()
@@ -1162,7 +1162,7 @@ class TestHeaterCoolerModeSpecificTolerancesPersistence:
 
         Phase 6: E2E Persistence & System Type Coverage (T046)
         """
-        from custom_components.dual_smart_thermostat.const import (
+        from custom_components.dynamic_thermostat.const import (
             CONF_COOL_TOLERANCE,
             CONF_HEAT_TOLERANCE,
         )
@@ -1191,7 +1191,7 @@ class TestHeaterCoolerModeSpecificTolerancesPersistence:
         assert config_entry.data[CONF_HOT_TOLERANCE] == 0.5
 
         # Step 4: Open options flow
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -1311,13 +1311,13 @@ async def test_heater_cooler_repeated_options_flow_precision_persistence(hass):
 
     This test validates the fix applies to heater_cooler system type.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.const import (
         CONF_PRECISION,
         CONF_TARGET_TEMP,
         CONF_TEMP_STEP,
     )
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()
@@ -1447,7 +1447,7 @@ async def test_heater_cooler_repeated_options_flow_precision_persistence(hass):
 
 async def _config_flow_with_climate_cooler(hass, climate_control):
     """Run the config flow for a switch heater and a climate cooler, no sensor."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -1468,7 +1468,7 @@ async def _config_flow_with_climate_cooler(hass, climate_control):
 @pytest.mark.asyncio
 async def test_heater_cooler_climate_control_persists_from_config_to_options(hass):
     """control_style and the applicable offset survive config -> options and prefill."""
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     result = await _config_flow_with_climate_cooler(
         hass, {"control_style": "setpoint", "cooler_setpoint_offset": -2.0}

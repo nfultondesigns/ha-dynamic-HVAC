@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Focused Configuration Parameter Dependencies for Dual Smart Thermostat
+Focused Configuration Parameter Dependencies for Dynamic Thermostat
 
 This script identifies and documents only the critical conditional dependencies
 where configuration parameters only make sense when other parameters are set.

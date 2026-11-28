@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#openings
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Living Room Climate"
 
     heater: switch.living_room_heater
@@ -41,7 +41,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Bedroom Climate"
     heater: switch.bedroom_heater
     target_sensor: sensor.bedroom_temperature
@@ -71,7 +71,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Advanced Opening Control"
     heater: switch.heater
     cooler: switch.cooler
@@ -105,7 +105,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Scope-Limited Openings"
     heater: switch.heater
     cooler: switch.cooler
@@ -144,7 +144,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Whole House Climate"
 #     heater: switch.furnace
 #     cooler: switch.ac

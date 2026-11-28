@@ -6,7 +6,7 @@ from homeassistant.components.climate import HVACMode
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import State
 
-from custom_components.dual_smart_thermostat.managers.environment_manager import (
+from custom_components.dynamic_thermostat.managers.environment_manager import (
     EnvironmentManager,
     _rothfusz_heat_index_f,
 )
@@ -53,7 +53,7 @@ def test_env_manager_default_use_apparent_temp_is_false() -> None:
 
 def test_env_manager_reads_use_apparent_temp_from_config() -> None:
     """When config sets the flag, it is stored on the manager."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     assert env._use_apparent_temp is True
@@ -82,7 +82,7 @@ def test_apparent_temp_falls_back_when_flag_off() -> None:
 
 def test_apparent_temp_falls_back_when_cur_temp_none() -> None:
     """No temp → apparent_temp returns None."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = None
@@ -92,7 +92,7 @@ def test_apparent_temp_falls_back_when_cur_temp_none() -> None:
 
 def test_apparent_temp_falls_back_when_humidity_none() -> None:
     """Humidity unavailable → apparent_temp returns cur_temp."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 32.0
@@ -102,7 +102,7 @@ def test_apparent_temp_falls_back_when_humidity_none() -> None:
 
 def test_apparent_temp_falls_back_when_humidity_stalled() -> None:
     """Humidity stalled → apparent_temp returns cur_temp."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 32.0
@@ -113,7 +113,7 @@ def test_apparent_temp_falls_back_when_humidity_stalled() -> None:
 
 def test_apparent_temp_falls_back_below_27c_threshold() -> None:
     """Below 27°C (Rothfusz validity threshold) → returns cur_temp."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 26.9  # just below
@@ -123,7 +123,7 @@ def test_apparent_temp_falls_back_below_27c_threshold() -> None:
 
 def test_apparent_temp_above_threshold_humid_celsius() -> None:
     """Above threshold + humid → apparent_temp > cur_temp."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 32.0  # ≈90°F
@@ -136,7 +136,7 @@ def test_apparent_temp_above_threshold_humid_celsius() -> None:
 
 def test_apparent_temp_fahrenheit_input_conversion() -> None:
     """Same physical conditions in °F input → consistent output in °F."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     hass = MagicMock()
     hass.config.units.temperature_unit = UnitOfTemperature.FAHRENHEIT
@@ -165,7 +165,7 @@ def test_effective_temp_for_mode_returns_cur_when_flag_off() -> None:
 
 def test_effective_temp_for_mode_cool_returns_apparent_when_eligible() -> None:
     """COOL mode + flag on + humid + above 27°C → returns apparent_temp."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 32.0
@@ -177,7 +177,7 @@ def test_effective_temp_for_mode_cool_returns_apparent_when_eligible() -> None:
 
 def test_effective_temp_for_mode_non_cool_returns_cur() -> None:
     """Non-COOL modes → returns cur_temp even when flag is on."""
-    from custom_components.dual_smart_thermostat.const import CONF_USE_APPARENT_TEMP
+    from custom_components.dynamic_thermostat.const import CONF_USE_APPARENT_TEMP
 
     env = _make_env(**{CONF_USE_APPARENT_TEMP: True})
     env._cur_temp = 32.0
@@ -195,7 +195,7 @@ def test_is_too_hot_uses_apparent_when_mode_cool_and_flag_on() -> None:
 
     Asserts that the apparent path is consulted when the env is in COOL mode.
     """
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.const import (
         CONF_HOT_TOLERANCE,
         CONF_TARGET_TEMP,
         CONF_USE_APPARENT_TEMP,
@@ -216,7 +216,7 @@ def test_is_too_hot_uses_apparent_when_mode_cool_and_flag_on() -> None:
 
 def test_is_too_hot_uses_raw_when_mode_not_cool() -> None:
     """is_too_hot uses raw cur_temp when env._hvac_mode != COOL even with flag on."""
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.const import (
         CONF_HOT_TOLERANCE,
         CONF_TARGET_TEMP,
         CONF_USE_APPARENT_TEMP,
@@ -238,7 +238,7 @@ def test_is_too_hot_uses_raw_when_mode_not_cool() -> None:
 
 def test_is_too_hot_uses_raw_when_flag_off() -> None:
     """Flag off → raw cur_temp regardless of mode."""
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.const import (
         CONF_HOT_TOLERANCE,
         CONF_TARGET_TEMP,
     )

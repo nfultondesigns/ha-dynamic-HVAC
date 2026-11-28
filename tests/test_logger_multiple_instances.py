@@ -8,8 +8,8 @@ from homeassistant.core import HomeAssistant
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.climate import DOMAIN
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.climate import DOMAIN
+from custom_components.dynamic_thermostat.const import (
     CONF_HEATER,
     CONF_SENSOR,
     CONF_TARGET_TEMP,
@@ -132,7 +132,7 @@ async def test_logger_name_not_overridden(hass: HomeAssistant):
     This test verifies the fix for issue #511 where the logger name was incorrectly
     overridden by the last initialized thermostat's unique_id.
     """
-    from custom_components.dual_smart_thermostat import climate
+    from custom_components.dynamic_thermostat import climate
 
     # Get the module-level logger
     original_logger_name = climate._LOGGER.name

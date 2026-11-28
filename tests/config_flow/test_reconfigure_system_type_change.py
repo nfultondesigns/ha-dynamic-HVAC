@@ -12,8 +12,8 @@ from homeassistant.config_entries import SOURCE_RECONFIGURE
 from homeassistant.const import CONF_NAME
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COOLER,
     CONF_FAN,
     CONF_FLOOR_SENSOR,

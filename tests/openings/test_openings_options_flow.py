@@ -4,13 +4,13 @@ from unittest.mock import Mock
 
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     ATTR_OPENING_TIMEOUT,
     CONF_HEATER,
     CONF_OPENINGS,
     CONF_OPENINGS_SCOPE,
 )
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 
 @pytest.fixture

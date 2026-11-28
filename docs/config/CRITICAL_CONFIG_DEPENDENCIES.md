@@ -429,7 +429,7 @@ input_number:
 
 # Then reference in preset template
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Smart Thermostat"
     heater: switch.heater
     target_sensor: sensor.temperature
@@ -445,7 +445,7 @@ sensor:
 
 # Then use in conditional template
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Seasonal Thermostat"
     heater: switch.heater
     target_sensor: sensor.temperature
@@ -468,7 +468,7 @@ climate:
 **Configuration Example - Heat/Cool Mode with Templates**:
 ```yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     system_type: heater_cooler
     heater: switch.heater
     cooler: switch.ac_unit

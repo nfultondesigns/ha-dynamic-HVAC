@@ -11,8 +11,8 @@ from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COOLER,
     CONF_HEATER,
     CONF_HUMIDITY_SENSOR,
@@ -154,7 +154,7 @@ class TestHeaterCoolerWithHumidity:
 
         Acceptance Criteria: Feature settings match schema definitions
         """
-        from custom_components.dual_smart_thermostat.schemas import get_humidity_schema
+        from custom_components.dynamic_thermostat.schemas import get_humidity_schema
 
         schema = get_humidity_schema(defaults=None)
 
@@ -172,7 +172,7 @@ class TestHeaterCoolerWithHumidity:
         """
         import voluptuous as vol
 
-        from custom_components.dual_smart_thermostat.schemas import get_humidity_schema
+        from custom_components.dynamic_thermostat.schemas import get_humidity_schema
 
         schema = get_humidity_schema(defaults=None)
 

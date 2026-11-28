@@ -27,8 +27,8 @@ from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     CONF_COMFORT_FLOOR_TEMP,
     CONF_FLOOR_SENSOR,

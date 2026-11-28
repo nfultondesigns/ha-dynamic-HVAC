@@ -11,8 +11,8 @@ from homeassistant.const import CONF_NAME, UnitOfTemperature
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_CONTROL_STYLE,
     CONF_COOLER,
@@ -235,7 +235,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: name field is omitted in options flow
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -269,7 +269,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Options flow pre-fills runtime tuning parameters from existing config
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -324,7 +324,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: All existing config fields are preserved when updating runtime parameters
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -364,7 +364,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: System type is preserved in the config entry (not editable in options flow)
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -403,7 +403,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Flow completes without error - all steps navigate successfully
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -432,7 +432,7 @@ class TestHeaterCoolerOptionsFlow:
 
         Acceptance Criteria: Updated runtime tuning parameters are collected correctly
         """
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 

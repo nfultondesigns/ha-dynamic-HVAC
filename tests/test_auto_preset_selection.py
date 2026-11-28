@@ -24,7 +24,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.const import DOMAIN
 
 
 @pytest.fixture

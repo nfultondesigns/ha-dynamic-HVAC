@@ -24,7 +24,7 @@ from homeassistant.const import CONF_NAME
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_DRYER,
     CONF_FAN,
@@ -53,8 +53,8 @@ async def test_heat_pump_full_config_then_options_flow_persistence(hass):
     This is the test that would have caught the options flow persistence bug.
     Tests the heat_pump system type with fan feature.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()
@@ -252,8 +252,8 @@ async def test_heat_pump_all_features_full_persistence(hass):
     - openings ✅
     - presets ✅
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow with all features =====
     config_flow = ConfigFlowHandler()
@@ -501,7 +501,7 @@ async def test_heat_pump_floor_heating_only_persistence(hass):
     Validates that when only one feature is enabled, the configuration
     persists correctly and other features remain unconfigured.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     config_flow = ConfigFlowHandler()
     config_flow.hass = hass
@@ -564,7 +564,7 @@ async def test_heat_pump_options_flow_preserves_unmodified_fields(hass):
     This validates that partial updates work correctly when only modifying
     one feature (fan) while preserving another (humidity).
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # Create entry with both heat pump and humidity configured
     initial_data = {
@@ -640,7 +640,7 @@ async def test_heat_pump_cooling_sensor_persistence(hass):
     This specifically validates that the heat_pump_cooling entity_id is preserved
     when modifying other settings in the options flow.
     """
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # Create entry with heat_pump_cooling configured
     initial_data = {
@@ -721,7 +721,7 @@ class TestHeatPumpModeSpecificTolerancesPersistence:
 
         Phase 6: E2E Persistence & System Type Coverage (T045)
         """
-        from custom_components.dual_smart_thermostat.const import (
+        from custom_components.dynamic_thermostat.const import (
             CONF_COOL_TOLERANCE,
             CONF_HEAT_TOLERANCE,
         )
@@ -750,7 +750,7 @@ class TestHeatPumpModeSpecificTolerancesPersistence:
         assert config_entry.data[CONF_HOT_TOLERANCE] == 0.5
 
         # Step 4: Open options flow
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -878,7 +878,7 @@ class TestHeatPumpMixedTolerancesPersistence:
 
         Phase 6: E2E Persistence & System Type Coverage (T048)
         """
-        from custom_components.dual_smart_thermostat.const import (
+        from custom_components.dynamic_thermostat.const import (
             CONF_COOL_TOLERANCE,
             CONF_HEAT_TOLERANCE,
         )
@@ -907,7 +907,7 @@ class TestHeatPumpMixedTolerancesPersistence:
         assert CONF_HEAT_TOLERANCE not in config_entry.data  # Should not be present
 
         # Step 4: Open options flow
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -1006,13 +1006,13 @@ async def test_heat_pump_repeated_options_flow_precision_persistence(hass):
 
     This test validates the fix applies to heat_pump system type.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.const import (
         CONF_PRECISION,
         CONF_TARGET_TEMP,
         CONF_TEMP_STEP,
     )
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()

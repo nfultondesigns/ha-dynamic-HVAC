@@ -8,7 +8,7 @@ Issue: #416
 from homeassistant.const import CONF_NAME
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_HEAT_PUMP_COOLING,
     CONF_HEATER,
@@ -16,7 +16,7 @@ from custom_components.dual_smart_thermostat.const import (
     CONF_MIN_DUR,
     CONF_SENSOR,
 )
-from custom_components.dual_smart_thermostat.schemas import get_heat_pump_schema
+from custom_components.dynamic_thermostat.schemas import get_heat_pump_schema
 
 
 class TestHeatPumpSchema:

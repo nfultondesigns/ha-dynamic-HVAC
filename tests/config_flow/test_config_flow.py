@@ -6,8 +6,8 @@ from unittest.mock import Mock, patch
 from homeassistant.const import CONF_NAME
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COOLER,
     CONF_HEAT_COOL_MODE,
@@ -21,7 +21,7 @@ from custom_components.dual_smart_thermostat.const import (
     SYSTEM_TYPE_HEATER_COOLER,
     SYSTEM_TYPE_SIMPLE_HEATER,
 )
-from custom_components.dual_smart_thermostat.flow_utils import EntityValidator
+from custom_components.dynamic_thermostat.flow_utils import EntityValidator
 
 
 @pytest.fixture
@@ -363,7 +363,7 @@ def test_fan_schema_entity_domains(entity_id, valid):
     """Fan field (all flows share get_fan_schema) accepts fan.* but not input_select."""
     import voluptuous as vol
 
-    from custom_components.dual_smart_thermostat.schemas import get_fan_schema
+    from custom_components.dynamic_thermostat.schemas import get_fan_schema
 
     schema = get_fan_schema()
     if valid:

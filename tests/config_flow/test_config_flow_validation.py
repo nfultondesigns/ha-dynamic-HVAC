@@ -8,14 +8,14 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "custom_components"))
 
 try:
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.const import (
         CONF_FAN,
         CONF_FAN_MODE,
         CONF_HEAT_COOL_MODE,
         CONF_HUMIDITY_SENSOR,
         CONF_PRESETS,
     )
-    from custom_components.dual_smart_thermostat.schemas import (
+    from custom_components.dynamic_thermostat.schemas import (
         SYSTEM_TYPES,
         get_base_schema,
         get_cooling_schema,

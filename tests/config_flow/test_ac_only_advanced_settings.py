@@ -5,7 +5,7 @@ from unittest.mock import Mock
 from homeassistant.config_entries import ConfigEntry
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_HOT_TOLERANCE,
     CONF_KEEP_ALIVE,
@@ -13,7 +13,7 @@ from custom_components.dual_smart_thermostat.const import (
     CONF_SYSTEM_TYPE,
     SYSTEM_TYPE_AC_ONLY,
 )
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 
 class TestACOnlyAdvancedSettings:
@@ -21,7 +21,7 @@ class TestACOnlyAdvancedSettings:
 
     def test_config_flow_ac_only_has_advanced_section(self):
         """Test that config flow AC-only system has advanced settings section."""
-        from custom_components.dual_smart_thermostat.schemas import get_basic_ac_schema
+        from custom_components.dynamic_thermostat.schemas import get_basic_ac_schema
 
         schema = get_basic_ac_schema(defaults=None, include_name=True)
         schema_dict = schema.schema
@@ -39,7 +39,7 @@ class TestACOnlyAdvancedSettings:
 
     def test_options_flow_ac_only_has_advanced_section(self):
         """Test that options flow AC-only system has advanced settings section."""
-        from custom_components.dual_smart_thermostat.schemas import get_basic_ac_schema
+        from custom_components.dynamic_thermostat.schemas import get_basic_ac_schema
 
         mock_data = {
             CONF_SYSTEM_TYPE: SYSTEM_TYPE_AC_ONLY,

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The dual smart thermostat integration uses Home Assistant's config flow pattern to provide a step-by-step configuration experience. The flow adapts dynamically based on the system type and user selections.
+The dynamic thermostat integration uses Home Assistant's config flow pattern to provide a step-by-step configuration experience. The flow adapts dynamically based on the system type and user selections.
 
 ## System Types
 

@@ -8,7 +8,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#heat-pump-one-switch-heatcool-mode
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Living Room Heat Pump"
 
     # Required: Single switch that controls the heat pump
@@ -41,7 +41,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Bedroom Heat Pump"
     heater: switch.bedroom_heat_pump
     target_sensor: sensor.bedroom_temperature
@@ -94,7 +94,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Main Heat Pump"
 #     heater: switch.main_heat_pump
 #     target_sensor: sensor.main_temperature

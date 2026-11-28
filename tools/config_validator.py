@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Configuration Dependency Validator for Dual Smart Thermostat
+Configuration Dependency Validator for Dynamic Thermostat
 
 This script validates configurations against critical parameter dependencies,
 focusing only on parameters that require other parameters to function.
@@ -370,7 +370,7 @@ def validate_yaml_config(yaml_content: str) -> None:
 
 def main():
     """Main function with example configurations."""
-    print("🎯 Dual Smart Thermostat Configuration Dependency Validator")
+    print("🎯 Dynamic Thermostat Configuration Dependency Validator")
     print()
 
     # Test configurations

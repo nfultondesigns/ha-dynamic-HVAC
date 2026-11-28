@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 TRANSLATIONS_DIR = (
-    Path(__file__).parents[2] / "custom_components/dual_smart_thermostat/translations"
+    Path(__file__).parents[2] / "custom_components/dynamic_thermostat/translations"
 )
 # Derived from disk so new languages and new keys are covered automatically.
 OTHER_LANGUAGES = sorted(
@@ -41,7 +41,7 @@ def test_config_flow_translations():
 
     # Load translations
     translations_path = Path(
-        "custom_components/dual_smart_thermostat/translations/en.json"
+        "custom_components/dynamic_thermostat/translations/en.json"
     )
     with open(translations_path) as f:
         translations = json.load(f)
@@ -140,7 +140,7 @@ if __name__ == "__main__":
 
 def test_climate_control_strings_exist_in_english():
     """The climate_control steps, their errors and the style options are translated."""
-    with open("custom_components/dual_smart_thermostat/translations/en.json") as f:
+    with open("custom_components/dynamic_thermostat/translations/en.json") as f:
         en = json.load(f)
     keys = {
         "control_style",

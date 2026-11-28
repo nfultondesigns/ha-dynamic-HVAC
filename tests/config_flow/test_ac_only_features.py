@@ -15,8 +15,8 @@ async def test_ac_only_features_flow():
     print("Testing AC-only features flow...")
 
     try:
-        from dual_smart_thermostat.config_flow import ConfigFlowHandler
-        from dual_smart_thermostat.const import SYSTEM_TYPE_AC_ONLY
+        from dynamic_thermostat.config_flow import ConfigFlowHandler
+        from dynamic_thermostat.const import SYSTEM_TYPE_AC_ONLY
 
         # Create a config flow instance
         flow = ConfigFlowHandler()

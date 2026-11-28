@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#floor-heating-temperature-control
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Bathroom Floor Heat"
 
     # Required: Heater switch
@@ -54,7 +54,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Living Room Floor Heat"
 #     heater: switch.living_room_floor_heater
 #     target_sensor: sensor.living_room_temperature
@@ -88,7 +88,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Radiant Floor System"
 #     heater: switch.radiant_heater
 #     cooler: switch.radiant_cooler

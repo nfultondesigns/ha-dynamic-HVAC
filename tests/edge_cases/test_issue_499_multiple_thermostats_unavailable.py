@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -3,7 +3,7 @@
 
 climate:
   # Mixed room: climate cooler, smart-plug heater.
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Bedroom
     heater: switch.bedroom_heater_plug
     cooler: climate.bedroom_ac
@@ -16,7 +16,7 @@ climate:
   # Standalone AC in every role. No target_sensor: the AC's own temperature is
   # used. Offsets are added to the target sent to the AC per role.
   # (The AC is the temperature source here.)
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Office
     heater: climate.office_ac
     cooler: climate.office_ac
@@ -27,7 +27,7 @@ climate:
     cooler_setpoint_offset: -2
 
   # AC regulates itself; the thermostat mirrors target, presets and windows.
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Living room
     cooler: climate.living_room_ac
     heater: switch.living_room_radiator
@@ -41,7 +41,7 @@ climate:
   # AC as the temperature source: switch heater and no target_sensor, so the
   # AC's own current_temperature is the room temperature (also used by the
   # stale-sensor protection).
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Guest room
     heater: switch.guest_room_heater
     cooler: climate.guest_room_ac

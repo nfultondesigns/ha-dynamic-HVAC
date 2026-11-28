@@ -9,7 +9,7 @@ from homeassistant.const import CONF_NAME
 import pytest
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_AUX_HEATER,
     CONF_COLD_TOLERANCE,
     CONF_COOLER,
@@ -24,7 +24,7 @@ from custom_components.dual_smart_thermostat.const import (
     CONF_SENSOR,
     CONF_SYSTEM_TYPE,
 )
-from custom_components.dual_smart_thermostat.schemas import (
+from custom_components.dynamic_thermostat.schemas import (
     get_basic_ac_schema,
     get_core_schema,
     get_dual_stage_schema,

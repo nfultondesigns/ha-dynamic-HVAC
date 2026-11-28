@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
-from custom_components.dual_smart_thermostat.options_flow import (
-    DualSmartThermostatOptionsFlow,
+from custom_components.dynamic_thermostat.options_flow import (
+    DynamicThermostatOptionsFlow,
 )
 
 
@@ -16,7 +16,7 @@ def test_get_entry_fallback_and_instance_attr():
       attribute.
     """
     initial = SimpleNamespace(data={"foo": "bar"}, options={})
-    handler = DualSmartThermostatOptionsFlow(initial)
+    handler = DynamicThermostatOptionsFlow(initial)
 
     # Before HA sets the instance attribute, _get_entry() should return the fallback
     assert handler._get_entry() is initial

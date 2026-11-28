@@ -1,7 +1,7 @@
 import re
 
-from custom_components.dual_smart_thermostat import schemas
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat import schemas
+from custom_components.dynamic_thermostat.const import (
     CONF_HEAT_COOL_MODE,
     CONF_TARGET_TEMP_HIGH,
     CONF_TARGET_TEMP_LOW,

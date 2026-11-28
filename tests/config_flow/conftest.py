@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from custom_components.dual_smart_thermostat.flow_utils import ExcludeOwnEntity
+from custom_components.dynamic_thermostat.flow_utils import ExcludeOwnEntity
 
 
 @pytest.fixture

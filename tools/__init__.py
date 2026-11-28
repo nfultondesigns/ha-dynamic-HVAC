@@ -1,3 +1,3 @@
 """
-Development tools for Dual Smart Thermostat configuration validation.
+Development tools for Dynamic Thermostat configuration validation.
 """

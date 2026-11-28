@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#two-stage-heating
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Heat Pump with Backup"
 
     # Required: Primary heating source
@@ -73,7 +73,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Cold Climate Heat Pump"
 #     heater: switch.heat_pump
 #     secondary_heater: switch.electric_strips
@@ -87,7 +87,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Dual Fuel System"
 #     heater: switch.heat_pump
 #     secondary_heater: switch.gas_furnace
@@ -102,7 +102,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Smart Two-Stage"
 #     heater: switch.heat_pump
 #     secondary_heater: switch.backup_heat

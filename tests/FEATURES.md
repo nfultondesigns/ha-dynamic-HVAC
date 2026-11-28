@@ -1,6 +1,6 @@
 # Feature Test Coverage Matrix
 
-This matrix tracks test coverage across different HVAC modes supported by the dual smart thermostat.
+This matrix tracks test coverage across different HVAC modes supported by the dynamic thermostat.
 
 **Legend:**
 - `X` = Test exists and passes

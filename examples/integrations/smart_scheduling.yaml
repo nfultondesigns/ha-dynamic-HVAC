@@ -3,7 +3,7 @@
 # Automate your thermostat based on time, presence, and conditions.
 # Perfect for: Daily routines, energy savings, comfort optimization
 #
-# This file shows various automation patterns for the dual smart thermostat.
+# This file shows various automation patterns for the dynamic thermostat.
 
 # ========================================
 # Example 1: Basic Time-Based Schedule

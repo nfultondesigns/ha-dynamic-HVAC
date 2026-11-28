@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#heater-only-mode
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Living Room Heater"
 
     # Required: Switch entity that controls your heater
@@ -41,7 +41,7 @@ climate:
 # Uncomment and customize if you have secondary/backup heating
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Living Room Heater with Aux"
 #     heater: switch.primary_heater
 #     secondary_heater: switch.aux_heater        # Auxiliary/emergency heater
@@ -53,7 +53,7 @@ climate:
 # Uncomment and customize if you have floor heating
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Bathroom Floor Heat"
 #     heater: switch.floor_heater
 #     target_sensor: sensor.bathroom_temperature

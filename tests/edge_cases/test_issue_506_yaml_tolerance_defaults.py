@@ -8,7 +8,7 @@ YAML configuration with heat_cool_mode:true on a heater+cooler system.
 The schema has default=DEFAULT_TOLERANCE (0.3) but user sees 0.
 
 YAML config from issue:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: Thermostat woonkamer achter
     heater: input_boolean.heater_living_room_back
     cooler: input_boolean.cooler_living_room_back
@@ -32,7 +32,7 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DEFAULT_TOLERANCE, DOMAIN
+from custom_components.dynamic_thermostat.const import DEFAULT_TOLERANCE, DOMAIN
 from tests import common
 
 

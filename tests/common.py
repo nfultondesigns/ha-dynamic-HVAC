@@ -54,11 +54,11 @@ from pytest_homeassistant.common import (  # noqa: F401
 )
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     ATTR_HVAC_ACTION_REASON,
     DOMAIN as DUAL_DOMAIN,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason import (
     SERVICE_SET_HVAC_ACTION_REASON,
     HVACActionReason,
 )

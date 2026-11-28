@@ -5,14 +5,14 @@ from homeassistant.const import CONF_NAME
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_HEATER,
     CONF_SENSOR,
     CONF_SYSTEM_TYPE,
     DOMAIN,
     SYSTEM_TYPE_SIMPLE_HEATER,
 )
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 
 def test_options_flow_reloads_via_ha_helper():

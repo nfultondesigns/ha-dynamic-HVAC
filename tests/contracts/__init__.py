@@ -1,4 +1,4 @@
-"""Contract tests for Dual Smart Thermostat feature availability and ordering.
+"""Contract tests for Dynamic Thermostat feature availability and ordering.
 
 Task: T007A - Comprehensive Feature Testing
 Issue: #440

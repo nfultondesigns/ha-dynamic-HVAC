@@ -1,20 +1,29 @@
 Dynamic Thermostat
+https://github.com/nfultondesigns/ha-dynamic-HVAC
+Modified by nfultondesigns.
 
 Based on Dual Smart Thermostat, developed by Miklos Szanyi (swingerman):
 https://github.com/swingerman/ha-dual-smart-thermostat
 Copyright 2020 Miklos Szanyi. Licensed under the Apache License, Version 2.0
 (see LICENSE), with the original MIT notice kept in LICENSE.md.
 
-Modified by nfultondesigns:
-https://github.com/nfultondesigns/ha-dynamic-HVAC
+Dynamic Thermostat starts from upstream commit
+21723a71fc87a3b4eb8fa7665f684e17f1891ab5 (upstream version v0.14.0).
 
-This fork is based on upstream commit 21723a71fc87a3b4eb8fa7665f684e17f1891ab5
-(upstream version v0.14.0).
-
-Files changed by nfultondesigns:
-- custom_components/dual_smart_thermostat/manifest.json: name, codeowners,
-  documentation and issue tracker links, version.
-- hacs.json: name.
-- README.md: replaced with fork credits, install instructions and a link to the
-  upstream documentation.
-- NOTICE: added.
+Changes made by nfultondesigns:
+- Renamed the integration to Dynamic Thermostat: domain dynamic_thermostat,
+  folder custom_components/dynamic_thermostat, class DynamicThermostat, and all
+  names in the code, translations, tests, examples and documentation.
+- custom_components/dynamic_thermostat/climate.py: moved the climate entity to
+  the Home Assistant native temperature API (native_current_temperature,
+  native_target_temperature, native_target_temperature_high,
+  native_target_temperature_low, _attr_native_temperature_unit).
+- manifest.json and hacs.json: name, code owner, links, version, minimum
+  Home Assistant version 2026.11.0.
+- README.md, release notes templates and examples: credits and links for this
+  repository.
+- Removed the upstream project's development and AI assistant files (.claude,
+  .specify, specs, docs/plans, docs/superpowers, CLAUDE.md files, Copilot
+  instructions, Claude and Dependabot auto-merge workflows, SonarCloud setup,
+  funding file, old HACS action and manage scripts, and stray debug files).
+- Moved the upstream changelog to docs/upstream/CHANGELOG.md.

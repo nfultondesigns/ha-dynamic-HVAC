@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.dual_smart_thermostat.models import (
+from custom_components.dynamic_thermostat.models import (
     ACOnlyCoreSettings,
     FanFeatureSettings,
     FloorHeatingFeatureSettings,

@@ -15,7 +15,7 @@ class TestPresetTemplatesConfigFlow:
     @pytest.mark.asyncio
     async def test_config_flow_accepts_template_input(self, hass: HomeAssistant):
         """Test T062: Verify template string accepted in config flow."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 
@@ -32,7 +32,7 @@ class TestPresetTemplatesConfigFlow:
         self, hass: HomeAssistant
     ):
         """Test T063: Verify numeric value still accepted (backward compatibility)."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 
@@ -49,7 +49,7 @@ class TestPresetTemplatesConfigFlow:
     @pytest.mark.asyncio
     async def test_config_flow_template_syntax_validation(self, hass: HomeAssistant):
         """Test T064: Verify invalid template rejected with vol.Invalid."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 
@@ -68,7 +68,7 @@ class TestPresetTemplatesConfigFlow:
         self, hass: HomeAssistant
     ):
         """Test T065: Verify valid template passes validation."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 
@@ -89,7 +89,7 @@ class TestPresetTemplatesConfigFlow:
     @pytest.mark.asyncio
     async def test_config_flow_none_value_accepted(self, hass: HomeAssistant):
         """Test that None is accepted (for optional fields)."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 
@@ -102,7 +102,7 @@ class TestPresetTemplatesConfigFlow:
     @pytest.mark.asyncio
     async def test_config_flow_invalid_type_rejected(self, hass: HomeAssistant):
         """Test that invalid types are rejected."""
-        from custom_components.dual_smart_thermostat.schemas import (
+        from custom_components.dynamic_thermostat.schemas import (
             validate_template_or_number,
         )
 

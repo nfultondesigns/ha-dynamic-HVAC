@@ -8,7 +8,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#heatcool-mode
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "House Thermostat"
 
     # Required: Separate switches for heating and cooling
@@ -37,7 +37,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Simple Dual Thermostat"
 #     heater: switch.heater
 #     cooler: switch.cooler
@@ -52,7 +52,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Central HVAC"
 #     heater: switch.furnace          # W wire / heating
 #     cooler: switch.ac_compressor    # Y wire / cooling
@@ -67,7 +67,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Advanced Dual Thermostat"
 #
 #     # Core entities

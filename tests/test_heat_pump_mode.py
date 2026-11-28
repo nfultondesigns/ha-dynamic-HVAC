@@ -36,7 +36,7 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DOMAIN, PRESET_ANTI_FREEZE
+from custom_components.dynamic_thermostat.const import DOMAIN, PRESET_ANTI_FREEZE
 
 from . import (  # noqa: F401
     common,

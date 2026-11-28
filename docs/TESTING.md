@@ -278,7 +278,7 @@ async def test_simple_heater_openings_scope_and_timeout_saved(hass):
 @pytest.mark.asyncio
 async def test_name(hass):
     """Docstring explaining what this tests."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -305,7 +305,7 @@ config_entry.add_to_hass(hass)
 
 ### Options Flow Testing
 ```python
-from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
 options_flow = OptionsFlowHandler(config_entry)
 options_flow.hass = hass

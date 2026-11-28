@@ -25,7 +25,7 @@ from homeassistant.const import ENTITY_MATCH_ALL, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.const import DOMAIN
 from tests import common, setup_comp_1, setup_sensor  # noqa: F401
 from tests.common import async_set_temperature_range
 

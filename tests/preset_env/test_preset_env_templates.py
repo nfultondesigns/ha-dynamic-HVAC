@@ -8,7 +8,7 @@ from homeassistant.const import ATTR_TEMPERATURE
 from homeassistant.core import HomeAssistant
 import pytest
 
-from custom_components.dual_smart_thermostat.preset_env.preset_env import PresetEnv
+from custom_components.dynamic_thermostat.preset_env.preset_env import PresetEnv
 
 
 class TestStaticValueBackwardCompatibility:

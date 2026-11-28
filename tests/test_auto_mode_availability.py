@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_AC_MODE,
     CONF_COOLER,
     CONF_DRYER,
@@ -14,7 +14,7 @@ from custom_components.dual_smart_thermostat.const import (
     CONF_HUMIDITY_SENSOR,
     CONF_SENSOR,
 )
-from custom_components.dual_smart_thermostat.managers.feature_manager import (
+from custom_components.dynamic_thermostat.managers.feature_manager import (
     FeatureManager,
 )
 

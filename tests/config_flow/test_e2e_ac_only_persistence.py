@@ -18,7 +18,7 @@ from homeassistant.const import CONF_NAME
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COOLER,
     CONF_DRYER,
@@ -41,8 +41,8 @@ async def test_ac_only_minimal_config_persistence(hass):
     Tests the ac_only system type with fan feature and tolerance changes.
     This is the baseline test for persistence with minimal configuration.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()
@@ -218,8 +218,8 @@ async def test_ac_only_all_features_persistence(hass):
     - openings ✅
     - presets ✅
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow with all features =====
     config_flow = ConfigFlowHandler()
@@ -448,7 +448,7 @@ async def test_ac_only_fan_only_persistence(hass):
     Validates that when only one feature is enabled, the configuration
     persists correctly and other features remain unconfigured.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     config_flow = ConfigFlowHandler()
     config_flow.hass = hass
@@ -511,13 +511,13 @@ async def test_ac_only_repeated_options_flow_persistence(hass):
     This test reproduces the bug where precision/temp_step fields may appear
     empty on second options flow open if stored values don't match string format.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.const import (
         CONF_PRECISION,
         CONF_TARGET_TEMP,
         CONF_TEMP_STEP,
     )
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()

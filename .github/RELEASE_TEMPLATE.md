@@ -16,17 +16,12 @@
 
 ## Installation & Upgrade
 
-This release is available through [HACS](https://hacs.xyz/). If you're upgrading from a previous version, please review the breaking changes section above.
+Install or update it in **Settings** > **Marketplace** in Home Assistant. If you're upgrading from a previous version, please review the breaking changes section above.
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=swingerman&repository=ha-dual-smart-thermostat&category=Integration)
+[![Open your Home Assistant instance and add this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=nfultondesigns&repository=ha-dynamic-HVAC&category=integration)
 
 ---
 
-## Support the Project
+## Credits
 
-If this integration has been helpful to you, consider supporting its continued development. Your support helps maintain and improve this project for the entire Home Assistant community.
-
-[![Donate](https://img.shields.io/badge/Donate-PayPal-yellowgreen?style=for-the-badge&logo=paypal)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=S6NC9BYVDDJMA&source=url)
-[![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/swingerman)
-
-Thank you for using the Dual Smart Thermostat integration! 🏠🌡️
+Dynamic Thermostat is based on [Dual Smart Thermostat](https://github.com/swingerman/ha-dual-smart-thermostat), developed by Miklos Szanyi (swingerman). Modified by nfultondesigns.

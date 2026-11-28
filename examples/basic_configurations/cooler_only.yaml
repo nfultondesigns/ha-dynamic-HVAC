@@ -6,7 +6,7 @@
 # Documentation: https://github.com/swingerman/ha-dual-smart-thermostat#cooler-only-mode
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Bedroom AC"
 
     # Required: Switch entity that controls your AC
@@ -41,7 +41,7 @@ climate:
 # (Common in central AC systems with separate Y and G wires)
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Central AC"
 #     heater: switch.ac_compressor          # "Y" wire / compressor
 #     ac_mode: true
@@ -54,7 +54,7 @@ climate:
 # Fan runs when slightly warm, AC only when hot_tolerance exceeded
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Smart AC with Fan"
 #     heater: switch.ac_compressor
 #     ac_mode: true
@@ -68,7 +68,7 @@ climate:
 # Only run fan if outside temp is cooler than inside
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "AC with Outside Air"
 #     heater: switch.ac_compressor
 #     ac_mode: true

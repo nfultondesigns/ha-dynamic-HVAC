@@ -1,6 +1,6 @@
-# Dual Smart Thermostat Examples
+# Dynamic Thermostat Examples
 
-This directory contains practical examples and use cases for the Dual Smart Thermostat integration.
+This directory contains practical examples and use cases for the Dynamic Thermostat integration.
 
 ## Quick Navigation
 
@@ -39,7 +39,7 @@ Have a useful example or integration pattern? We'd love to include it! Please op
 ## Need Help?
 
 - Check the [main README](../README.md) for detailed documentation
-- Visit the [GitHub Issues](https://github.com/swingerman/ha-dual-smart-thermostat/issues) for support
+- Visit the [GitHub Issues](https://github.com/nfultondesigns/ha-dynamic-HVAC/issues) for support
 - Review the [Configuration Documentation](../docs/config/)
 
 ## Example Categories
@@ -51,4 +51,4 @@ These are simple, single-file configurations you can copy directly into your `co
 These examples demonstrate specific features with more complex configurations.
 
 ### Integration Patterns
-These are complete solutions showing how to integrate the dual smart thermostat with other systems or create specific behaviors (may include helpers, automations, and scripts).
+These are complete solutions showing how to integrate the dynamic thermostat with other systems or create specific behaviors (may include helpers, automations, and scripts).

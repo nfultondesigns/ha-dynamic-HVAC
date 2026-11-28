@@ -9,7 +9,7 @@ from homeassistant.components.climate.const import (
 from homeassistant.const import ATTR_TEMPERATURE
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     CONF_COMFORT_FLOOR_TEMP,
@@ -23,10 +23,10 @@ from custom_components.dual_smart_thermostat.const import (
     CONF_MIN_FLOOR_TEMP,
     CONF_SENSOR,
 )
-from custom_components.dual_smart_thermostat.managers.environment_manager import (
+from custom_components.dynamic_thermostat.managers.environment_manager import (
     EnvironmentManager,
 )
-from custom_components.dual_smart_thermostat.preset_env.preset_env import PresetEnv
+from custom_components.dynamic_thermostat.preset_env.preset_env import PresetEnv
 
 
 @pytest.fixture

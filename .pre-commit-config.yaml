@@ -14,7 +14,7 @@ repos:
         types: [text]
         # Exclude translation JSON files except the canonical English file
         # This exclude stops codespell running on any translations path except en.json
-        exclude: '(^custom_components/dual_smart_thermostat/translations/(?!en.json).*$)|(^.*/translations/.*$)'
+        exclude: '(^custom_components/dynamic_thermostat/translations/(?!en.json).*$)|(^.*/translations/.*$)'
 
   - repo: https://github.com/pycqa/flake8
     rev: '7.0.0'

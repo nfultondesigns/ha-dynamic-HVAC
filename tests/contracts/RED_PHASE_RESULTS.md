@@ -222,7 +222,7 @@ Before fixing tests, understand current implementation:
 
 1. **Check step names**: What steps actually exist in config_flow.py?
    ```bash
-   grep -n "async_step_" custom_components/dual_smart_thermostat/config_flow.py | grep "def "
+   grep -n "async_step_" custom_components/dynamic_thermostat/config_flow.py | grep "def "
    ```
 
 2. **Check feature step flow**: How does the flow proceed after features step?

@@ -12,13 +12,13 @@ from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.const import DOMAIN, ControlStyle
-from custom_components.dual_smart_thermostat.hvac_device.climate_port import ClimatePort
-from custom_components.dual_smart_thermostat.hvac_device.entity_port import make_port
-from custom_components.dual_smart_thermostat.hvac_device.generic_hvac_device import (
+from custom_components.dynamic_thermostat.const import DOMAIN, ControlStyle
+from custom_components.dynamic_thermostat.hvac_device.climate_port import ClimatePort
+from custom_components.dynamic_thermostat.hvac_device.entity_port import make_port
+from custom_components.dynamic_thermostat.hvac_device.generic_hvac_device import (
     GenericHVACDevice,
 )
-from custom_components.dual_smart_thermostat.hvac_device.switch_port import SwitchPort
+from custom_components.dynamic_thermostat.hvac_device.switch_port import SwitchPort
 from tests import common, setup_switch
 
 
@@ -1302,7 +1302,7 @@ async def test_entity_cannot_be_its_own_device(hass: HomeAssistant, caplog) -> N
     assert "itself" in caplog.text
 
 
-CHILDREN_KEY = "dual_smart_thermostat_climate_children"
+CHILDREN_KEY = "dynamic_thermostat_climate_children"
 
 
 async def test_child_is_shared_until_the_last_port_releases_it(
@@ -2053,7 +2053,7 @@ async def test_fan_step_defaults_shared_climate_fan_flags_off_in_the_flow(
     mock_hass_flow,
 ) -> None:
     """The config flow fan step offers fan_on_with_ac/heater off for a shared climate."""
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = mock_hass_flow

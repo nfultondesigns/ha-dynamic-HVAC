@@ -26,7 +26,7 @@ from homeassistant.setup import async_setup_component
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 import pytest
 
-from custom_components.dual_smart_thermostat.const import DOMAIN
+from custom_components.dynamic_thermostat.const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 

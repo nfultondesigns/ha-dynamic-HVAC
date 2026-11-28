@@ -2,7 +2,7 @@
 
 ## Overview
 
-The dual smart thermostat configuration flow must follow specific ordering rules to ensure that configuration steps appear in the correct sequence based on their dependencies.
+The dynamic thermostat configuration flow must follow specific ordering rules to ensure that configuration steps appear in the correct sequence based on their dependencies.
 
 ## Critical Ordering Rules
 

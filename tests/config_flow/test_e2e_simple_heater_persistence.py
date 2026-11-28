@@ -19,7 +19,7 @@ from homeassistant.const import CONF_NAME
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     CONF_COMFORT_FLOOR_TEMP,
@@ -45,8 +45,8 @@ async def test_simple_heater_minimal_config_persistence(hass):
     Tests the simple_heater system type with fan feature and tolerance changes.
     This is the baseline test for persistence with minimal configuration.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()
@@ -247,8 +247,8 @@ async def test_simple_heater_all_features_persistence(hass):
     - openings ✅
     - presets ✅
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow with all features =====
     config_flow = ConfigFlowHandler()
@@ -428,7 +428,7 @@ async def test_simple_heater_floor_heating_only_persistence(hass):
     Validates that when only one feature is enabled, the configuration
     persists correctly and other features remain unconfigured.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     config_flow = ConfigFlowHandler()
     config_flow.hass = hass
@@ -481,7 +481,7 @@ async def test_simple_heater_floor_heating_only_persistence(hass):
 @pytest.mark.asyncio
 async def test_simple_heater_floor_options_save_new_tolerance_and_comfort(hass):
     """Options flow floor step persists changed tolerance and comfort floor."""
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     config_entry = MockConfigEntry(
         domain=DOMAIN,
@@ -541,7 +541,7 @@ async def test_simple_heater_openings_scope_and_timeout_saved(hass):
     Expected: opening_scope="heat" and timeout_openings_open=300 should
     both be present in the final config.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -605,7 +605,7 @@ async def test_simple_heater_openings_scope_all_is_cleaned(hass):
     The clean_openings_scope function removes scope="all" because
     "all" is the default behavior when no scope is specified.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -662,7 +662,7 @@ async def test_simple_heater_openings_multiple_timeout_values(hass):
     Validates that the timeout configuration is flexible and preserves
     whatever value the user specifies.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
 
     flow = ConfigFlowHandler()
     flow.hass = hass
@@ -736,7 +736,7 @@ class TestSimpleHeaterLegacyTolerancesPersistence:
 
         Phase 6: E2E Persistence & System Type Coverage (T047)
         """
-        from custom_components.dual_smart_thermostat.const import (
+        from custom_components.dynamic_thermostat.const import (
             CONF_COOL_TOLERANCE,
             CONF_HEAT_TOLERANCE,
         )
@@ -763,7 +763,7 @@ class TestSimpleHeaterLegacyTolerancesPersistence:
         assert CONF_COOL_TOLERANCE not in config_entry.data
 
         # Step 4: Open options flow
-        from custom_components.dual_smart_thermostat.options_flow import (
+        from custom_components.dynamic_thermostat.options_flow import (
             OptionsFlowHandler,
         )
 
@@ -823,12 +823,12 @@ async def test_simple_heater_repeated_options_flow_precision_persistence(hass):
     This test ensures the fix for AC only (issue #484/#479) also works for
     simple_heater since they share the same OptionsFlowHandler.
     """
-    from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-    from custom_components.dual_smart_thermostat.const import (
+    from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+    from custom_components.dynamic_thermostat.const import (
         CONF_PRECISION,
         CONF_TEMP_STEP,
     )
-    from custom_components.dual_smart_thermostat.options_flow import OptionsFlowHandler
+    from custom_components.dynamic_thermostat.options_flow import OptionsFlowHandler
 
     # ===== STEP 1: Complete config flow =====
     config_flow = ConfigFlowHandler()

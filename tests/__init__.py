@@ -1,4 +1,4 @@
-"""dual_smart_thermostat tests."""
+"""dynamic_thermostat tests."""
 
 import datetime
 import logging
@@ -34,7 +34,7 @@ from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_MAX_FLOOR_TEMP,
     CONF_MIN_FLOOR_TEMP,
     DOMAIN,

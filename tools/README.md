@@ -1,6 +1,6 @@
 # Development Tools
 
-This directory contains development and configuration tools for the Dual Smart Thermostat component.
+This directory contains development and configuration tools for the Dynamic Thermostat component.
 
 ## Configuration Dependency Tools
 

@@ -1,5 +1,5 @@
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: reload
     heater: switch.any
     target_sensor: sensor.any

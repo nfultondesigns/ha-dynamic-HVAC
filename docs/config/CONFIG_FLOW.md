@@ -1,10 +1,10 @@
-# Dual Smart Thermostat Config Flow
+# Dynamic Thermostat Config Flow
 
-This document describes the implementation of the config flow for the Dual Smart Thermostat integration.
+This document describes the implementation of the config flow for the Dynamic Thermostat integration.
 
 ## Overview
 
-The config flow provides a user-friendly way to configure the Dual Smart Thermostat through the Home Assistant UI instead of requiring YAML configuration. It follows Home Assistant's best practices and uses the SchemaConfigFlowHandler pattern.
+The config flow provides a user-friendly way to configure the Dynamic Thermostat through the Home Assistant UI instead of requiring YAML configuration. It follows Home Assistant's best practices and uses the SchemaConfigFlowHandler pattern.
 
 ## Flow Structure
 
@@ -88,12 +88,12 @@ Comprehensive tests cover:
 ### Setting up a new thermostat
 1. Go to Settings → Devices & Services
 2. Click "Add Integration"
-3. Search for "Dual Smart Thermostat"
+3. Search for "Dynamic Thermostat"
 4. Follow the 4-step configuration process
 
 ### Modifying an existing thermostat
 1. Go to Settings → Devices & Services
-2. Find the Dual Smart Thermostat integration
+2. Find the Dynamic Thermostat integration
 3. Click "Configure"
 4. Modify settings in the options flow
 
@@ -107,7 +107,7 @@ Comprehensive tests cover:
 
 ## Future Enhancements
 
-The current implementation covers approximately 80% of the dual smart thermostat's configuration options. Future enhancements could include:
+The current implementation covers approximately 80% of the dynamic thermostat's configuration options. Future enhancements could include:
 
 - Fan control settings
 - Humidity control (dehumidifier/dryer)

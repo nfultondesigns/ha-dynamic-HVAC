@@ -17,7 +17,7 @@
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Seasonal Smart Thermostat"
     heater: switch.heater
     cooler: switch.cooler
@@ -63,7 +63,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Weather-Adaptive Thermostat"
     heater: switch.heater
     cooler: switch.cooler
@@ -134,7 +134,7 @@ climate:
 #     unit_of_measurement: "°C"
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "User-Adjustable Thermostat"
     heater: switch.heater
     cooler: switch.cooler
@@ -169,7 +169,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Time-Aware Thermostat"
     heater: switch.heater
     target_sensor: sensor.temperature
@@ -220,7 +220,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Template Range Thermostat"
     heater: switch.heater
     cooler: switch.cooler
@@ -269,7 +269,7 @@ climate:
 # ========================================
 
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: "Smart Adaptive Thermostat"
     heater: switch.heater
     cooler: switch.cooler
@@ -494,7 +494,7 @@ climate:
 #    logger:
 #      default: info
 #      logs:
-#        custom_components.dual_smart_thermostat: debug
+#        custom_components.dynamic_thermostat: debug
 #
 #    Check logs for template evaluation errors
 #
@@ -543,7 +543,7 @@ climate:
 # ========================================
 
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Smart Floor Heat"
 #     heater: switch.floor_heater
 #     target_sensor: sensor.room_temperature
@@ -589,7 +589,7 @@ climate:
 #     icon: mdi:account-multiple
 #
 # climate:
-#   - platform: dual_smart_thermostat
+#   - platform: dynamic_thermostat
 #     name: "Guest-Aware Thermostat"
 #     heater: switch.heater
 #     target_sensor: sensor.temperature
@@ -632,7 +632,7 @@ climate:
 # Home Assistant Template Documentation:
 #   https://www.home-assistant.io/docs/configuration/templating/
 #
-# Dual Smart Thermostat Documentation:
+# Dynamic Thermostat Documentation:
 #   https://github.com/swingerman/ha-dual-smart-thermostat
 #
 # Template Testing:

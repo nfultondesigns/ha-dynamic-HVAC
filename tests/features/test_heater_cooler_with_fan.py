@@ -11,8 +11,8 @@ from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_COOLER,
     CONF_FAN,
     CONF_FAN_HOT_TOLERANCE,
@@ -113,7 +113,7 @@ class TestHeaterCoolerWithFan:
         Acceptance Criteria: Numeric fields have correct defaults when not provided
         Bug fix: fan_hot_tolerance field was missing (2025-01-06)
         """
-        from custom_components.dual_smart_thermostat.schemas import get_fan_schema
+        from custom_components.dynamic_thermostat.schemas import get_fan_schema
 
         schema = get_fan_schema(defaults=None)
 
@@ -140,7 +140,7 @@ class TestHeaterCoolerWithFan:
         """
         import voluptuous as vol
 
-        from custom_components.dual_smart_thermostat.schemas import get_fan_schema
+        from custom_components.dynamic_thermostat.schemas import get_fan_schema
 
         schema = get_fan_schema(defaults=None)
 
@@ -210,7 +210,7 @@ class TestHeaterCoolerWithFan:
 
         Acceptance Criteria: Feature settings match schema definitions
         """
-        from custom_components.dual_smart_thermostat.schemas import get_fan_schema
+        from custom_components.dynamic_thermostat.schemas import get_fan_schema
 
         schema = get_fan_schema(defaults=None)
 

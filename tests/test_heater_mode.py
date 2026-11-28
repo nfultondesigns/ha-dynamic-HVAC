@@ -1,4 +1,4 @@
-"""The tests for the dual_smart_thermostat."""
+"""The tests for the dynamic_thermostat."""
 
 import datetime
 from datetime import timedelta
@@ -44,17 +44,17 @@ from homeassistant.util.unit_system import METRIC_SYSTEM
 import pytest
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     ATTR_HVAC_ACTION_REASON,
     DOMAIN,
     PRESET_ANTI_FREEZE,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason import (
     SET_HVAC_ACTION_REASON_SIGNAL,
     HVACActionReason,
     HVACActionReasonExternal,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason_internal import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason_internal import (
     HVACActionReasonInternal,
 )
 

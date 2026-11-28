@@ -9,27 +9,27 @@ import homeassistant.core as ha
 from homeassistant.core import HomeAssistant, callback
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     FAN_MODE_TO_PERCENTAGE,
     PERCENTAGE_TO_FAN_MODE,
 )
-from custom_components.dual_smart_thermostat.hvac_device.climate_child import (
+from custom_components.dynamic_thermostat.hvac_device.climate_child import (
     acquire_climate_child,
 )
-from custom_components.dual_smart_thermostat.hvac_device.fan_device import FanDevice
-from custom_components.dual_smart_thermostat.hvac_device.fan_speed import (
+from custom_components.dynamic_thermostat.hvac_device.fan_device import FanDevice
+from custom_components.dynamic_thermostat.hvac_device.fan_speed import (
     FanSpeedControl,
 )
-from custom_components.dual_smart_thermostat.managers.environment_manager import (
+from custom_components.dynamic_thermostat.managers.environment_manager import (
     EnvironmentManager,
 )
-from custom_components.dual_smart_thermostat.managers.feature_manager import (
+from custom_components.dynamic_thermostat.managers.feature_manager import (
     FeatureManager,
 )
-from custom_components.dual_smart_thermostat.managers.hvac_power_manager import (
+from custom_components.dynamic_thermostat.managers.hvac_power_manager import (
     HvacPowerManager,
 )
-from custom_components.dual_smart_thermostat.managers.opening_manager import (
+from custom_components.dynamic_thermostat.managers.opening_manager import (
     OpeningManager,
 )
 from tests import common
@@ -776,7 +776,7 @@ async def test_climate_supported_features_includes_fan_mode_when_supported(
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -845,7 +845,7 @@ async def test_climate_supported_features_excludes_fan_mode_when_switch(
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -907,7 +907,7 @@ async def test_climate_supported_features_excludes_fan_mode_when_no_fan(
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -960,7 +960,7 @@ async def test_climate_fan_mode_property_returns_current_mode(hass: HomeAssistan
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1024,7 +1024,7 @@ async def test_climate_fan_mode_property_none_when_not_supported(hass: HomeAssis
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1081,7 +1081,7 @@ async def test_climate_fan_modes_property_returns_available_modes(hass: HomeAssi
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1145,7 +1145,7 @@ async def test_climate_fan_modes_property_none_when_not_supported(hass: HomeAssi
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1202,7 +1202,7 @@ async def test_climate_async_set_fan_mode_service(hass: HomeAssistant):
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1274,7 +1274,7 @@ async def test_climate_async_set_fan_mode_updates_state(hass: HomeAssistant):
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1349,7 +1349,7 @@ async def test_climate_async_set_fan_mode_when_not_supported(hass: HomeAssistant
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1415,7 +1415,7 @@ async def test_fan_mode_appears_in_extra_state_attributes(hass: HomeAssistant):
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1489,7 +1489,7 @@ async def test_fan_mode_not_in_attributes_when_not_supported(hass: HomeAssistant
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1550,7 +1550,7 @@ async def test_fan_mode_restored_after_restart(hass: HomeAssistant):
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1635,7 +1635,7 @@ async def test_fan_mode_restoration_when_old_state_has_no_fan_mode(hass: HomeAss
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1720,7 +1720,7 @@ async def test_fan_mode_restoration_when_fan_device_does_not_support_mode(
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1792,7 +1792,7 @@ async def test_fan_activates_with_restored_fan_mode(hass: HomeAssistant):
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 
@@ -1946,7 +1946,7 @@ async def test_climate_gains_fan_mode_when_fan_entity_appears_late(
     from homeassistant.setup import async_setup_component
     from homeassistant.util.unit_system import METRIC_SYSTEM
 
-    from custom_components.dual_smart_thermostat.const import DOMAIN
+    from custom_components.dynamic_thermostat.const import DOMAIN
 
     from . import common
 

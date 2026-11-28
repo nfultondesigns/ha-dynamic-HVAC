@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-This document provides solutions to common issues with the Dual Smart Thermostat integration.
+This document provides solutions to common issues with the Dynamic Thermostat integration.
 
 ## Table of Contents
 
@@ -37,7 +37,7 @@ This document provides solutions to common issues with the Dual Smart Thermostat
 
 ```yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: My Thermostat
     heater: switch.my_heater
     target_sensor: sensor.my_temperature
@@ -76,7 +76,7 @@ If your HVAC device doesn't have these issues, you can safely disable keep-alive
 **Solution:**
 ```yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: My Thermostat
     heater: switch.correct_entity_id  # Verify this is correct
     target_sensor: sensor.my_temperature
@@ -238,7 +238,7 @@ away_temp: "{{ states('input_number.away_temp') | float(18) }}"
    logger:
      default: info
      logs:
-       custom_components.dual_smart_thermostat: debug
+       custom_components.dynamic_thermostat: debug
    ```
 
 ### Template Returns Unexpected Value
@@ -406,7 +406,7 @@ This prevents the thermostat from becoming non-functional if a template has temp
 ```yaml
 # In configuration.yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: My Thermostat
     heater: switch.heater
     target_sensor: sensor.temp
@@ -444,7 +444,7 @@ climate:
 1. **Reduce tolerance if needed:**
 ```yaml
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     # ... other config ...
     cold_tolerance: 0.1  # More responsive
     hot_tolerance: 0.1
@@ -472,7 +472,7 @@ climate:
    ```yaml
    # ❌ Fan tolerance has no effect — no cooler path
    climate:
-     - platform: dual_smart_thermostat
+     - platform: dynamic_thermostat
        heater: switch.heater
        fan: switch.fan
        fan_hot_tolerance: 0.5
@@ -480,7 +480,7 @@ climate:
 
    # ✅ Correct — fan tolerance works with a cooler
    climate:
-     - platform: dual_smart_thermostat
+     - platform: dynamic_thermostat
        heater: switch.heater
        cooler: switch.cooler
        fan: switch.fan
@@ -536,7 +536,7 @@ When you switch to DRY mode, temperature control stops. When you switch to HEAT 
 ```yaml
 # For heat_cool mode, need BOTH
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     heater: switch.heater
     cooler: switch.cooler
     target_sensor: sensor.temp
@@ -602,7 +602,7 @@ climate:
 
 2. **Check logs:**
    - Settings → System → Logs
-   - Filter for "dual_smart_thermostat"
+   - Filter for "dynamic_thermostat"
    - Look for setup errors
 
 **Common Causes:**
@@ -620,13 +620,13 @@ heater: switch.heater
 ```yaml
 # ❌ Missing target_sensor
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: My Thermostat
     heater: switch.heater
 
 # ✅ Include required fields
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     name: My Thermostat
     heater: switch.heater
     target_sensor: sensor.temperature  # Required
@@ -636,14 +636,14 @@ climate:
 ```yaml
 # ❌ Can't use both ac_mode and heat_cool_mode
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     # ...
     ac_mode: true
     heat_cool_mode: true  # Conflict!
 
 # ✅ Choose one mode
 climate:
-  - platform: dual_smart_thermostat
+  - platform: dynamic_thermostat
     # ...
     heat_cool_mode: true
 ```
@@ -678,7 +678,7 @@ Add to `configuration.yaml`:
 logger:
   default: info
   logs:
-    custom_components.dual_smart_thermostat: debug
+    custom_components.dynamic_thermostat: debug
 ```
 
 This provides detailed logs for:

@@ -6,10 +6,10 @@ from unittest.mock import MagicMock
 from homeassistant.components.climate import HVACMode
 import pytest
 
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason import (
     HVACActionReason,
 )
-from custom_components.dual_smart_thermostat.managers.auto_mode_evaluator import (
+from custom_components.dynamic_thermostat.managers.auto_mode_evaluator import (
     AutoDecision,
     AutoModeEvaluator,
 )

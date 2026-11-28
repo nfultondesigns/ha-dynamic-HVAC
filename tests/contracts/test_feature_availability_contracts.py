@@ -28,8 +28,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from custom_components.dual_smart_thermostat.config_flow import ConfigFlowHandler
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.config_flow import ConfigFlowHandler
+from custom_components.dynamic_thermostat.const import (
     CONF_SYSTEM_TYPE,
     DOMAIN,
     SYSTEM_TYPE_AC_ONLY,

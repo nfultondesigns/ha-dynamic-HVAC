@@ -2,8 +2,8 @@
 
 import pytest
 
-from custom_components.dual_smart_thermostat.const import CONF_OPENINGS_SCOPE
-from custom_components.dual_smart_thermostat.feature_steps.openings import OpeningsSteps
+from custom_components.dynamic_thermostat.const import CONF_OPENINGS_SCOPE
+from custom_components.dynamic_thermostat.feature_steps.openings import OpeningsSteps
 
 
 class MockFlowInstance:

@@ -3,8 +3,8 @@
 import pytest
 import voluptuous as vol
 
-from custom_components.dual_smart_thermostat.climate import PLATFORM_SCHEMA
-from custom_components.dual_smart_thermostat.climate_roles import (
+from custom_components.dynamic_thermostat.climate import PLATFORM_SCHEMA
+from custom_components.dynamic_thermostat.climate_roles import (
     allowed_control_styles,
     allowed_domains,
     applicable_offset_keys,
@@ -17,7 +17,7 @@ from custom_components.dual_smart_thermostat.climate_roles import (
     sensor_required,
     unsupported_climate_roles,
 )
-from custom_components.dual_smart_thermostat.const import CONF_AUX_HEATER, ControlStyle
+from custom_components.dynamic_thermostat.const import CONF_AUX_HEATER, ControlStyle
 
 
 def test_is_climate_entity_by_domain() -> None:
@@ -116,7 +116,7 @@ def test_sensor_required_unless_a_climate_role_supplies_it():
 
 def _yaml(**extra):
     return {
-        "platform": "dual_smart_thermostat",
+        "platform": "dynamic_thermostat",
         "name": "t",
         "target_sensor": "sensor.t",
         **extra,
@@ -125,7 +125,7 @@ def _yaml(**extra):
 
 def test_follow_option_defaults_to_on() -> None:
     """Without the key, following is on (the FeatureManager applies the default)."""
-    from custom_components.dual_smart_thermostat.managers.feature_manager import (
+    from custom_components.dynamic_thermostat.managers.feature_manager import (
         FeatureManager,
     )
 

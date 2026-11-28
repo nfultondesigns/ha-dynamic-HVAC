@@ -2,14 +2,14 @@
 
 from homeassistant.core import HomeAssistant
 
-from custom_components.dual_smart_thermostat.const import ATTR_HVAC_ACTION_REASON
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason import (
+from custom_components.dynamic_thermostat.const import ATTR_HVAC_ACTION_REASON
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason import (
     HVACActionReason,
 )
-from custom_components.dual_smart_thermostat.hvac_action_reason.hvac_action_reason_external import (
+from custom_components.dynamic_thermostat.hvac_action_reason.hvac_action_reason_external import (
     HVACActionReasonExternal,
 )
-from custom_components.dual_smart_thermostat.sensor import STATE_NONE
+from custom_components.dynamic_thermostat.sensor import STATE_NONE
 
 from . import common, setup_comp_heat, setup_sensor, setup_switch  # noqa: F401
 

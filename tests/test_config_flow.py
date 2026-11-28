@@ -1,4 +1,4 @@
-"""Test the Dual Smart Thermostat config flow."""
+"""Test the Dynamic Thermostat config flow."""
 
 from unittest.mock import patch
 
@@ -8,7 +8,7 @@ from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 import pytest
 
-from custom_components.dual_smart_thermostat.const import (
+from custom_components.dynamic_thermostat.const import (
     CONF_COLD_TOLERANCE,
     CONF_COOLER,
     CONF_HEATER,
@@ -24,7 +24,7 @@ from custom_components.dual_smart_thermostat.const import (
 async def test_config_flow_basic(hass: HomeAssistant) -> None:
     """Test the basic config flow."""
     with patch(
-        "custom_components.dual_smart_thermostat.async_setup_entry",
+        "custom_components.dynamic_thermostat.async_setup_entry",
         return_value=True,
     ) as mock_setup_entry:
         result = await hass.config_entries.flow.async_init(
@@ -99,7 +99,7 @@ async def test_config_flow_validation_errors(hass: HomeAssistant) -> None:
 async def test_config_flow_with_presets(hass: HomeAssistant) -> None:
     """Test the config flow with presets."""
     with patch(
-        "custom_components.dual_smart_thermostat.async_setup_entry",
+        "custom_components.dynamic_thermostat.async_setup_entry",
         return_value=True,
     ):
         result = await hass.config_entries.flow.async_init(
@@ -162,7 +162,7 @@ async def test_options_flow(hass: HomeAssistant) -> None:
         # Create a mock config entry for the test
         from pytest_homeassistant.common import MockConfigEntry
 
-        from custom_components.dual_smart_thermostat.const import CONF_TARGET_TEMP
+        from custom_components.dynamic_thermostat.const import CONF_TARGET_TEMP
 
         config_entry = MockConfigEntry(
             domain=DOMAIN,
