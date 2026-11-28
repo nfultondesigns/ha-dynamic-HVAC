@@ -1,0 +1,38 @@
+name: Format code
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install formatters
+        run: pip install isort black
+
+      - name: Format
+        run: |
+          isort .
+          black .
+          isort . --check-only
+          black --check .
+
+      - name: Commit
+        run: |
+          git config user.name "nfultondesigns"
+          git config user.email "nfultondesigns@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "Nothing to format"
+            exit 0
+          fi
+          git commit -q -am "Format code with isort and black"
+          git push origin HEAD:master
