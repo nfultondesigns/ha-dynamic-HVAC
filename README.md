@@ -1,6 +1,6 @@
-# Dual Smart Thermostat (modified by nfultondesigns)
+# Dynamic Thermostat
 
-Developed by [Miklos Szanyi (swingerman)](https://github.com/swingerman/ha-dual-smart-thermostat). Modified by [nfultondesigns](https://github.com/nfultondesigns).
+Based on Dual Smart Thermostat, developed by [Miklos Szanyi (swingerman)](https://github.com/swingerman/ha-dual-smart-thermostat). Modified by [nfultondesigns](https://github.com/nfultondesigns).
 
 ![Release](https://img.shields.io/github/v/release/nfultondesigns/ha-dynamic-HVAC?style=for-the-badge)
 
@@ -27,7 +27,7 @@ The Marketplace installs from this repository's GitHub releases, so a release mu
 
 ## Changes in this fork
 
-- Renamed to "Dual Smart Thermostat (modified by nfultondesigns)" in the integration manifest and the Marketplace listing.
+- Renamed to "Dynamic Thermostat" in the integration manifest and the Marketplace listing. The integration domain is still `dual_smart_thermostat`.
 - Documentation, issue tracker and install links point at this repository.
 - Version numbering restarts at v1.0.0 for this fork.
 
