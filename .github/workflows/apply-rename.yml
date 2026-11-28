@@ -1,0 +1,23 @@
+name: Apply Dynamic Thermostat rename (one-time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply rename
+        run: |
+          git config user.name "nfultondesigns"
+          git config user.email "nfultondesigns@users.noreply.github.com"
+          python3 tools/apply_rename.py
+          git commit -q -m "Rename to Dynamic Thermostat (domain dynamic_thermostat)" -m "Full rename of the integration, based on Dual Smart Thermostat by Miklos Szanyi (swingerman): folder, domain, class, UI strings, translations, tests, examples and docs. Move the climate entity to the Home Assistant native temperature API and require HA 2026.11.0. Remove the upstream project's development and AI assistant files. Add NOTICE and a new changelog; keep the upstream changelog under docs/upstream."
+          git push origin HEAD:master
