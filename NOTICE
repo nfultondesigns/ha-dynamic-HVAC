@@ -1,0 +1,20 @@
+Dual Smart Thermostat (modified by nfultondesigns)
+
+Developed by Miklos Szanyi (swingerman):
+https://github.com/swingerman/ha-dual-smart-thermostat
+Copyright 2020 Miklos Szanyi. Licensed under the Apache License, Version 2.0
+(see LICENSE), with the original MIT notice kept in LICENSE.md.
+
+Modified by nfultondesigns:
+https://github.com/nfultondesigns/ha-dynamic-HVAC
+
+This fork is based on upstream commit 21723a71fc87a3b4eb8fa7665f684e17f1891ab5
+(upstream version v0.14.0).
+
+Files changed by nfultondesigns:
+- custom_components/dual_smart_thermostat/manifest.json: name, codeowners,
+  documentation and issue tracker links, version.
+- hacs.json: name.
+- README.md: replaced with fork credits, install instructions and a link to the
+  upstream documentation.
+- NOTICE: added.

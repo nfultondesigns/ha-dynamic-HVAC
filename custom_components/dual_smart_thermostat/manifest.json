@@ -1,8 +1,8 @@
 {
   "domain": "dual_smart_thermostat",
-  "name": "Dual Smart Thermostat",
+  "name": "Dual Smart Thermostat (modified by nfultondesigns)",
   "codeowners": [
-    "@swingerman"
+    "@nfultondesigns"
   ],
   "config_flow": true,
   "dependencies": [
@@ -15,10 +15,10 @@
     "input_boolean",
     "input_number"
   ],
-  "documentation": "https://github.com/swingerman/ha-dual-smart-thermostat.git",
+  "documentation": "https://github.com/nfultondesigns/ha-dynamic-HVAC",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/swingerman/ha-dual-smart-thermostat/issues",
+  "issue_tracker": "https://github.com/nfultondesigns/ha-dynamic-HVAC/issues",
   "requirements": [],
-  "version": "v0.14.0"
+  "version": "v1.0.0"
 }
