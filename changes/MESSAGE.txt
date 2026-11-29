@@ -1,0 +1,7 @@
+Heater and AC control by set temperature
+
+New control style for climate-backed heaters and ACs: this thermostat
+decides when to run the device and switches it by changing its set
+temperature (an on and an off temperature, for example 85/65 F for a
+furnace thermostat). The device stays in its heat or cool mode. Setup
+asks for both temperatures on a follow-up page.
