@@ -19,6 +19,7 @@ from .const import (
     CONF_AUX_HEATER,
     CONF_AUX_HEATING_DUAL_MODE,
     CONF_AUX_HEATING_TIMEOUT,
+    CONF_BACKUP_HEATER,
     CONF_COLD_TOLERANCE,
     CONF_COOL_TOLERANCE,
     CONF_COOLER,
@@ -53,6 +54,7 @@ from .const import (
     SYSTEM_TYPE_SIMPLE_HEATER,
 )
 from .feature_steps import (
+    BackupHeaterSteps,
     ClimateControlSteps,
     FanSteps,
     FloorSteps,
@@ -88,6 +90,7 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
         self.humidity_steps = HumiditySteps()
         self.presets_steps = PresetsSteps()
         self.floor_steps = FloorSteps()
+        self.backup_heater_steps = BackupHeaterSteps()
 
     def _entry_id(self) -> str | None:
         return self.config_entry.entry_id
@@ -103,6 +106,8 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
             "climate_control_options_shown",
             "dual_stage_options_shown",
             "floor_options_shown",
+            "backup_heater_options_shown",
+            "configure_backup_heater",
             "features_shown",
             "fan_options_shown",
             "humidity_options_shown",
@@ -600,6 +605,14 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
             self.collected_config["floor_options_shown"] = True
             return await self.async_step_floor_options()
 
+        # Show backup heater options if a backup heater is configured
+        if (
+            current_config.get(CONF_BACKUP_HEATER)
+            and "backup_heater_options_shown" not in self.collected_config
+        ):
+            self.collected_config["backup_heater_options_shown"] = True
+            return await self.async_step_backup_heater_options()
+
         # Show fan options if fan is configured
         if (
             current_config.get(CONF_FAN)
@@ -774,6 +787,35 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
         """Delegate floor heating options to shared FloorSteps handler."""
         current_config = self._get_current_config()
         return await self.floor_steps.async_step_options(
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_options_next_step,
+            current_config,
+        )
+
+    async def async_step_backup_heater_options(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Backup heater: device, degrees below target, control type."""
+        current_config = {**self._get_current_config(), **self.collected_config}
+        return await self.backup_heater_steps.async_step_device(
+            "backup_heater_options",
+            "backup_heater_setpoints_options",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_options_next_step,
+            current_config,
+        )
+
+    async def async_step_backup_heater_setpoints_options(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Backup heater controlled by set temperature: on and off temperatures."""
+        current_config = {**self._get_current_config(), **self.collected_config}
+        return await self.backup_heater_steps.async_step_setpoints(
+            "backup_heater_setpoints_options",
             self,
             user_input,
             self.collected_config,

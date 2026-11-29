@@ -227,3 +227,22 @@ DEFAULT_HEATER_ON_TEMP = 29.5
 DEFAULT_HEATER_OFF_TEMP = 18.5
 DEFAULT_COOLER_ON_TEMP = 15.5
 DEFAULT_COOLER_OFF_TEMP = 30.0
+
+# Backup heater: extra heat when the room falls well below the target.
+CONF_BACKUP_HEATER = "backup_heater"
+CONF_BACKUP_HEATER_DELTA = "backup_heater_delta"
+CONF_BACKUP_HEATER_CONTROL = "backup_heater_control"
+CONF_BACKUP_HEATER_ON_TEMP = "backup_heater_on_temp"
+CONF_BACKUP_HEATER_OFF_TEMP = "backup_heater_off_temp"
+BACKUP_CONTROL_ON_OFF = "on_off"
+BACKUP_CONTROL_SETPOINT = "setpoint_switch"
+BACKUP_CONTROLS = (BACKUP_CONTROL_ON_OFF, BACKUP_CONTROL_SETPOINT)
+# Degrees below the target that bring the backup heater on (Celsius, about 5°F).
+DEFAULT_BACKUP_HEATER_DELTA = 2.8
+BACKUP_HEATER_KEYS = (
+    CONF_BACKUP_HEATER,
+    CONF_BACKUP_HEATER_DELTA,
+    CONF_BACKUP_HEATER_CONTROL,
+    CONF_BACKUP_HEATER_ON_TEMP,
+    CONF_BACKUP_HEATER_OFF_TEMP,
+)

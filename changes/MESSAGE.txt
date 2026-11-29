@@ -1,8 +1,0 @@
-Backup heater
-
-Optional second heat source that turns on when the room is a set number
-of degrees below the heating target and off once the room reaches the
-target. It can be a switch or a thermostat, controlled on/off or by set
-temperature (on and off temperatures). It stays off while the thermostat
-is off or an opening pauses heating. Setup: a Backup heater checkbox on
-the features page, then the device, degrees below target and control.

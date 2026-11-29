@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from homeassistant.components.binary_sensor import DOMAIN as BINARY_SENSOR_DOMAIN
+from homeassistant.components.climate import DOMAIN as CLIMATE_DOMAIN
 from homeassistant.components.input_boolean import DOMAIN as INPUT_BOOLEAN_DOMAIN
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
@@ -26,10 +27,17 @@ from .climate_roles import (
     setpoint_switch_keys,
 )
 from .const import (
+    BACKUP_CONTROL_ON_OFF,
+    BACKUP_CONTROLS,
     CONF_AC_MODE,
     CONF_AUX_HEATER,
     CONF_AUX_HEATING_DUAL_MODE,
     CONF_AUX_HEATING_TIMEOUT,
+    CONF_BACKUP_HEATER,
+    CONF_BACKUP_HEATER_CONTROL,
+    CONF_BACKUP_HEATER_DELTA,
+    CONF_BACKUP_HEATER_OFF_TEMP,
+    CONF_BACKUP_HEATER_ON_TEMP,
     CONF_COLD_TOLERANCE,
     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     CONF_COMFORT_FLOOR_TEMP,
@@ -77,6 +85,7 @@ from .const import (
     CONF_TARGET_TEMP_HIGH,
     CONF_TARGET_TEMP_LOW,
     CONF_TEMP_STEP,
+    DEFAULT_BACKUP_HEATER_DELTA,
     DEFAULT_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     DEFAULT_CONTROL_STYLE,
     DEFAULT_COOLER_OFF_TEMP,
@@ -763,6 +772,59 @@ def get_climate_setpoints_schema(
     return vol.Schema(schema)
 
 
+def get_backup_heater_schema(hass=None, defaults: dict[str, Any] | None = None):
+    """Backup heater: the device, how far below target it comes on, how to control it."""
+    defaults = defaults or {}
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_BACKUP_HEATER,
+                description={"suggested_value": defaults.get(CONF_BACKUP_HEATER)},
+            ): get_entity_selector(
+                [SWITCH_DOMAIN, INPUT_BOOLEAN_DOMAIN, CLIMATE_DOMAIN]
+            ),
+            vol.Required(
+                CONF_BACKUP_HEATER_DELTA,
+                default=defaults.get(
+                    CONF_BACKUP_HEATER_DELTA,
+                    default_tolerance(hass, DEFAULT_BACKUP_HEATER_DELTA),
+                ),
+            ): get_tolerance_selector(hass=hass, min_value=0.5, max_value=10, step=0.5),
+            vol.Required(
+                CONF_BACKUP_HEATER_CONTROL,
+                default=defaults.get(CONF_BACKUP_HEATER_CONTROL, BACKUP_CONTROL_ON_OFF),
+            ): get_select_selector(
+                list(BACKUP_CONTROLS), translation_key="backup_heater_control"
+            ),
+        }
+    )
+
+
+def get_backup_heater_setpoints_schema(
+    hass=None, defaults: dict[str, Any] | None = None
+):
+    """Backup heater controlled by set temperature: its on and off temperatures."""
+    defaults = defaults or {}
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_BACKUP_HEATER_ON_TEMP,
+                default=defaults.get(
+                    CONF_BACKUP_HEATER_ON_TEMP,
+                    default_temperature(hass, DEFAULT_HEATER_ON_TEMP),
+                ),
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35, step=0.5),
+            vol.Required(
+                CONF_BACKUP_HEATER_OFF_TEMP,
+                default=defaults.get(
+                    CONF_BACKUP_HEATER_OFF_TEMP,
+                    default_temperature(hass, DEFAULT_HEATER_OFF_TEMP),
+                ),
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35, step=0.5),
+        }
+    )
+
+
 def get_openings_toggle_schema():
     """Get openings toggle schema."""
     return vol.Schema({vol.Optional("openings", default=False): get_boolean_selector()})
@@ -807,9 +869,15 @@ def get_features_schema(
     # Define feature availability by system type
     system_features = {
         SystemType.AC_ONLY: ["fan", "humidity", "openings", "presets"],
-        SystemType.SIMPLE_HEATER: ["floor_heating", "openings", "presets"],
+        SystemType.SIMPLE_HEATER: [
+            "floor_heating",
+            "backup_heater",
+            "openings",
+            "presets",
+        ],
         SystemType.HEATER_COOLER: [
             "floor_heating",
+            "backup_heater",
             "fan",
             "humidity",
             "openings",
@@ -817,12 +885,18 @@ def get_features_schema(
         ],
         SystemType.HEAT_PUMP: [
             "floor_heating",
+            "backup_heater",
             "fan",
             "humidity",
             "openings",
             "presets",
         ],
-        SystemType.DUAL_STAGE: ["floor_heating", "openings", "presets"],
+        SystemType.DUAL_STAGE: [
+            "floor_heating",
+            "backup_heater",
+            "openings",
+            "presets",
+        ],
     }
 
     # Get available features for this system type
@@ -831,6 +905,7 @@ def get_features_schema(
     # Define feature order for consistent UI
     feature_order = [
         "floor_heating",
+        "backup_heater",
         "fan",
         "humidity",
         "openings",

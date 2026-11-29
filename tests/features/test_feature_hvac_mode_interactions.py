@@ -423,6 +423,7 @@ class TestSimpleHeaterModeInteractions:
         feature_fields = [f for f in field_names if f.startswith("configure_")]
         expected_features = [
             "configure_floor_heating",
+            "configure_backup_heater",
             "configure_openings",
             "configure_presets",
         ]

@@ -82,11 +82,17 @@ from .const import (
     ATTR_PREV_TARGET,
     ATTR_PREV_TARGET_HIGH,
     ATTR_PREV_TARGET_LOW,
+    BACKUP_CONTROLS,
     CONF_AC_MODE,
     CONF_AUTO_OUTSIDE_DELTA_BOOST,
     CONF_AUX_HEATER,
     CONF_AUX_HEATING_DUAL_MODE,
     CONF_AUX_HEATING_TIMEOUT,
+    CONF_BACKUP_HEATER,
+    CONF_BACKUP_HEATER_CONTROL,
+    CONF_BACKUP_HEATER_DELTA,
+    CONF_BACKUP_HEATER_OFF_TEMP,
+    CONF_BACKUP_HEATER_ON_TEMP,
     CONF_COLD_TOLERANCE,
     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     CONF_COMFORT_FLOOR_TEMP,
@@ -163,6 +169,7 @@ from .hvac_device.climate_follow import ClimateFollower
 from .hvac_device.controllable_hvac_device import ControlableHVACDevice
 from .hvac_device.hvac_device_factory import HVACDeviceFactory
 from .managers.auto_mode_evaluator import AutoDecision, AutoModeEvaluator
+from .managers.backup_heater_manager import BackupHeaterManager
 from .managers.environment_manager import EnvironmentManager, TargetTemperatures
 from .managers.feature_manager import FeatureManager
 from .managers.hvac_power_manager import HvacPowerManager
@@ -315,6 +322,11 @@ PLATFORM_SCHEMA = vol.All(
             vol.Optional(CONF_HEATER_SETPOINT_OFFSET): vol.Coerce(float),
             vol.Optional(CONF_COOLER_SETPOINT_OFFSET): vol.Coerce(float),
             vol.Optional(CONF_HEATER_ON_TEMP): vol.Coerce(float),
+            vol.Optional(CONF_BACKUP_HEATER): cv.entity_id,
+            vol.Optional(CONF_BACKUP_HEATER_DELTA): vol.Coerce(float),
+            vol.Optional(CONF_BACKUP_HEATER_CONTROL): vol.In(BACKUP_CONTROLS),
+            vol.Optional(CONF_BACKUP_HEATER_ON_TEMP): vol.Coerce(float),
+            vol.Optional(CONF_BACKUP_HEATER_OFF_TEMP): vol.Coerce(float),
             vol.Optional(CONF_HEATER_OFF_TEMP): vol.Coerce(float),
             vol.Optional(CONF_COOLER_ON_TEMP): vol.Coerce(float),
             vol.Optional(CONF_COOLER_OFF_TEMP): vol.Coerce(float),
@@ -535,6 +547,7 @@ def _async_setup_config(
     )
     sensor_key = unique_id or name
     thermostat._action_reason_sensor_key = sensor_key
+    thermostat._backup_heater = BackupHeaterManager(hass, config)
     async_add_entities([thermostat])
 
     # Service to set HVACActionReason.
@@ -613,6 +626,9 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
 
         # opening manager
         self.openings = opening_manager
+
+        # backup heater (set up after the entity is built)
+        self._backup_heater: BackupHeaterManager | None = None
 
         # power manager
         self.power_manager = power_manager
@@ -1254,6 +1270,9 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
             self._hvac_action_reason or HVACActionReason.NONE
         )
 
+        if self._backup_heater is not None and self._backup_heater.configured:
+            attributes["backup_heater_active"] = self._backup_heater.is_active
+
         # Persist the last active (non-off) HVAC mode so it can be resumed on
         # turn_on after a Home Assistant restart (issue #600). Without this the
         # in-memory _last_hvac_mode is lost across restarts and turn_on falls
@@ -1380,6 +1399,7 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
         self._target_humidity = self.environment.target_humidity
 
         await self.hvac_device.async_set_hvac_mode(hvac_mode)
+        await self._async_control_backup_heater()
 
         self._hvac_action_reason = self.hvac_device.HVACActionReason
         self._publish_hvac_action_reason(self._hvac_action_reason)
@@ -1837,10 +1857,12 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
         async with self._temp_lock:
             if self._hvac_mode == HVACMode.AUTO and self._auto_evaluator is not None:
                 await self._async_evaluate_auto_and_dispatch(time=time, force=force)
+                await self._async_control_backup_heater()
                 return
 
             if self.hvac_device.hvac_mode == HVACMode.OFF and time is None:
                 _LOGGER.debug("Climate is off, skipping control")
+                await self._async_control_backup_heater()
                 return
 
             # The emergency stop stands until the sensor reports again:
@@ -1848,9 +1870,11 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
             # Auto mode does the same in its evaluator.
             if self._sensor_stalled:
                 _LOGGER.debug("Sensor stalled, skipping control")
+                await self._async_control_backup_heater()
                 return
 
             await self.hvac_device.async_control_hvac(time, force)
+            await self._async_control_backup_heater()
 
             _LOGGER.debug(
                 "updating HVACActionReason: %s", self.hvac_device.HVACActionReason
@@ -1858,6 +1882,22 @@ class DynamicThermostat(ClimateEntity, RestoreEntity):
 
             self._hvac_action_reason = self.hvac_device.HVACActionReason
             self._publish_hvac_action_reason(self._hvac_action_reason)
+
+    async def _async_control_backup_heater(self) -> None:
+        """Bring the backup heater on or off from the room temperature."""
+        backup = self._backup_heater
+        if backup is None or not backup.configured:
+            return
+        mode = self.hvac_device.hvac_mode
+        target = backup.heat_target(self.environment, mode)
+        opening_open = target is not None and self.openings.any_opening_open(mode)
+        await backup.async_update(
+            mode,
+            self.environment.cur_temp,
+            target,
+            opening_open=opening_open,
+            sensor_stalled=self._sensor_stalled,
+        )
 
     async def _async_control_climate_forced(self, time=None) -> None:
         """Forcefully control the climate device based on config."""

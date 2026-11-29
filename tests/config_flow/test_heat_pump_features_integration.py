@@ -492,6 +492,7 @@ class TestHeatPumpAvailableFeatures:
         # All features should be present
         expected_features = [
             "configure_floor_heating",
+            "configure_backup_heater",
             "configure_fan",
             "configure_humidity",
             "configure_openings",

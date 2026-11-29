@@ -14,9 +14,11 @@ import voluptuous as vol
 from .climate_roles import climate_control_keys, drop_inapplicable
 from .config_validation import validate_config_with_models
 from .const import (
+    BACKUP_HEATER_KEYS,
     CONF_AC_MODE,
     CONF_AUX_HEATER,
     CONF_AUX_HEATING_TIMEOUT,
+    CONF_BACKUP_HEATER,
     CONF_COOLER,
     CONF_FAN,
     CONF_FLOOR_SENSOR,
@@ -34,6 +36,7 @@ from .const import (
     SystemType,
 )
 from .feature_steps import (
+    BackupHeaterSteps,
     ClimateControlSteps,
     FanSteps,
     FloorSteps,
@@ -84,6 +87,7 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
         self.humidity_steps = HumiditySteps()
         self.presets_steps = PresetsSteps()
         self.floor_steps = FloorSteps()
+        self.backup_heater_steps = BackupHeaterSteps()
 
     def _clean_config_for_storage(self, config: dict[str, Any]) -> dict[str, Any]:
         """Remove transient flow state flags and normalize types before saving.
@@ -107,6 +111,8 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             "configure_fan",
             "configure_humidity",
             "configure_floor_heating",
+            "configure_backup_heater",
+            "backup_heater_options_shown",
             "system_type_changed",
         }
         cleaned = {k: v for k, v in config.items() if k not in excluded_flags}
@@ -571,6 +577,33 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             self, user_input, self.collected_config, self._determine_next_step
         )
 
+    async def async_step_backup_heater(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Backup heater: device, degrees below target, control type."""
+        return await self.backup_heater_steps.async_step_device(
+            "backup_heater",
+            "backup_heater_setpoints",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_next_step,
+            self.collected_config,
+        )
+
+    async def async_step_backup_heater_setpoints(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Backup heater controlled by set temperature: on and off temperatures."""
+        return await self.backup_heater_steps.async_step_setpoints(
+            "backup_heater_setpoints",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_next_step,
+            self.collected_config,
+        )
+
     async def async_step_fan_toggle(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
@@ -766,6 +799,13 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             ):
                 return await self.async_step_floor_config()
 
+        # Backup heater, when chosen on the features page.
+        if (
+            self.collected_config.get("configure_backup_heater")
+            and CONF_BACKUP_HEATER not in self.collected_config
+        ):
+            return await self.async_step_backup_heater()
+
         # Floor heating configuration is handled earlier where required.
 
         # For AC-only systems, show fan configuration if enabled
@@ -892,6 +932,10 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
         if CONF_FLOOR_SENSOR in self.collected_config:
             feature_defaults["configure_floor_heating"] = True
 
+        # Backup heater: detected by presence of the backup heater entity
+        if CONF_BACKUP_HEATER in self.collected_config:
+            feature_defaults["configure_backup_heater"] = True
+
         # Fan: detected by presence of fan entity
         if CONF_FAN in self.collected_config:
             feature_defaults["configure_fan"] = True
@@ -929,6 +973,11 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             for key in (CONF_FLOOR_SENSOR, *FLOOR_SETTING_KEYS):
                 self.collected_config.pop(key, None)
             _LOGGER.debug("Floor heating unchecked - clearing floor sensor config")
+
+        # Backup heater unchecked - clear its settings
+        if not user_input.get("configure_backup_heater", False):
+            for key in BACKUP_HEATER_KEYS:
+                self.collected_config.pop(key, None)
 
         # Fan unchecked - clear fan entity and related settings
         if not user_input.get("configure_fan", False):

@@ -55,6 +55,12 @@
         "setpoint": "Börvärde (enheten reglerar sig själv)",
         "setpoint_switch": "On/off by set temperature (this thermostat decides)"
       }
+    },
+    "backup_heater_control": {
+      "options": {
+        "on_off": "On/off",
+        "setpoint_switch": "On/off by set temperature (thermostat)"
+      }
     }
   },
   "services": {
@@ -83,7 +89,9 @@
       "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur.",
       "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
       "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
-      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature.",
+      "backup_heater_is_main_heater": "The backup heater must be a different device from the main heater.",
+      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug."
     },
     "step": {
       "user": {
@@ -190,14 +198,16 @@
           "configure_humidity": "Konfigurera luftfuktighetsstyrning",
           "configure_openings": "Konfigurera fönster-/dörrsensorer",
           "configure_presets": "Konfigurera temperaturförinställningar",
-          "configure_floor_heating": "Konfigurera golvvärmeskydd"
+          "configure_floor_heating": "Konfigurera golvvärmeskydd",
+          "configure_backup_heater": "Backup heater"
         },
         "data_description": {
           "configure_fan": "Aktivera konfiguration av fläktinställningar. Detta gör att du kan ställa in en separat fläktenhet som kan köras oberoende för luftcirkulation.",
           "configure_humidity": "Aktivera konfiguration av övervakning och styrning av luftfuktighet. Detta gör att du kan ställa in luftfuktighetssensorer och avfuktningsläge.",
           "configure_openings": "Aktivera konfiguration av fönster- och dörrsensorer så att termostaten kan pausa driften när öppningar upptäcks.",
           "configure_presets": "Aktivera konfiguration av temperaturförinställningar som Borta, Komfort och Eko för snabba lägesbyten.",
-          "configure_floor_heating": "Aktivera konfiguration av golvtemperaturskydd. När aktiverat kan du ange en golvsensor och max-/mingränser för att skydda ditt golv."
+          "configure_floor_heating": "Aktivera konfiguration av golvtemperaturskydd. När aktiverat kan du ange en golvsensor och max-/mingränser för att skydda ditt golv.",
+          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed."
         }
       },
       "heater_cooler": {
@@ -746,6 +756,32 @@
           "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
           "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
         }
+      },
+      "backup_heater": {
+        "title": "Backup heater",
+        "description": "A second heat source for when the main heat can't keep up or has stopped working. It turns on when the room drops a set number of degrees below the target, and off again once the room reaches the target. It stays off while a door or window that pauses heating is open.",
+        "data": {
+          "backup_heater": "Backup heater",
+          "backup_heater_delta": "Degrees below target to turn it on",
+          "backup_heater_control": "How is the backup heater controlled?"
+        },
+        "data_description": {
+          "backup_heater": "The switch, smart plug or thermostat that runs the backup heat. It must be a different device from your main heater.",
+          "backup_heater_delta": "How far the room has to fall below the target before the backup heater comes on. Example: with a 70°F target and 5°F here, it comes on at 65°F.",
+          "backup_heater_control": "On/off: the device is switched on and off. On/off by set temperature: for a thermostat, it is set to an on temperature to heat and an off temperature to stop; you pick both on the next page."
+        }
+      },
+      "backup_heater_setpoints": {
+        "title": "Backup heater set temperatures",
+        "description": "The set temperatures that make the backup heater's thermostat run and stop.",
+        "data": {
+          "backup_heater_on_temp": "Backup heater on temperature",
+          "backup_heater_off_temp": "Backup heater off temperature"
+        },
+        "data_description": {
+          "backup_heater_on_temp": "Set temperature that makes the backup heater run. Pick one well above any room temperature. Example: 85°F.",
+          "backup_heater_off_temp": "Set temperature that makes the backup heater stop. Pick one well below the room temperature. Example: 65°F."
+        }
       }
     }
   },
@@ -811,14 +847,16 @@
           "configure_humidity": "Konfigurera luftfuktighetsstyrning",
           "configure_openings": "Konfigurera fönster-/dörrsensorer",
           "configure_presets": "Konfigurera temperaturförinställningar",
-          "configure_floor_heating": "Konfigurera golvvärmeskydd"
+          "configure_floor_heating": "Konfigurera golvvärmeskydd",
+          "configure_backup_heater": "Backup heater"
         },
         "data_description": {
           "configure_fan": "Aktivera konfiguration av fläktinställningar. Detta gör att du kan ställa in en separat fläktenhet som kan köras oberoende för luftcirkulation.",
           "configure_humidity": "Aktivera konfiguration av övervakning och styrning av luftfuktighet. Detta gör att du kan ställa in luftfuktighetssensorer och avfuktningsläge.",
           "configure_openings": "Aktivera konfiguration av fönster- och dörrsensorer så att termostaten kan pausa driften när öppningar upptäcks.",
           "configure_presets": "Aktivera konfiguration av temperaturförinställningar som Borta, Komfort och Eko för snabba lägesbyten.",
-          "configure_floor_heating": "Aktivera konfiguration av golvtemperaturskydd. När aktiverat kan du ange en golvsensor och max-/mingränser för att skydda ditt golv."
+          "configure_floor_heating": "Aktivera konfiguration av golvtemperaturskydd. När aktiverat kan du ange en golvsensor och max-/mingränser för att skydda ditt golv.",
+          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed."
         }
       },
       "basic": {
@@ -1118,6 +1156,32 @@
           "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
           "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
         }
+      },
+      "backup_heater_options": {
+        "title": "Backup heater",
+        "description": "A second heat source for when the main heat can't keep up or has stopped working. It turns on when the room drops a set number of degrees below the target, and off again once the room reaches the target. It stays off while a door or window that pauses heating is open.",
+        "data": {
+          "backup_heater": "Backup heater",
+          "backup_heater_delta": "Degrees below target to turn it on",
+          "backup_heater_control": "How is the backup heater controlled?"
+        },
+        "data_description": {
+          "backup_heater": "The switch, smart plug or thermostat that runs the backup heat. It must be a different device from your main heater.",
+          "backup_heater_delta": "How far the room has to fall below the target before the backup heater comes on. Example: with a 70°F target and 5°F here, it comes on at 65°F.",
+          "backup_heater_control": "On/off: the device is switched on and off. On/off by set temperature: for a thermostat, it is set to an on temperature to heat and an off temperature to stop; you pick both on the next page."
+        }
+      },
+      "backup_heater_setpoints_options": {
+        "title": "Backup heater set temperatures",
+        "description": "The set temperatures that make the backup heater's thermostat run and stop.",
+        "data": {
+          "backup_heater_on_temp": "Backup heater on temperature",
+          "backup_heater_off_temp": "Backup heater off temperature"
+        },
+        "data_description": {
+          "backup_heater_on_temp": "Set temperature that makes the backup heater run. Pick one well above any room temperature. Example: 85°F.",
+          "backup_heater_off_temp": "Set temperature that makes the backup heater stop. Pick one well below the room temperature. Example: 65°F."
+        }
       }
     },
     "error": {
@@ -1128,7 +1192,9 @@
       "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur.",
       "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
       "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
-      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature.",
+      "backup_heater_is_main_heater": "The backup heater must be a different device from the main heater.",
+      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug."
     }
   }
 }
