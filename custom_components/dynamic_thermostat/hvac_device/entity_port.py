@@ -141,9 +141,16 @@ class EntityPort(ABC):
 def make_port(hass: HomeAssistant, device: Any) -> EntityPort:
     """Build the port for a device's role from its entity domain."""
     # Local imports: the port modules import EntityPort from here.
+    from ..const import ControlStyle
     from .climate_port import ClimatePort
+    from .setpoint_switch_port import SetpointSwitchPort
     from .switch_port import SwitchPort
 
     if is_climate_entity(device.entity_id):
+        if (
+            device.control_style() == ControlStyle.SETPOINT_SWITCH
+            and device.switch_setpoints() is not None
+        ):
+            return SetpointSwitchPort(hass, device)
         return ClimatePort(hass, device)
     return SwitchPort(hass, device)

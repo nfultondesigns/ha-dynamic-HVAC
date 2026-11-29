@@ -23,6 +23,7 @@ from .climate_roles import (
     climate_control_keys,
     fan_shares_cooler,
     fan_shares_heater,
+    setpoint_switch_keys,
 )
 from .const import (
     CONF_AC_MODE,
@@ -35,6 +36,8 @@ from .const import (
     CONF_CONTROL_STYLE,
     CONF_COOL_TOLERANCE,
     CONF_COOLER,
+    CONF_COOLER_OFF_TEMP,
+    CONF_COOLER_ON_TEMP,
     CONF_DRY_TOLERANCE,
     CONF_DRYER,
     CONF_FAN,
@@ -51,6 +54,8 @@ from .const import (
     CONF_HEAT_PUMP_COOLING,
     CONF_HEAT_TOLERANCE,
     CONF_HEATER,
+    CONF_HEATER_OFF_TEMP,
+    CONF_HEATER_ON_TEMP,
     CONF_HOT_TOLERANCE,
     CONF_HUMIDITY_SENSOR,
     CONF_KEEP_ALIVE,
@@ -74,7 +79,11 @@ from .const import (
     CONF_TEMP_STEP,
     DEFAULT_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
     DEFAULT_CONTROL_STYLE,
+    DEFAULT_COOLER_OFF_TEMP,
+    DEFAULT_COOLER_ON_TEMP,
     DEFAULT_FOLLOW_DEVICE_CHANGES,
+    DEFAULT_HEATER_OFF_TEMP,
+    DEFAULT_HEATER_ON_TEMP,
     DEFAULT_SETPOINT_OFFSET,
     DEFAULT_TOLERANCE,
     SYSTEM_TYPES,
@@ -730,6 +739,27 @@ def get_climate_control_schema(
             schema[
                 vol.Optional(key, default=config.get(key, DEFAULT_SETPOINT_OFFSET))
             ] = offset_selector
+    return vol.Schema(schema)
+
+
+def get_climate_setpoints_schema(
+    config: dict[str, Any] | None = None, hass=None
+) -> vol.Schema:
+    """setpoint_switch: the set temperatures that switch each device on and off."""
+    config = config or {}
+    defaults = {
+        CONF_HEATER_ON_TEMP: DEFAULT_HEATER_ON_TEMP,
+        CONF_HEATER_OFF_TEMP: DEFAULT_HEATER_OFF_TEMP,
+        CONF_COOLER_ON_TEMP: DEFAULT_COOLER_ON_TEMP,
+        CONF_COOLER_OFF_TEMP: DEFAULT_COOLER_OFF_TEMP,
+    }
+    schema: dict[Any, Any] = {}
+    for key in setpoint_switch_keys(config):
+        schema[
+            vol.Required(
+                key, default=config.get(key, default_temperature(hass, defaults[key]))
+            )
+        ] = get_temperature_selector(hass=hass, min_value=5, max_value=35, step=0.5)
     return vol.Schema(schema)
 
 

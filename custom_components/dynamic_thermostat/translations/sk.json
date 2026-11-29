@@ -40,7 +40,10 @@
       "setpoint_heat_cool_shared_climate": "Riadenie podľa nastavenej hodnoty nedokáže vykurovať/chladiť, ak je jedna entita climate zároveň ohrievačom aj chladičom",
       "setpoint_needs_heater_or_cooler": "Riadenie podľa nastavenej hodnoty vyžaduje, aby ohrievač alebo chladič bol entitou climate",
       "self_controlled": "Termostat nemôže použiť vlastnú entitu ako jedno zo svojich zariadení",
-      "comfort_floor_above_max": "Komfortná teplota podlahy musí byť nižšia ako maximálna teplota podlahy."
+      "comfort_floor_above_max": "Komfortná teplota podlahy musí byť nižšia ako maximálna teplota podlahy.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     },
     "step": {
       "user": {
@@ -687,6 +690,22 @@
           "cooler_setpoint_offset": "Pripočíta sa k cieľovej teplote odoslanej do chladiča (zvyčajne záporná, aby zariadenie ďalej chladilo). Predvolene 0.",
           "follow_device_changes": "Keď zmeníte zariadenie diaľkovým ovládačom alebo aplikáciou, tento termostat to prevezme ako nové nastavenie (režim, cieľ, rýchlosť ventilátora, vypnutie). Režim, pre ktorý termostat nemá rolu, ho vypne a zariadenie nechá na pokoji. Vypnite, aby termostat zostal pod kontrolou: pri ďalšom riadiacom cykle zariadenie vráti späť. Zariadenia hlásiace predpokladaný stav sa nikdy nesledujú."
         }
+      },
+      "climate_setpoints": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     }
   },
@@ -1043,6 +1062,22 @@
           "cooler_setpoint_offset": "Pripočíta sa k cieľovej teplote odoslanej do chladiča. Predvolene 0.",
           "follow_device_changes": "Keď zmeníte zariadenie diaľkovým ovládačom alebo aplikáciou, tento termostat to prevezme ako nové nastavenie (režim, cieľ, rýchlosť ventilátora, vypnutie). Režim, pre ktorý termostat nemá rolu, ho vypne a zariadenie nechá na pokoji. Vypnite, aby termostat zostal pod kontrolou: pri ďalšom riadiacom cykle zariadenie vráti späť. Zariadenia hlásiace predpokladaný stav sa nikdy nesledujú."
         }
+      },
+      "climate_setpoints_options": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     },
     "error": {
@@ -1050,7 +1085,10 @@
       "setpoint_heat_cool_shared_climate": "Riadenie podľa nastavenej hodnoty nedokáže vykurovať/chladiť, ak je jedna entita climate zároveň ohrievačom aj chladičom",
       "setpoint_needs_heater_or_cooler": "Riadenie podľa nastavenej hodnoty vyžaduje, aby ohrievač alebo chladič bol entitou climate",
       "self_controlled": "Termostat nemôže použiť vlastnú entitu ako jedno zo svojich zariadení",
-      "comfort_floor_above_max": "Komfortná teplota podlahy musí byť nižšia ako maximálna teplota podlahy."
+      "comfort_floor_above_max": "Komfortná teplota podlahy musí byť nižšia ako maximálna teplota podlahy.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     }
   },
   "selector": {
@@ -1076,7 +1114,8 @@
     "control_style": {
       "options": {
         "on_off": "Zap./vyp. (rozhoduje tento termostat)",
-        "setpoint": "Nastavená hodnota (zariadenie sa reguluje samo)"
+        "setpoint": "Nastavená hodnota (zariadenie sa reguluje samo)",
+        "setpoint_switch": "On/off by set temperature (this thermostat decides)"
       }
     }
   },

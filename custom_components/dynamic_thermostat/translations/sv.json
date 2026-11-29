@@ -52,7 +52,8 @@
     "control_style": {
       "options": {
         "on_off": "Av/på (termostaten avgör)",
-        "setpoint": "Börvärde (enheten reglerar sig själv)"
+        "setpoint": "Börvärde (enheten reglerar sig själv)",
+        "setpoint_switch": "On/off by set temperature (this thermostat decides)"
       }
     }
   },
@@ -79,7 +80,10 @@
       "setpoint_heat_cool_shared_climate": "Börvärdesstyrning kan inte göra värme/kyla när en climate-entitet är både värmare och kylare",
       "setpoint_needs_heater_or_cooler": "Börvärdesstyrning kräver att värmaren eller kylaren är en climate-entitet",
       "self_controlled": "En termostat kan inte använda sin egen entitet som en av sina enheter",
-      "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur."
+      "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     },
     "step": {
       "user": {
@@ -726,6 +730,22 @@
           "cooler_setpoint_offset": "Läggs till måltemperaturen som skickas till kylaren (oftast negativ, så att enheten fortsätter kyla). Standard 0.",
           "follow_device_changes": "När du ändrar enheten med fjärrkontroll eller app tar termostaten det som ny inställning (läge, mål, fläkthastighet, av). Ett läge som termostaten saknar roll för stänger av den och lämnar enheten ifred. Stäng av för att behålla termostaten som styrande: den sätter då tillbaka enheten vid nästa styrning. Enheter som rapporterar antaget tillstånd följs aldrig."
         }
+      },
+      "climate_setpoints": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     }
   },
@@ -1082,6 +1102,22 @@
           "cooler_setpoint_offset": "Läggs till måltemperaturen som skickas till kylaren. Standard 0.",
           "follow_device_changes": "När du ändrar enheten med fjärrkontroll eller app tar termostaten det som ny inställning (läge, mål, fläkthastighet, av). Ett läge som termostaten saknar roll för stänger av den och lämnar enheten ifred. Stäng av för att behålla termostaten som styrande: den sätter då tillbaka enheten vid nästa styrning. Enheter som rapporterar antaget tillstånd följs aldrig."
         }
+      },
+      "climate_setpoints_options": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     },
     "error": {
@@ -1089,7 +1125,10 @@
       "setpoint_heat_cool_shared_climate": "Börvärdesstyrning kan inte göra värme/kyla när en climate-entitet är både värmare och kylare",
       "setpoint_needs_heater_or_cooler": "Börvärdesstyrning kräver att värmaren eller kylaren är en climate-entitet",
       "self_controlled": "En termostat kan inte använda sin egen entitet som en av sina enheter",
-      "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur."
+      "comfort_floor_above_max": "Komfortgolvtemperaturen måste vara lägre än maximal golvtemperatur.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     }
   }
 }

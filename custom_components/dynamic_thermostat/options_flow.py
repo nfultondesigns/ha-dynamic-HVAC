@@ -781,6 +781,19 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
             current_config,
         )
 
+    async def async_step_climate_setpoints_options(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """The on and off set temperatures for setpoint_switch control."""
+        current_config = {**self._get_current_config(), **self.collected_config}
+        return await self.climate_control_steps.async_step_setpoints_options(
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_options_next_step,
+            current_config,
+        )
+
     async def async_step_climate_control_options(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:

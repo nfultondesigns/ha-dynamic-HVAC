@@ -563,6 +563,14 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             self, user_input, self.collected_config, self._determine_next_step
         )
 
+    async def async_step_climate_setpoints(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """The on and off set temperatures for setpoint_switch control."""
+        return await self.climate_control_steps.async_step_setpoints_config(
+            self, user_input, self.collected_config, self._determine_next_step
+        )
+
     async def async_step_fan_toggle(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:

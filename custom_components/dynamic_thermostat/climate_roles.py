@@ -21,6 +21,8 @@ from .const import (
     CONF_AUX_HEATER,
     CONF_CONTROL_STYLE,
     CONF_COOLER,
+    CONF_COOLER_OFF_TEMP,
+    CONF_COOLER_ON_TEMP,
     CONF_COOLER_SETPOINT_OFFSET,
     CONF_DRYER,
     CONF_FAN,
@@ -30,6 +32,8 @@ from .const import (
     CONF_HEAT_COOL_MODE,
     CONF_HEAT_PUMP_COOLING,
     CONF_HEATER,
+    CONF_HEATER_OFF_TEMP,
+    CONF_HEATER_ON_TEMP,
     CONF_HEATER_SETPOINT_OFFSET,
     CONF_SENSOR,
     CONF_TARGET_TEMP_HIGH,
@@ -46,6 +50,10 @@ CLIMATE_OPTION_KEYS = (
     CONF_FOLLOW_DEVICE_CHANGES,
     CONF_HEATER_SETPOINT_OFFSET,
     CONF_COOLER_SETPOINT_OFFSET,
+    CONF_HEATER_ON_TEMP,
+    CONF_HEATER_OFF_TEMP,
+    CONF_COOLER_ON_TEMP,
+    CONF_COOLER_OFF_TEMP,
 )
 
 
@@ -148,9 +156,72 @@ def climate_control_keys(config: Mapping[str, Any]) -> list[str]:
     return keys + applicable_offset_keys(config)
 
 
+def setpoint_switch_keys(config: Mapping[str, Any]) -> list[str]:
+    """The on and off temperatures that mean something for these roles.
+
+    Only with control_style setpoint_switch: a climate heater (that heats) gets the
+    heater pair, a climate cooler (or a climate heater used as the AC) the cooler
+    pair.
+    """
+    if config.get(CONF_CONTROL_STYLE) != ControlStyle.SETPOINT_SWITCH:
+        return []
+    heater_is_climate = is_climate_entity(config.get(CONF_HEATER))
+    ac_only = bool(config.get(CONF_AC_MODE)) and not config.get(CONF_COOLER)
+    keys = []
+    if heater_is_climate and not ac_only:
+        keys += [CONF_HEATER_ON_TEMP, CONF_HEATER_OFF_TEMP]
+    if is_climate_entity(config.get(CONF_COOLER)) or (heater_is_climate and ac_only):
+        keys += [CONF_COOLER_ON_TEMP, CONF_COOLER_OFF_TEMP]
+    return keys
+
+
+def setpoint_switch_shared(config: Mapping[str, Any]) -> bool:
+    """setpoint_switch needs one climate per role: not a heat pump, not shared.
+
+    Heating and cooling through the same climate would fight over its one set
+    temperature.
+    """
+    if config.get(CONF_CONTROL_STYLE) != ControlStyle.SETPOINT_SWITCH:
+        return False
+    heater = config.get(CONF_HEATER)
+    if not is_climate_entity(heater):
+        return False
+    return bool(config.get(CONF_HEAT_PUMP_COOLING)) or heater == config.get(CONF_COOLER)
+
+
+def setpoint_switch_order_errors(config: Mapping[str, Any]) -> list[tuple[str, str]]:
+    """The on temperature must be the one that makes the device run.
+
+    Heat: on above off. Cooling: on below off.
+    """
+    keys = setpoint_switch_keys(config)
+    errors = []
+    heat_on, heat_off = config.get(CONF_HEATER_ON_TEMP), config.get(
+        CONF_HEATER_OFF_TEMP
+    )
+    if (
+        CONF_HEATER_ON_TEMP in keys
+        and heat_on is not None
+        and heat_off is not None
+        and float(heat_on) <= float(heat_off)
+    ):
+        errors.append((CONF_HEATER_ON_TEMP, "heater_on_not_above_off"))
+    cool_on, cool_off = config.get(CONF_COOLER_ON_TEMP), config.get(
+        CONF_COOLER_OFF_TEMP
+    )
+    if (
+        CONF_COOLER_ON_TEMP in keys
+        and cool_on is not None
+        and cool_off is not None
+        and float(cool_on) >= float(cool_off)
+    ):
+        errors.append((CONF_COOLER_ON_TEMP, "cooler_on_not_below_off"))
+    return errors
+
+
 def drop_inapplicable(config: Mapping[str, Any]) -> dict[str, Any]:
     """A copy without the climate options that no longer apply to the roles."""
-    keep = climate_control_keys(config)
+    keep = climate_control_keys(config) + setpoint_switch_keys(config)
     styles = allowed_control_styles(config)
     return {
         key: value
@@ -246,6 +317,12 @@ ERROR_MESSAGES = {
     ),
     "needs_climate_role": "needs heater, cooler, fan or dryer to be a climate entity",
     "offset_needs_role": "needs the matching role to be a climate entity",
+    "setpoint_switch_shared_climate": (
+        "setpoint_switch needs separate climate entities for heating and cooling "
+        "(not a heat pump, not one climate as both heater and cooler)"
+    ),
+    "heater_on_not_above_off": "heater_on_temp must be above heater_off_temp",
+    "cooler_on_not_below_off": "cooler_on_temp must be below cooler_off_temp",
 }
 
 
@@ -257,9 +334,13 @@ def climate_role_errors(config: Mapping[str, Any]) -> list[tuple[str, str]]:
         errors.append((CONF_CONTROL_STYLE, "setpoint_heat_pump_unsupported"))
     if setpoint_shared_heat_cool(config):
         errors.append((CONF_CONTROL_STYLE, "setpoint_heat_cool_shared_climate"))
+    if setpoint_switch_shared(config):
+        errors.append((CONF_CONTROL_STYLE, "setpoint_switch_shared_climate"))
+    errors += setpoint_switch_order_errors(config)
     if (
         has_role
-        and config.get(CONF_CONTROL_STYLE) == ControlStyle.SETPOINT
+        and config.get(CONF_CONTROL_STYLE)
+        in (ControlStyle.SETPOINT, ControlStyle.SETPOINT_SWITCH)
         and not has_setpoint_role(config)
     ):
         errors.append((CONF_CONTROL_STYLE, "setpoint_needs_heater_or_cooler"))

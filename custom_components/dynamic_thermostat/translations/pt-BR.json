@@ -52,7 +52,8 @@
     "control_style": {
       "options": {
         "on_off": "Liga/desliga (este termostato decide)",
-        "setpoint": "Setpoint (o dispositivo se regula sozinho)"
+        "setpoint": "Setpoint (o dispositivo se regula sozinho)",
+        "setpoint_switch": "On/off by set temperature (this thermostat decides)"
       }
     }
   },
@@ -79,7 +80,10 @@
       "setpoint_heat_cool_shared_climate": "O controle por setpoint não consegue aquecer/resfriar quando uma entidade climate é aquecedor e resfriador ao mesmo tempo",
       "setpoint_needs_heater_or_cooler": "O controle por setpoint exige que o aquecedor ou o resfriador seja uma entidade climate",
       "self_controlled": "Um termostato não pode usar a própria entidade como um de seus dispositivos",
-      "comfort_floor_above_max": "A temperatura de conforto do piso deve ser menor que a temperatura máxima do piso."
+      "comfort_floor_above_max": "A temperatura de conforto do piso deve ser menor que a temperatura máxima do piso.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     },
     "step": {
       "user": {
@@ -726,6 +730,22 @@
           "cooler_setpoint_offset": "Somado à temperatura alvo enviada ao dispositivo resfriador (normalmente negativo, para o dispositivo continuar resfriando). Padrão 0.",
           "follow_device_changes": "Quando você altera o dispositivo com o controle remoto ou o app, este termostato adota isso como a nova configuração (modo, alvo, velocidade do ventilador, desligado). Um modo para o qual este termostato não tem função o desliga e deixa o dispositivo em paz. Desative para manter o termostato no comando: ele então recoloca o dispositivo na próxima execução de controle. Dispositivos que informam um estado presumido nunca são seguidos."
         }
+      },
+      "climate_setpoints": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     }
   },
@@ -1082,6 +1102,22 @@
           "cooler_setpoint_offset": "Somado à temperatura alvo enviada ao dispositivo resfriador. Padrão 0.",
           "follow_device_changes": "Quando você altera o dispositivo com o controle remoto ou o app, este termostato adota isso como a nova configuração (modo, alvo, velocidade do ventilador, desligado). Um modo para o qual este termostato não tem função o desliga e deixa o dispositivo em paz. Desative para manter o termostato no comando: ele então recoloca o dispositivo na próxima execução de controle. Dispositivos que informam um estado presumido nunca são seguidos."
         }
+      },
+      "climate_setpoints_options": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     },
     "error": {
@@ -1089,7 +1125,10 @@
       "setpoint_heat_cool_shared_climate": "O controle por setpoint não consegue aquecer/resfriar quando uma entidade climate é aquecedor e resfriador ao mesmo tempo",
       "setpoint_needs_heater_or_cooler": "O controle por setpoint exige que o aquecedor ou o resfriador seja uma entidade climate",
       "self_controlled": "Um termostato não pode usar a própria entidade como um de seus dispositivos",
-      "comfort_floor_above_max": "A temperatura de conforto do piso deve ser menor que a temperatura máxima do piso."
+      "comfort_floor_above_max": "A temperatura de conforto do piso deve ser menor que a temperatura máxima do piso.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     }
   }
 }

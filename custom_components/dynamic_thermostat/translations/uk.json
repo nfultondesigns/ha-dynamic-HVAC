@@ -52,7 +52,8 @@
     "control_style": {
       "options": {
         "on_off": "Увімк./вимк. (вирішує термостат)",
-        "setpoint": "Уставка (пристрій регулює себе сам)"
+        "setpoint": "Уставка (пристрій регулює себе сам)",
+        "setpoint_switch": "On/off by set temperature (this thermostat decides)"
       }
     }
   },
@@ -79,7 +80,10 @@
       "setpoint_heat_cool_shared_climate": "Керування за уставкою не може виконувати нагрів/охолодження, коли одна сутність climate є і нагрівачем, і охолоджувачем",
       "setpoint_needs_heater_or_cooler": "Керування за уставкою вимагає, щоб нагрівач або охолоджувач був сутністю climate",
       "self_controlled": "Термостат не може використовувати власну сутність як один зі своїх пристроїв",
-      "comfort_floor_above_max": "Комфортна температура підлоги має бути нижчою за максимальну температуру підлоги."
+      "comfort_floor_above_max": "Комфортна температура підлоги має бути нижчою за максимальну температуру підлоги.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     },
     "step": {
       "user": {
@@ -726,6 +730,22 @@
           "cooler_setpoint_offset": "Додається до цільової температури, що надсилається на охолоджувач (зазвичай від'ємне, щоб пристрій і далі охолоджував). За замовчуванням 0.",
           "follow_device_changes": "Коли ви змінюєте пристрій пультом або застосунком, цей термостат приймає це як нове налаштування (режим, ціль, швидкість вентилятора, вимкнення). Режим, для якого термостат не має ролі, вимикає його й не чіпає пристрій. Вимкніть, щоб термостат лишався головним: тоді він повертає пристрій назад під час наступного циклу керування. Пристрої з припущеним станом ніколи не відстежуються."
         }
+      },
+      "climate_setpoints": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     }
   },
@@ -1082,6 +1102,22 @@
           "cooler_setpoint_offset": "Додається до цільової температури, що надсилається на охолоджувач. За замовчуванням 0.",
           "follow_device_changes": "Коли ви змінюєте пристрій пультом або застосунком, цей термостат приймає це як нове налаштування (режим, ціль, швидкість вентилятора, вимкнення). Режим, для якого термостат не має ролі, вимикає його й не чіпає пристрій. Вимкніть, щоб термостат лишався головним: тоді він повертає пристрій назад під час наступного циклу керування. Пристрої з припущеним станом ніколи не відстежуються."
         }
+      },
+      "climate_setpoints_options": {
+        "title": "On and off set temperatures",
+        "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+        "data": {
+          "heater_on_temp": "Heater on temperature",
+          "heater_off_temp": "Heater off temperature",
+          "cooler_on_temp": "AC on temperature",
+          "cooler_off_temp": "AC off temperature"
+        },
+        "data_description": {
+          "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+          "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+          "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+          "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
+        }
       }
     },
     "error": {
@@ -1089,7 +1125,10 @@
       "setpoint_heat_cool_shared_climate": "Керування за уставкою не може виконувати нагрів/охолодження, коли одна сутність climate є і нагрівачем, і охолоджувачем",
       "setpoint_needs_heater_or_cooler": "Керування за уставкою вимагає, щоб нагрівач або охолоджувач був сутністю climate",
       "self_controlled": "Термостат не може використовувати власну сутність як один зі своїх пристроїв",
-      "comfort_floor_above_max": "Комфортна температура підлоги має бути нижчою за максимальну температуру підлоги."
+      "comfort_floor_above_max": "Комфортна температура підлоги має бути нижчою за максимальну температуру підлоги.",
+      "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+      "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+      "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
     }
   }
 }

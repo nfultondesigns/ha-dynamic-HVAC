@@ -115,6 +115,10 @@ class GenericHVACDevice(
         """The one fan speed target of the thermostat (chosen by the factory)."""
         return self.features.fan_speed
 
+    def switch_setpoints(self) -> tuple[float, float] | None:
+        """setpoint_switch: the (on, off) set temperatures for this role."""
+        return self.features.setpoint_switch_temps(self.role_modes()[0])
+
     def setpoint_offset(self) -> float:
         """Offset added to the temperature pushed to a climate entity."""
         return 0.0

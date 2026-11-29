@@ -114,9 +114,7 @@ class SetpointSwitchPort(EntityPort):
             # another mode): it is not running for this role, leave it alone.
             return
         _, off = self._temps
-        if await self._send(
-            SERVICE_SET_TEMPERATURE, {ATTR_TEMPERATURE: off}, context
-        ):
+        if await self._send(SERVICE_SET_TEMPERATURE, {ATTR_TEMPERATURE: off}, context):
             self._note(False)
 
     async def async_stop(

@@ -40,7 +40,10 @@
             "setpoint_heat_cool_shared_climate": "Setpoint control cannot do heat/cool when one climate entity is both heater and cooler",
             "setpoint_needs_heater_or_cooler": "Setpoint control needs the heater or the cooler to be a climate entity",
             "self_controlled": "A thermostat cannot use its own entity as one of its devices",
-            "comfort_floor_above_max": "The comfort floor temperature must be below the maximum floor temperature."
+            "comfort_floor_above_max": "The comfort floor temperature must be below the maximum floor temperature.",
+            "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+            "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+            "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
         },
         "step": {
             "user": {
@@ -682,10 +685,26 @@
                     "follow_device_changes": "Follow changes made on the device"
                 },
                 "data_description": {
-                    "control_style": "On/off: this thermostat decides when to run the device and switches it on and off. Setpoint: the device stays on and regulates itself; this thermostat mirrors target, mode, presets and openings to it.",
+                    "control_style": "On/off: this thermostat decides when to run the device and switches it on and off. On/off by set temperature: this thermostat decides when to run the device and switches it by changing its set temperature (for example 85°F to heat, 65°F to stop); you pick both temperatures on the next page. Setpoint: the device stays on and regulates itself; this thermostat mirrors target, mode, presets and openings to it.",
                     "heater_setpoint_offset": "Added to the target temperature sent to the heater device. Use it when the device's own sensor reads differently from your room sensor. Default 0.",
                     "cooler_setpoint_offset": "Added to the target temperature sent to the cooler device (typically negative, so the device keeps cooling). Default 0.",
                     "follow_device_changes": "When you change the device with its remote or app, this thermostat adopts that as the new setting (mode, target, fan speed, off). A mode this thermostat has no role for turns it off and leaves the device alone. Turn off to keep the thermostat in charge: it then puts the device back on its next control run. Devices that report an assumed state are never followed."
+                }
+            },
+            "climate_setpoints": {
+                "title": "On and off set temperatures",
+                "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+                "data": {
+                    "heater_on_temp": "Heater on temperature",
+                    "heater_off_temp": "Heater off temperature",
+                    "cooler_on_temp": "AC on temperature",
+                    "cooler_off_temp": "AC off temperature"
+                },
+                "data_description": {
+                    "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+                    "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+                    "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+                    "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
                 }
             }
         }
@@ -1038,10 +1057,26 @@
                     "follow_device_changes": "Follow changes made on the device"
                 },
                 "data_description": {
-                    "control_style": "On/off: this thermostat switches the device on and off. Setpoint: the device regulates itself and mirrors this thermostat's target.",
+                    "control_style": "On/off: this thermostat decides when to run the device and switches it on and off. On/off by set temperature: this thermostat decides when to run the device and switches it by changing its set temperature (for example 85°F to heat, 65°F to stop); you pick both temperatures on the next page. Setpoint: the device stays on and regulates itself; this thermostat mirrors target, mode, presets and openings to it.",
                     "heater_setpoint_offset": "Added to the target temperature sent to the heater device. Default 0.",
                     "cooler_setpoint_offset": "Added to the target temperature sent to the cooler device. Default 0.",
                     "follow_device_changes": "When you change the device with its remote or app, this thermostat adopts that as the new setting (mode, target, fan speed, off). A mode this thermostat has no role for turns it off and leaves the device alone. Turn off to keep the thermostat in charge: it then puts the device back on its next control run. Devices that report an assumed state are never followed."
+                }
+            },
+            "climate_setpoints_options": {
+                "title": "On and off set temperatures",
+                "description": "This thermostat decides when to heat or cool, then switches your device by changing its set temperature. Pick a set temperature that makes the device run, and one that makes it stop.",
+                "data": {
+                    "heater_on_temp": "Heater on temperature",
+                    "heater_off_temp": "Heater off temperature",
+                    "cooler_on_temp": "AC on temperature",
+                    "cooler_off_temp": "AC off temperature"
+                },
+                "data_description": {
+                    "heater_on_temp": "Set temperature that makes the heater run. Pick one well above any room temperature, so it keeps heating until this thermostat turns it off. Example: 85°F.",
+                    "heater_off_temp": "Set temperature that makes the heater stop. Pick one well below the room temperature. Example: 65°F.",
+                    "cooler_on_temp": "Set temperature that makes the AC run. Pick one well below any room temperature. Example: 60°F.",
+                    "cooler_off_temp": "Set temperature that makes the AC stop. Pick one well above the room temperature. Example: 86°F."
                 }
             }
         },
@@ -1050,7 +1085,10 @@
             "setpoint_heat_cool_shared_climate": "Setpoint control cannot do heat/cool when one climate entity is both heater and cooler",
             "setpoint_needs_heater_or_cooler": "Setpoint control needs the heater or the cooler to be a climate entity",
             "self_controlled": "A thermostat cannot use its own entity as one of its devices",
-            "comfort_floor_above_max": "The comfort floor temperature must be below the maximum floor temperature."
+            "comfort_floor_above_max": "The comfort floor temperature must be below the maximum floor temperature.",
+            "setpoint_switch_shared_climate": "On/off by set temperature needs separate devices for heating and cooling. It doesn't work with a heat pump or with one thermostat used as both heater and AC.",
+            "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
+            "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature."
         }
     },
     "selector": {
@@ -1076,7 +1114,8 @@
         "control_style": {
             "options": {
                 "on_off": "On/off (this thermostat decides)",
-                "setpoint": "Setpoint (the device regulates itself)"
+                "setpoint": "Setpoint (the device regulates itself)",
+                "setpoint_switch": "On/off by set temperature (this thermostat decides)"
             }
         }
     },

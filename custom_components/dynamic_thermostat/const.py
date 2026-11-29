@@ -208,8 +208,22 @@ class ControlStyle(enum.StrEnum):
 
     ON_OFF = "on_off"
     SETPOINT = "setpoint"
+    # This thermostat decides when to run the device, and switches it on and off
+    # by changing its set temperature (an "on" and an "off" temperature).
+    SETPOINT_SWITCH = "setpoint_switch"
 
 
 DEFAULT_CONTROL_STYLE = ControlStyle.ON_OFF
 DEFAULT_FOLLOW_DEVICE_CHANGES = True
 DEFAULT_SETPOINT_OFFSET = 0.0  # per role: heater_/cooler_setpoint_offset
+
+# setpoint_switch: the temperatures that switch a climate device on and off.
+CONF_HEATER_ON_TEMP = "heater_on_temp"
+CONF_HEATER_OFF_TEMP = "heater_off_temp"
+CONF_COOLER_ON_TEMP = "cooler_on_temp"
+CONF_COOLER_OFF_TEMP = "cooler_off_temp"
+# Defaults in Celsius (85°F / 65°F for heat, 60°F / 86°F for cooling).
+DEFAULT_HEATER_ON_TEMP = 29.5
+DEFAULT_HEATER_OFF_TEMP = 18.5
+DEFAULT_COOLER_ON_TEMP = 15.5
+DEFAULT_COOLER_OFF_TEMP = 30.0

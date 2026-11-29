@@ -24,6 +24,8 @@ from ..const import (
     CONF_AUX_HEATING_TIMEOUT,
     CONF_CONTROL_STYLE,
     CONF_COOLER,
+    CONF_COOLER_OFF_TEMP,
+    CONF_COOLER_ON_TEMP,
     CONF_COOLER_SETPOINT_OFFSET,
     CONF_DRYER,
     CONF_FAN,
@@ -37,12 +39,18 @@ from ..const import (
     CONF_HEAT_COOL_MODE,
     CONF_HEAT_PUMP_COOLING,
     CONF_HEATER,
+    CONF_HEATER_OFF_TEMP,
+    CONF_HEATER_ON_TEMP,
     CONF_HEATER_SETPOINT_OFFSET,
     CONF_HUMIDITY_SENSOR,
     CONF_HVAC_POWER_LEVELS,
     CONF_HVAC_POWER_TOLERANCE,
     DEFAULT_CONTROL_STYLE,
+    DEFAULT_COOLER_OFF_TEMP,
+    DEFAULT_COOLER_ON_TEMP,
     DEFAULT_FOLLOW_DEVICE_CHANGES,
+    DEFAULT_HEATER_OFF_TEMP,
+    DEFAULT_HEATER_ON_TEMP,
     DEFAULT_SETPOINT_OFFSET,
     ControlStyle,
 )
@@ -89,6 +97,23 @@ class FeatureManager(StateManager):
         self._cooler_setpoint_offset = float(
             config.get(CONF_COOLER_SETPOINT_OFFSET, DEFAULT_SETPOINT_OFFSET)
         )
+        # setpoint_switch: (on, off) temperatures per role, in the user's unit.
+        self._heater_switch_temps = (
+            self._unit_temp(
+                hass, config.get(CONF_HEATER_ON_TEMP), DEFAULT_HEATER_ON_TEMP
+            ),
+            self._unit_temp(
+                hass, config.get(CONF_HEATER_OFF_TEMP), DEFAULT_HEATER_OFF_TEMP
+            ),
+        )
+        self._cooler_switch_temps = (
+            self._unit_temp(
+                hass, config.get(CONF_COOLER_ON_TEMP), DEFAULT_COOLER_ON_TEMP
+            ),
+            self._unit_temp(
+                hass, config.get(CONF_COOLER_OFF_TEMP), DEFAULT_COOLER_OFF_TEMP
+            ),
+        )
 
         self._aux_heater_entity_id = config.get(CONF_AUX_HEATER)
         self._aux_heater_timeout = config.get(CONF_AUX_HEATING_TIMEOUT)
@@ -114,6 +139,23 @@ class FeatureManager(StateManager):
     @property
     def climate_control_style(self) -> ControlStyle:
         return self._control_style
+
+    @staticmethod
+    def _unit_temp(hass, value, default_celsius: float) -> float:
+        """A configured temperature, or the Celsius default in the user's unit."""
+        if value is not None:
+            return float(value)
+        if hass is not None and hass.config.units.temperature_unit == "°F":
+            return float(round(default_celsius * 9 / 5 + 32))
+        return default_celsius
+
+    def setpoint_switch_temps(self, mode) -> tuple[float, float] | None:
+        """The (on, off) set temperatures for a role running in this mode."""
+        if mode == "heat":
+            return self._heater_switch_temps
+        if mode == "cool":
+            return self._cooler_switch_temps
+        return None
 
     @property
     def heater_setpoint_offset(self) -> float:
