@@ -1,5 +1,0 @@
-Clearer door and window setup, version 1.2.0
-
-Each door or window is listed by its own name with a numbered delay
-pair, delays can be up to 2 hours, and labels cover up to 20 sensors.
-Version 1.2.0 with changelog and README notes for the new features.

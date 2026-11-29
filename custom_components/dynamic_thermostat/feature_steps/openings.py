@@ -20,6 +20,22 @@ from ..schemas import get_openings_selection_schema, get_openings_toggle_schema
 
 _LOGGER = logging.getLogger(__name__)
 
+# Longest delay a door or window can be given, in seconds (2 hours).
+_MAX_DELAY = 7200
+
+
+def _display_name(hass, entity_id: str) -> str:
+    """The sensor's friendly name, or a readable form of its entity id."""
+    try:
+        state = hass.states.get(entity_id) if hass is not None else None
+        name = state.attributes.get("friendly_name") if state is not None else None
+    except AttributeError:
+        name = None
+    if isinstance(name, str) and name:
+        return name
+    object_id = entity_id.split(".", 1)[1] if "." in entity_id else entity_id
+    return object_id.replace("_", " ").title()
+
 
 class OpeningsSteps:
     """Handle openings configuration steps for both config and options flows."""
@@ -217,15 +233,13 @@ class OpeningsSteps:
                     }
 
         for i, entity_id in enumerate(selected_entities):
-            # Add a display label for the entity
-            if "." in entity_id:
-                display_name = entity_id.split(".", 1)[1].replace("_", " ").title()
-            else:
-                display_name = entity_id.replace("_", " ").title()
+            display_name = _display_name(
+                getattr(flow_instance, "hass", None), entity_id
+            )
 
             # Add a text display field to show which entity this section is for
             label_key = f"opening_{i + 1}_label"
-            schema_dict[vol.Optional(label_key, default=f"🚪 {display_name}")] = (
+            schema_dict[vol.Optional(label_key, default=f"{i + 1}. {display_name}")] = (
                 selector.TextSelector(
                     selector.TextSelectorConfig(
                         type=selector.TextSelectorType.TEXT,
@@ -245,7 +259,11 @@ class OpeningsSteps:
             schema_dict[vol.Optional(open_key, default=default_open)] = (
                 selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=3600, step=1, mode=selector.NumberSelectorMode.BOX
+                        min=0,
+                        max=_MAX_DELAY,
+                        step=1,
+                        unit_of_measurement="s",
+                        mode=selector.NumberSelectorMode.BOX,
                     )
                 )
             )
@@ -253,17 +271,23 @@ class OpeningsSteps:
             schema_dict[vol.Optional(close_key, default=default_close)] = (
                 selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=3600, step=1, mode=selector.NumberSelectorMode.BOX
+                        min=0,
+                        max=_MAX_DELAY,
+                        step=1,
+                        unit_of_measurement="s",
+                        mode=selector.NumberSelectorMode.BOX,
                     )
                 )
             )
 
+        hass = getattr(flow_instance, "hass", None)
         return flow_instance.async_show_form(
             step_id="openings_config",
             data_schema=vol.Schema(schema_dict),
             description_placeholders={
                 "selected_entities": "\n".join(
-                    f"• {entity_id}" for entity_id in selected_entities
+                    f"{i + 1}. {_display_name(hass, entity_id)}"
+                    for i, entity_id in enumerate(selected_entities)
                 )
             },
         )

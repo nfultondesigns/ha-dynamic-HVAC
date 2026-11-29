@@ -10,6 +10,14 @@ The `dynamic_thermostat` integration is an enhanced version of the generic therm
 
 It runs entirely inside Home Assistant: it has no Python package requirements, makes no network or cloud calls, and keeps working with no internet connection.
 
+## What Dynamic Thermostat adds
+
+- **Control by set temperature.** If your heater or AC is run by its own thermostat, pick "On/off by set temperature". Dynamic Thermostat decides when heat or cooling is needed from your room sensors, and switches the device by setting its thermostat to an "on" temperature (for example 85°F) or an "off" temperature (for example 65°F). The device stays in heat or cool mode.
+- **Backup heater.** A second heat source that turns on when the room drops a set number of degrees below the target (for example 5°F) and off again once the room reaches the target. Useful when the main heat can't keep up or has failed. It can be a switch or a thermostat.
+- **Several temperature sensors.** Pick two or more sensors and give each a weight; the thermostat uses their weighted average. A sensor with weight 2 counts twice as much as one with weight 1. The average shows up as its own sensor, `sensor.<name>_average_temperature`.
+- **Doors and windows.** Each door or window sensor gets its own delay before the heat or AC turns off (for example 120 seconds for a door, 1800 seconds for a window) and its own delay before it comes back on.
+- **Fahrenheit setup.** All setup examples and defaults are in °F when Home Assistant is set to °F.
+
 ## Table of contents
 
 - [Features](#features)
