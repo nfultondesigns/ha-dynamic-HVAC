@@ -1,0 +1,8 @@
+Average several temperature sensors with a weight each
+
+The thermostat can read a weighted average of several temperature
+sensors instead of one. The average is its own sensor entity
+(sensor.<name>_average_temperature) so stale-sensor safety and history
+work as before. Sensors that stop reporting are left out. Setup: an
+Average several temperature sensors checkbox on the features page, then
+the sensors and a weight for each.
