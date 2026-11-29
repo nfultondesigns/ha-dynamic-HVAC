@@ -455,6 +455,7 @@ class TestAcOnlyBlockedFeatures:
 
         # Only available features should be present
         expected_features = [
+            "configure_temperature_average",
             "configure_fan",
             "configure_humidity",
             "configure_openings",

@@ -29,6 +29,7 @@ from .const import (
     CONF_PRESETS,
     CONF_SENSOR,
     CONF_SYSTEM_TYPE,
+    CONF_TEMP_SENSORS,
     CONF_TEMP_STEP,
     DOMAIN,
     FLOOR_SETTING_KEYS,
@@ -43,6 +44,7 @@ from .feature_steps import (
     HumiditySteps,
     OpeningsSteps,
     PresetsSteps,
+    TemperatureAverageSteps,
 )
 from .flow_utils import ExcludeOwnEntity
 from .schemas import (
@@ -88,6 +90,7 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
         self.presets_steps = PresetsSteps()
         self.floor_steps = FloorSteps()
         self.backup_heater_steps = BackupHeaterSteps()
+        self.temperature_average_steps = TemperatureAverageSteps()
 
     def _clean_config_for_storage(self, config: dict[str, Any]) -> dict[str, Any]:
         """Remove transient flow state flags and normalize types before saving.
@@ -113,6 +116,9 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             "configure_floor_heating",
             "configure_backup_heater",
             "backup_heater_options_shown",
+            "configure_temperature_average",
+            "temperature_average_options_shown",
+            "selected_temperature_sensors",
             "system_type_changed",
         }
         cleaned = {k: v for k, v in config.items() if k not in excluded_flags}
@@ -577,6 +583,33 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             self, user_input, self.collected_config, self._determine_next_step
         )
 
+    async def async_step_temperature_sensors(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Several temperature sensors: which ones."""
+        return await self.temperature_average_steps.async_step_sensors(
+            "temperature_sensors",
+            "temperature_weights",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_next_step,
+            self.collected_config,
+        )
+
+    async def async_step_temperature_weights(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Several temperature sensors: a weight for each."""
+        return await self.temperature_average_steps.async_step_weights(
+            "temperature_weights",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_next_step,
+            self.collected_config,
+        )
+
     async def async_step_backup_heater(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
@@ -784,6 +817,13 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             self.collected_config["features_shown"] = True
             return await self.async_step_features()
 
+        # Several temperature sensors, when chosen on the features page.
+        if (
+            self.collected_config.get("configure_temperature_average")
+            and CONF_TEMP_SENSORS not in self.collected_config
+        ):
+            return await self.async_step_temperature_sensors()
+
         # Show floor heating toggle for systems that support floor heating
         # (all systems except ac_only and when not already configured)
         if (
@@ -932,6 +972,10 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
         if CONF_FLOOR_SENSOR in self.collected_config:
             feature_defaults["configure_floor_heating"] = True
 
+        # Several temperature sensors: detected by the sensor list
+        if self.collected_config.get(CONF_TEMP_SENSORS):
+            feature_defaults["configure_temperature_average"] = True
+
         # Backup heater: detected by presence of the backup heater entity
         if CONF_BACKUP_HEATER in self.collected_config:
             feature_defaults["configure_backup_heater"] = True
@@ -973,6 +1017,10 @@ class ConfigFlowHandler(ExcludeOwnEntity, ConfigFlow, domain=DOMAIN):
             for key in (CONF_FLOOR_SENSOR, *FLOOR_SETTING_KEYS):
                 self.collected_config.pop(key, None)
             _LOGGER.debug("Floor heating unchecked - clearing floor sensor config")
+
+        # Averaging unchecked - back to the one temperature sensor
+        if not user_input.get("configure_temperature_average", False):
+            self.collected_config.pop(CONF_TEMP_SENSORS, None)
 
         # Backup heater unchecked - clear its settings
         if not user_input.get("configure_backup_heater", False):

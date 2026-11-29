@@ -68,6 +68,7 @@ from homeassistant.util.unit_conversion import TemperatureConverter
 import voluptuous as vol
 
 from . import DOMAIN, PLATFORMS
+from .average_temperature import average_entity_id, uses_average
 from .climate_roles import normalize_climate_roles, validate_climate_roles
 from .config_validation import validate_comfort_floor, validate_config_with_models
 from .const import (
@@ -149,6 +150,7 @@ from .const import (
     CONF_TARGET_TEMP,
     CONF_TARGET_TEMP_HIGH,
     CONF_TARGET_TEMP_LOW,
+    CONF_TEMP_SENSORS,
     CONF_TEMP_STEP,
     CONF_USE_APPARENT_TEMP,
     DEFAULT_MAX_FLOOR_TEMP,
@@ -323,6 +325,22 @@ PLATFORM_SCHEMA = vol.All(
             vol.Optional(CONF_COOLER_SETPOINT_OFFSET): vol.Coerce(float),
             vol.Optional(CONF_HEATER_ON_TEMP): vol.Coerce(float),
             vol.Optional(CONF_BACKUP_HEATER): cv.entity_id,
+            vol.Optional(CONF_TEMP_SENSORS): vol.All(
+                cv.ensure_list,
+                [
+                    vol.Any(
+                        cv.entity_id,
+                        vol.Schema(
+                            {
+                                vol.Required("entity_id"): cv.entity_id,
+                                vol.Optional("weight", default=1.0): vol.All(
+                                    vol.Coerce(float), vol.Range(min=0)
+                                ),
+                            }
+                        ),
+                    )
+                ],
+            ),
             vol.Optional(CONF_BACKUP_HEATER_DELTA): vol.Coerce(float),
             vol.Optional(CONF_BACKUP_HEATER_CONTROL): vol.In(BACKUP_CONTROLS),
             vol.Optional(CONF_BACKUP_HEATER_ON_TEMP): vol.Coerce(float),
@@ -382,7 +400,11 @@ async def async_setup_platform(
             hass,
             Platform.SENSOR,
             DOMAIN,
-            {"name": config[CONF_NAME], "sensor_key": sensor_key},
+            {
+                "name": config[CONF_NAME],
+                "sensor_key": sensor_key,
+                CONF_TEMP_SENSORS: config.get(CONF_TEMP_SENSORS),
+            },
             config,
         )
     )
@@ -490,6 +512,16 @@ def _async_setup_config(
             "Proceeding with setup but some features may not work correctly.",
             config.get(CONF_NAME, "thermostat"),
         )
+
+    # Several sensors: the thermostat reads their weighted average, a sensor
+    # entity of its own (see average_temperature.py).
+    if uses_average(config):
+        config = {
+            **config,
+            CONF_SENSOR: average_entity_id(
+                hass, unique_id or config[CONF_NAME], config[CONF_NAME]
+            ),
+        }
 
     name = config[CONF_NAME]
     sensor_entity_id = config[CONF_SENSOR]

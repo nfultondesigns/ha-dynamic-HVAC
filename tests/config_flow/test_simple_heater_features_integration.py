@@ -577,6 +577,7 @@ class TestSimpleHeaterBlockedFeatures:
 
         # Only available features should be present
         expected_features = [
+            "configure_temperature_average",
             "configure_floor_heating",
             "configure_backup_heater",
             "configure_openings",

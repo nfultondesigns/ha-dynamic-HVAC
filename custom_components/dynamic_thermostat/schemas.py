@@ -868,14 +868,22 @@ def get_features_schema(
 
     # Define feature availability by system type
     system_features = {
-        SystemType.AC_ONLY: ["fan", "humidity", "openings", "presets"],
+        SystemType.AC_ONLY: [
+            "temperature_average",
+            "fan",
+            "humidity",
+            "openings",
+            "presets",
+        ],
         SystemType.SIMPLE_HEATER: [
+            "temperature_average",
             "floor_heating",
             "backup_heater",
             "openings",
             "presets",
         ],
         SystemType.HEATER_COOLER: [
+            "temperature_average",
             "floor_heating",
             "backup_heater",
             "fan",
@@ -884,6 +892,7 @@ def get_features_schema(
             "presets",
         ],
         SystemType.HEAT_PUMP: [
+            "temperature_average",
             "floor_heating",
             "backup_heater",
             "fan",
@@ -892,6 +901,7 @@ def get_features_schema(
             "presets",
         ],
         SystemType.DUAL_STAGE: [
+            "temperature_average",
             "floor_heating",
             "backup_heater",
             "openings",
@@ -904,6 +914,7 @@ def get_features_schema(
 
     # Define feature order for consistent UI
     feature_order = [
+        "temperature_average",
         "floor_heating",
         "backup_heater",
         "fan",

@@ -7,8 +7,10 @@ from .floor import FloorSteps
 from .humidity import HumiditySteps
 from .openings import OpeningsSteps
 from .presets import PresetsSteps
+from .temperature_average import TemperatureAverageSteps
 
 __all__ = [
+    "TemperatureAverageSteps",
     "BackupHeaterSteps",
     "OpeningsSteps",
     "FanSteps",

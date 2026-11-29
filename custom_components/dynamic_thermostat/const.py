@@ -228,6 +228,9 @@ DEFAULT_HEATER_OFF_TEMP = 18.5
 DEFAULT_COOLER_ON_TEMP = 15.5
 DEFAULT_COOLER_OFF_TEMP = 30.0
 
+# Several temperature sensors, averaged with a weight per sensor.
+CONF_TEMP_SENSORS = "temperature_sensors"
+
 # Backup heater: extra heat when the room falls well below the target.
 CONF_BACKUP_HEATER = "backup_heater"
 CONF_BACKUP_HEATER_DELTA = "backup_heater_delta"

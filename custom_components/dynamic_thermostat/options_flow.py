@@ -44,6 +44,7 @@ from .const import (
     CONF_TARGET_TEMP,
     CONF_TARGET_TEMP_HIGH,
     CONF_TARGET_TEMP_LOW,
+    CONF_TEMP_SENSORS,
     CONF_TEMP_STEP,
     CONF_USE_APPARENT_TEMP,
     SYSTEM_TYPE_AC_ONLY,
@@ -61,6 +62,7 @@ from .feature_steps import (
     HumiditySteps,
     OpeningsSteps,
     PresetsSteps,
+    TemperatureAverageSteps,
 )
 from .flow_utils import ExcludeOwnEntity
 from .schema_utils import get_tolerance_selector
@@ -91,6 +93,7 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
         self.presets_steps = PresetsSteps()
         self.floor_steps = FloorSteps()
         self.backup_heater_steps = BackupHeaterSteps()
+        self.temperature_average_steps = TemperatureAverageSteps()
 
     def _entry_id(self) -> str | None:
         return self.config_entry.entry_id
@@ -108,6 +111,9 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
             "floor_options_shown",
             "backup_heater_options_shown",
             "configure_backup_heater",
+            "temperature_average_options_shown",
+            "configure_temperature_average",
+            "selected_temperature_sensors",
             "features_shown",
             "fan_options_shown",
             "humidity_options_shown",
@@ -590,6 +596,14 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
             self.collected_config["climate_control_options_shown"] = True
             return await self.async_step_climate_control_options()
 
+        # Several temperature sensors: which ones, and their weights
+        if (
+            current_config.get(CONF_TEMP_SENSORS)
+            and "temperature_average_options_shown" not in self.collected_config
+        ):
+            self.collected_config["temperature_average_options_shown"] = True
+            return await self.async_step_temperature_sensors_options()
+
         # Show dual stage options if aux heater is configured
         if (
             system_type == SYSTEM_TYPE_DUAL_STAGE or current_config.get(CONF_AUX_HEATER)
@@ -787,6 +801,35 @@ class OptionsFlowHandler(ExcludeOwnEntity, OptionsFlowWithReload):
         """Delegate floor heating options to shared FloorSteps handler."""
         current_config = self._get_current_config()
         return await self.floor_steps.async_step_options(
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_options_next_step,
+            current_config,
+        )
+
+    async def async_step_temperature_sensors_options(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Several temperature sensors: which ones."""
+        current_config = {**self._get_current_config(), **self.collected_config}
+        return await self.temperature_average_steps.async_step_sensors(
+            "temperature_sensors_options",
+            "temperature_weights_options",
+            self,
+            user_input,
+            self.collected_config,
+            self._determine_options_next_step,
+            current_config,
+        )
+
+    async def async_step_temperature_weights_options(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Several temperature sensors: a weight for each."""
+        current_config = {**self._get_current_config(), **self.collected_config}
+        return await self.temperature_average_steps.async_step_weights(
+            "temperature_weights_options",
             self,
             user_input,
             self.collected_config,

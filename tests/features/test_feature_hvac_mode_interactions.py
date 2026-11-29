@@ -422,6 +422,7 @@ class TestSimpleHeaterModeInteractions:
         # Only floor_heating, openings, and presets should be available
         feature_fields = [f for f in field_names if f.startswith("configure_")]
         expected_features = [
+            "configure_temperature_average",
             "configure_floor_heating",
             "configure_backup_heater",
             "configure_openings",

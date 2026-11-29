@@ -58,6 +58,7 @@ class TestFeatureAvailabilityContracts:
             (
                 SYSTEM_TYPE_SIMPLE_HEATER,
                 [
+                    "configure_temperature_average",
                     "configure_floor_heating",
                     "configure_backup_heater",
                     "configure_openings",
@@ -67,6 +68,7 @@ class TestFeatureAvailabilityContracts:
             (
                 SYSTEM_TYPE_AC_ONLY,
                 [
+                    "configure_temperature_average",
                     "configure_fan",
                     "configure_humidity",
                     "configure_openings",
@@ -76,6 +78,7 @@ class TestFeatureAvailabilityContracts:
             (
                 SYSTEM_TYPE_HEATER_COOLER,
                 [
+                    "configure_temperature_average",
                     "configure_floor_heating",
                     "configure_backup_heater",
                     "configure_fan",
@@ -87,6 +90,7 @@ class TestFeatureAvailabilityContracts:
             (
                 SYSTEM_TYPE_HEAT_PUMP,
                 [
+                    "configure_temperature_average",
                     "configure_floor_heating",
                     "configure_backup_heater",
                     "configure_fan",

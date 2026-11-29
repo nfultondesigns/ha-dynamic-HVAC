@@ -91,7 +91,8 @@
       "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
       "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature.",
       "backup_heater_is_main_heater": "The backup heater must be a different device from the main heater.",
-      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug."
+      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug.",
+      "pick_two_sensors": "Pick at least two temperature sensors to average."
     },
     "step": {
       "user": {
@@ -199,7 +200,8 @@
           "configure_openings": "Ablak-/ajtóérzékelők konfigurálása",
           "configure_presets": "Hőmérséklet-előbeállítások konfigurálása",
           "configure_floor_heating": "Padlófűtés-védelem konfigurálása",
-          "configure_backup_heater": "Backup heater"
+          "configure_backup_heater": "Backup heater",
+          "configure_temperature_average": "Average several temperature sensors"
         },
         "data_description": {
           "configure_fan": "Engedélyezi a ventilátorbeállítások konfigurálását. Lehetővé teszi egy különálló ventilátor entitás beállítását, amely önállóan működhet a levegő keringetéséhez.",
@@ -207,7 +209,8 @@
           "configure_openings": "Engedélyezi az ablak- és ajtóérzékelők konfigurálását, hogy a termosztát szüneteltethesse a működést nyílászárók észlelésekor.",
           "configure_presets": "Engedélyezi a hőmérséklet-előbeállítások (például Távol, Komfort és Eco) konfigurálását a gyors üzemmódváltáshoz.",
           "configure_floor_heating": "Engedélyezi a padlóhőmérséklet-védelem konfigurálását. Bekapcsolva beállíthatsz egy padlóérzékelőt, valamint maximális/minimális határértékeket a padló védelméhez.",
-          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed."
+          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed.",
+          "configure_temperature_average": "Use a weighted average of several rooms' temperature sensors instead of one sensor, so the rooms that matter most count the most."
         }
       },
       "heater_cooler": {
@@ -782,6 +785,20 @@
           "backup_heater_on_temp": "Set temperature that makes the backup heater run. Pick one well above any room temperature. Example: 85°F.",
           "backup_heater_off_temp": "Set temperature that makes the backup heater stop. Pick one well below the room temperature. Example: 65°F."
         }
+      },
+      "temperature_sensors": {
+        "title": "Temperature sensors to average",
+        "description": "Pick two or more temperature sensors. The thermostat uses their weighted average instead of a single sensor. You set how much each one counts on the next page.",
+        "data": {
+          "selected_temperature_sensors": "Temperature sensors"
+        },
+        "data_description": {
+          "selected_temperature_sensors": "For example the bedrooms and the living room. A sensor that stops reporting is left out, and the others are averaged without it."
+        }
+      },
+      "temperature_weights": {
+        "title": "How much each sensor counts",
+        "description": "Give each sensor a weight. A sensor with weight 2 counts twice as much as one with weight 1, and 0.5 counts half as much. Example: bedrooms 2, living room 1, kitchen 0.5.\n\n{sensors}"
       }
     }
   },
@@ -848,7 +865,8 @@
           "configure_openings": "Ablak-/ajtóérzékelők konfigurálása",
           "configure_presets": "Hőmérséklet-előbeállítások konfigurálása",
           "configure_floor_heating": "Padlófűtés-védelem konfigurálása",
-          "configure_backup_heater": "Backup heater"
+          "configure_backup_heater": "Backup heater",
+          "configure_temperature_average": "Average several temperature sensors"
         },
         "data_description": {
           "configure_fan": "Engedélyezi a ventilátorbeállítások konfigurálását. Lehetővé teszi egy különálló ventilátor entitás beállítását, amely önállóan működhet a levegő keringetéséhez.",
@@ -856,7 +874,8 @@
           "configure_openings": "Engedélyezi az ablak- és ajtóérzékelők konfigurálását, hogy a termosztát szüneteltethesse a működést nyílászárók észlelésekor.",
           "configure_presets": "Engedélyezi a hőmérséklet-előbeállítások (például Távol, Komfort és Eco) konfigurálását a gyors üzemmódváltáshoz.",
           "configure_floor_heating": "Engedélyezi a padlóhőmérséklet-védelem konfigurálását. Bekapcsolva beállíthatsz egy padlóérzékelőt, valamint maximális/minimális határértékeket a padló védelméhez.",
-          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed."
+          "configure_backup_heater": "Add a second heat source that turns on when the room falls well below the target, for when the main heat can't keep up or has failed.",
+          "configure_temperature_average": "Use a weighted average of several rooms' temperature sensors instead of one sensor, so the rooms that matter most count the most."
         }
       },
       "basic": {
@@ -1182,6 +1201,20 @@
           "backup_heater_on_temp": "Set temperature that makes the backup heater run. Pick one well above any room temperature. Example: 85°F.",
           "backup_heater_off_temp": "Set temperature that makes the backup heater stop. Pick one well below the room temperature. Example: 65°F."
         }
+      },
+      "temperature_sensors_options": {
+        "title": "Temperature sensors to average",
+        "description": "Pick two or more temperature sensors. The thermostat uses their weighted average instead of a single sensor. You set how much each one counts on the next page.",
+        "data": {
+          "selected_temperature_sensors": "Temperature sensors"
+        },
+        "data_description": {
+          "selected_temperature_sensors": "For example the bedrooms and the living room. A sensor that stops reporting is left out, and the others are averaged without it."
+        }
+      },
+      "temperature_weights_options": {
+        "title": "How much each sensor counts",
+        "description": "Give each sensor a weight. A sensor with weight 2 counts twice as much as one with weight 1, and 0.5 counts half as much. Example: bedrooms 2, living room 1, kitchen 0.5.\n\n{sensors}"
       }
     },
     "error": {
@@ -1194,7 +1227,8 @@
       "heater_on_not_above_off": "The heater on temperature must be higher than the heater off temperature.",
       "cooler_on_not_below_off": "The AC on temperature must be lower than the AC off temperature.",
       "backup_heater_is_main_heater": "The backup heater must be a different device from the main heater.",
-      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug."
+      "backup_setpoint_needs_climate": "On/off by set temperature only works with a thermostat (climate) device. Pick On/off for a switch or plug.",
+      "pick_two_sensors": "Pick at least two temperature sensors to average."
     }
   }
 }

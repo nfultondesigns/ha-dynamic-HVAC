@@ -20,7 +20,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
-from .const import SET_HVAC_ACTION_REASON_SENSOR_SIGNAL
+from .average_temperature import AverageTemperatureSensor, sensor_sources
+from .const import CONF_TEMP_SENSORS, SET_HVAC_ACTION_REASON_SENSOR_SIGNAL
 from .hvac_action_reason.hvac_action_reason import HVACActionReason
 
 _LOGGER = logging.getLogger(__name__)
@@ -121,13 +122,17 @@ async def async_setup_entry(  # NOSONAR python:S7503 - HA platform API
     config_entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Create the companion action-reason sensor for a config entry."""
-    del hass  # HA passes hass positionally but this platform doesn't need it
+    """Create the companion sensors for a config entry."""
     config = {**config_entry.data, **config_entry.options}
     name = config.get(CONF_NAME, "dynamic_thermostat")
     sensor_key = config_entry.entry_id
 
-    async_add_entities([HvacActionReasonSensor(sensor_key=sensor_key, name=name)])
+    entities: list[SensorEntity] = [
+        HvacActionReasonSensor(sensor_key=sensor_key, name=name)
+    ]
+    if sources := sensor_sources(config):
+        entities.append(AverageTemperatureSensor(hass, sensor_key, name, sources))
+    async_add_entities(entities)
 
 
 async def async_setup_platform(  # NOSONAR python:S7503 - HA platform API
@@ -136,9 +141,7 @@ async def async_setup_platform(  # NOSONAR python:S7503 - HA platform API
     async_add_entities: AddEntitiesCallback,
     discovery_info: DiscoveryInfoType | None = None,
 ) -> None:
-    """Create the companion action-reason sensor for a YAML-discovered climate."""
-    # HA passes both positionally but this platform only uses discovery_info.
-    del hass
+    """Create the companion sensors for a YAML-discovered climate."""
     del config
     if discovery_info is None:
         # This platform is only instantiated via discovery from climate.py.
@@ -147,4 +150,10 @@ async def async_setup_platform(  # NOSONAR python:S7503 - HA platform API
     name = discovery_info["name"]
     sensor_key = discovery_info["sensor_key"]
 
-    async_add_entities([HvacActionReasonSensor(sensor_key=sensor_key, name=name)])
+    entities: list[SensorEntity] = [
+        HvacActionReasonSensor(sensor_key=sensor_key, name=name)
+    ]
+    sources = sensor_sources({CONF_TEMP_SENSORS: discovery_info.get(CONF_TEMP_SENSORS)})
+    if sources:
+        entities.append(AverageTemperatureSensor(hass, sensor_key, name, sources))
+    async_add_entities(entities)
