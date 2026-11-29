@@ -135,6 +135,8 @@ def drop_inapplicable(config: Mapping[str, Any]) -> dict[str, Any]:
 edit(C + "managers/feature_manager.py", [
     ("    CONF_COOLER_SETPOINT_OFFSET,\n",
      "    CONF_COOLER_OFF_TEMP,\n    CONF_COOLER_ON_TEMP,\n    CONF_COOLER_SETPOINT_OFFSET,\n"),
+    ("    CONF_HEATER_SETPOINT_OFFSET,\n",
+     "    CONF_HEATER_OFF_TEMP,\n    CONF_HEATER_ON_TEMP,\n    CONF_HEATER_SETPOINT_OFFSET,\n"),
     ("    DEFAULT_SETPOINT_OFFSET,\n",
      "    DEFAULT_COOLER_OFF_TEMP,\n    DEFAULT_COOLER_ON_TEMP,\n    DEFAULT_HEATER_OFF_TEMP,\n"
      "    DEFAULT_HEATER_ON_TEMP,\n    DEFAULT_SETPOINT_OFFSET,\n"),
