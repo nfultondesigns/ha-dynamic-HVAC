@@ -1,0 +1,75 @@
+name: Apply changes
+
+# Changes are pushed as files under changes/: *.patch files are applied with
+# git apply and *.py files are run, in name order. The result is formatted,
+# linted and tested, and only committed to master if every test passes.
+# changes/MESSAGE.txt holds the commit message.
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "changes/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-changes
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Apply
+        run: |
+          set -e
+          test -d changes || { echo "No changes to apply"; exit 0; }
+          cp -r changes /tmp/changes
+          git rm -r -q changes
+          for f in $(ls /tmp/changes | sort); do
+            case "$f" in
+              *.patch) echo "Applying $f"; git apply --index "/tmp/changes/$f" ;;
+              *.py) echo "Running $f"; python3 "/tmp/changes/$f" ;;
+            esac
+          done
+          git add -A
+
+      - name: Format
+        run: |
+          isort .
+          black .
+          git add -A
+
+      - name: Lint
+        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Test
+        run: pytest -q -p no:cacheprovider
+
+      - name: Commit
+        run: |
+          git diff --cached --quiet && { echo "Nothing to commit"; exit 0; }
+          git config user.name "nfultondesigns"
+          git config user.email "nfultondesigns@users.noreply.github.com"
+          if [ -f /tmp/changes/MESSAGE.txt ]; then
+            git commit -q -F /tmp/changes/MESSAGE.txt
+          else
+            git commit -q -m "Apply changes"
+          fi
+          git push origin HEAD:master
