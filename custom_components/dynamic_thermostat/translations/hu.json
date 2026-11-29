@@ -119,8 +119,8 @@
           "target_sensor": "[Érzékelők] A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
           "heater": "[Vezérlőeszközök] A fűtés kapcsolójának entitásazonosítója, kapcsolható eszköznek kell lennie. AC-üzemmód bekapcsolásakor légkondicionáló kapcsolójává válik.",
           "heat_cool_mode": "[Vezérlési beállítások] Fűtés/hűtés üzemmód engedélyezése kettős hőmérséklet-szabályozással. Bekapcsolva automatikus váltást tesz lehetővé fűtés és hűtés között a kényelmes hőmérséklet-tartomány fenntartásához.",
-          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása vagy a hűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor áll le, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása vagy a hűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor áll le, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
           "min_cycle_duration": "[Hőmérséklet-beállítások] Az a minimális idő, ameddig a kapcsolónak az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a berendezést."
         },
         "sections": {
@@ -133,8 +133,8 @@
               "min_cycle_duration": "Minimális ciklusidő"
             },
             "data_description": {
-              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor áll le, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor áll le, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
               "min_cycle_duration": "Az a minimális idő, ameddig a fűtés kapcsolójának az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a fűtőberendezést (alapértelmezett: 300 másodperc)."
             }
           }
@@ -155,8 +155,8 @@
           "name": "[Alapadatok] A termosztát entitás neve (alapértelmezett: Dynamic Thermostat).",
           "target_sensor": "[Érzékelők] A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
           "heater": "[Vezérlőeszközök] A légkondicionáló kapcsolójának entitásazonosítója, kapcsolható eszköznek kell lennie. Hűtésre szolgál, amikor a hőmérséklet a célérték fölé emelkedik.",
-          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása vagy a hűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor áll le, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása vagy a hűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor áll le, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
           "min_cycle_duration": "[Hőmérséklet-beállítások] Az a minimális idő, ameddig a kapcsolónak az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a berendezést."
         },
         "sections": {
@@ -170,8 +170,8 @@
               "keep_alive": "Életben tartási időköz"
             },
             "data_description": {
-              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor áll le, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor indul, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor áll le, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor indul, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
               "min_cycle_duration": "Az a minimális idő, ameddig a hűtés kapcsolójának az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a hűtőberendezést (alapértelmezett: 300 másodperc).",
               "keep_alive": "A célhőmérséklet-érzékelő frissítései közötti maximális idő. Időszakos átkapcsolást kényszerít, hogy a hűtőeszköz ne kapcsoljon ki váratlanul (alapértelmezett: 300 másodperc)."
             }
@@ -231,8 +231,8 @@
               "min_cycle_duration": "Minimális ciklusidő"
             },
             "data_description": {
-              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása vagy a hűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a változás akkor következik be, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása vagy a fűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a változás akkor következik be, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása vagy a hűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a változás akkor következik be, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása vagy a fűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a változás akkor következik be, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
               "heat_tolerance": "Üzemmód-specifikus tűréshatár a fűtéshez. Fűtési üzemmódban felülírja a cold_tolerance értékét a finomabb szabályozásért. Ha be van állítva, ez az érték határozza meg, mikor indul a fűtés, a cold_tolerance helyett (alapértelmezett: a cold_tolerance értékét használja, ha nincs megadva).",
               "cool_tolerance": "Üzemmód-specifikus tűréshatár a hűtéshez. Hűtési üzemmódban felülírja a hot_tolerance értékét a finomabb szabályozásért. Ha be van állítva, ez az érték határozza meg, mikor indul a hűtés, a hot_tolerance helyett (alapértelmezett: a hot_tolerance értékét használja, ha nincs megadva).",
               "min_cycle_duration": "Az a minimális idő, ameddig a rendszer kapcsolójának az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a berendezést (alapértelmezett: 300 másodperc)."
@@ -257,8 +257,8 @@
           "heater": "[Vezérlőeszközök] A hőszivattyú kapcsolójának entitásazonosítója. A hőszivattyú egységét vezérli fűtéshez és hűtéshez is. Üzemmódtól függetlenül ugyanazt a kapcsolót használja.",
           "target_sensor": "[Érzékelők] A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
           "heat_pump_cooling": "[Vezérlőeszközök] A hűtésállapot-érzékelő (sensor, binary_sensor vagy input_boolean) entitásazonosítója. „On” állapotban a hőszivattyú hűtési üzemmódban működik, „off” állapotban fűtési üzemmódban. Ez az érzékelő határozza meg, melyik üzemmódot használja a hőszivattyú. Lehet manuális input_boolean a vezérléshez, vagy a hőszivattyús rendszered által biztosított entitás.",
-          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú fűtési üzemmódra váltana. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú hűtési üzemmódra váltana. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor indul, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú fűtési üzemmódra váltana. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "[Hőmérséklet-beállítások] Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú hűtési üzemmódra váltana. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor indul, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
           "min_cycle_duration": "[Hőmérséklet-beállítások] Az a minimális idő, ameddig a hőszivattyúnak az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Kritikus a hőszivattyú védelme szempontjából, mivel a gyakori átkapcsolás károsíthatja a kompresszort (alapértelmezett: 300 másodperc)."
         },
         "sections": {
@@ -273,8 +273,8 @@
               "min_cycle_duration": "Minimális ciklusidő"
             },
             "data_description": {
-              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú fűtési üzemmódra váltana. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú hűtési üzemmódra váltana. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor indul, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú fűtési üzemmódra váltana. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség, mielőtt a hőszivattyú hűtési üzemmódra váltana. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor indul, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
               "heat_tolerance": "Üzemmód-specifikus tűréshatár a fűtéshez. Fűtési üzemmódban felülírja a cold_tolerance értékét a finomabb szabályozásért. Ha be van állítva, ez az érték határozza meg, mikor indul a fűtés, a cold_tolerance helyett (alapértelmezett: a cold_tolerance értékét használja, ha nincs megadva).",
               "cool_tolerance": "Üzemmód-specifikus tűréshatár a hűtéshez. Hűtési üzemmódban felülírja a hot_tolerance értékét a finomabb szabályozásért. Ha be van állítva, ez az érték határozza meg, mikor indul a hűtés, a hot_tolerance helyett (alapértelmezett: a hot_tolerance értékét használja, ha nincs megadva).",
               "min_cycle_duration": "Az a minimális idő, ameddig a hőszivattyúnak az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Kritikus a hőszivattyú védelme szempontjából, mivel a gyakori átkapcsolás károsíthatja a kompresszort (alapértelmezett: 300 másodperc)."
@@ -297,8 +297,8 @@
           "name": "A termosztát entitás neve (alapértelmezett: Dynamic Thermostat).",
           "heater": "Az elsődleges fűtés kapcsolójának entitásazonosítója, kapcsolható eszköznek kell lennie. Ez lesz az első fokozatú fűtés, amely az idő nagy részében működik.",
           "target_sensor": "A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
-          "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség az elsődleges fűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, az elsődleges fűtés akkor indul, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a fűtés akkor áll le, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség az elsődleges fűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, az elsődleges fűtés akkor indul, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a fűtés akkor áll le, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
           "min_cycle_duration": "Az a minimális idő, ameddig az elsődleges fűtésnek az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a berendezést."
         }
       },
@@ -355,8 +355,8 @@
         },
         "data_description": {
           "floor_sensor": "A padlóhőmérséklet-érzékelő entitásazonosítója. Figyeli a padló hőmérsékletét a biztonságos működés érdekében, és megóvja a padlóburkolatot a túlmelegedéstől vagy a túlzott hidegtől.",
-          "max_floor_temp": "A megengedett legmagasabb padlóhőmérséklet a védelemhez. A padlófűtés kikapcsol, amikor ezt a hőmérsékletet eléri, a szobahőmérséklettől függetlenül, hogy megelőzze a padlóburkolat károsodását. (Alapértelmezett: 28°C)",
-          "min_floor_temp": "A fenntartandó legalacsonyabb padlóhőmérséklet. A padlófűtés akkor aktiválódik, amikor a padló hőmérséklete ez alá az érték alá esik, fagyvédelmet biztosítva a padlófűtési rendszer számára. (Alapértelmezett: 5°C)",
+          "max_floor_temp": "A megengedett legmagasabb padlóhőmérséklet a védelemhez. A padlófűtés kikapcsol, amikor ezt a hőmérsékletet eléri, a szobahőmérséklettől függetlenül, hogy megelőzze a padlóburkolat károsodását. (Alapértelmezett: 82°F)",
+          "min_floor_temp": "A fenntartandó legalacsonyabb padlóhőmérséklet. A padlófűtés akkor aktiválódik, amikor a padló hőmérséklete ez alá az érték alá esik, fagyvédelmet biztosítva a padlófűtési rendszer számára. (Alapértelmezett: 41°F)",
           "floor_tolerance": "Hiszterézis minden padlóhőmérséklet-határértékhez (minimum, maximum, komfort). Egy határérték a küszöbértéken lép életbe, és csak akkor szűnik meg, ha a padló hőmérséklete ennyivel visszatért, így megelőzi a gyakori be- és kikapcsolást. A 0 megtartja a korábbi működést. (Alapértelmezett: 0)",
           "comfort_floor_temp": "A fűtés addig működik, amíg a padló ennél hidegebb, akkor is, ha a szoba már elérte a célhőmérsékletet. Hagyd üresen a kikapcsoláshoz. A maximális padlóhőmérséklet mindig elsőbbséget élvez. Csak fűtés módban működik (hűtés/fűtés és hőszivattyú módban nem).",
           "comfort_floor_max_air_overshoot": "Mennyivel emelkedhet a szobahőmérséklet a célhőmérséklet fölé a komfort padlófűtés közben. A padló fűtése akkor folytatódik, amikor a szobahőmérséklet a hideg tűréshatárral e határ alá csökken. (Alapértelmezett: 1.0)"
@@ -466,7 +466,7 @@
           "fan_on_with_ac": "Automatikusan bekapcsolja a ventilátort, amikor a hűtés (AC) aktív. Javítja a hűtés hatékonyságát és a levegő keringetését a hűtési ciklusok alatt.",
           "fan_on_with_heater": "Automatikusan bekapcsolja a ventilátort, amíg a fűtés vagy a hőszivattyú aktív (pl. ha a ventilátor a berendezés légkezelője). Kikapcsolva a ventilátor csak ventilátor üzemmódban működik.",
           "fan_air_outside": "Engedélyezi a külső levegő keringetését, amikor a külső hőmérséklet kedvezőbb a belsőnél. Az intelligens külsőlevegő-használathoz külső hőmérséklet-érzékelő konfigurálása szükséges.",
-          "fan_hot_tolerance": "A célérték feletti hőmérséklet-tartomány, ahol AC helyett ventilátort használ. Például 25°C célérték, 1°C hot_tolerance és 0,5°C fan_hot_tolerance esetén: a ventilátor 26°C-on (cél + hot_tolerance), az AC 26,5°C-on (cél + hot_tolerance + fan_hot_tolerance) aktiválódik. Alapértelmezett: 0,5°C.",
+          "fan_hot_tolerance": "A célérték feletti hőmérséklet-tartomány, ahol AC helyett ventilátort használ. Például 72°F célérték, 2°F hot_tolerance és 1°F fan_hot_tolerance esetén: a ventilátor 74°F-on (cél + hot_tolerance), az AC 75°F-on (cél + hot_tolerance + fan_hot_tolerance) aktiválódik. Alapértelmezett: 1°F.",
           "fan_hot_tolerance_toggle": "Opcionális input_boolean entitásazonosító a fan_hot_tolerance funkció dinamikus be-/kikapcsolásához. Kikapcsolva azonnal AC-t használ ahelyett, hogy előbb a ventilátort próbálná. Ha nincs konfigurálva, a fan_hot_tolerance funkció mindig engedélyezve van."
         }
       },
@@ -520,7 +520,7 @@
           "keep_alive": "Életben tartás időtartama az időszakos átkapcsoláshoz. Állítsd be, ha a kapcsolódnak szívritmusra van szüksége, hogy „életben” maradjon. Például egyes kapcsolók bizonyos idő után automatikusan kikapcsolnak.",
           "initial_hvac_mode": "Kezdeti HVAC-üzemmód a Home Assistant indításakor. Beállítja az alapértelmezett működési módot induláskor (fűtés, hűtés, automatikus, ki stb.).",
           "precision": "Hőmérséklet pontossága a megjelenítéshez és a szabályozáshoz. Meghatározza a hőmérséklet-értékek tizedes pontosságát (0,1, 0,5, 1,0 fok).",
-          "target_temp_step": "Hőmérséklet lépésközének mérete a beállításokhoz. Szabályozza, hogy a célhőmérséklet mennyit változik egy-egy beállításnál (például 0,5°C-os vagy 1°C-os lépések).",
+          "target_temp_step": "Hőmérséklet lépésközének mérete a beállításokhoz. Szabályozza, hogy a célhőmérséklet mennyit változik egy-egy beállításnál (például 0,5°F-os vagy 1°F-os lépések).",
           "min_temp": "A megengedett legalacsonyabb hőmérséklet-beállítás. Beállítja a célhőmérséklet alsó határát a nem biztonságos vagy nem hatékony működés megelőzésére.",
           "max_temp": "A megengedett legmagasabb hőmérséklet-beállítás. Beállítja a célhőmérséklet felső határát a nem biztonságos vagy nem hatékony működés megelőzésére.",
           "target_temp": "A kezdeti célhőmérséklet a termosztát első konfigurálásakor. Ez lesz az alapértelmezett hőmérséklet, amikor nincs aktív előbeállítás."
@@ -746,8 +746,8 @@
           "keep_alive": "Életben tartási időköz"
         },
         "data_description": {
-          "cold_tolerance": "A cél alatti minimális hőmérséklet-különbség a fűtés bekapcsolása előtt. Alacsonyabb értékek érzékenyebbé teszik a fűtést (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "A cél feletti minimális hőmérséklet-különbség a hűtés bekapcsolása előtt. Alacsonyabb értékek érzékenyebbé teszik a hűtést (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "A cél alatti minimális hőmérséklet-különbség a fűtés bekapcsolása előtt. Alacsonyabb értékek érzékenyebbé teszik a fűtést (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "A cél feletti minimális hőmérséklet-különbség a hűtés bekapcsolása előtt. Alacsonyabb értékek érzékenyebbé teszik a hűtést (alapértelmezett: 0,5°F).",
           "min_temp": "A megengedett legalacsonyabb hőmérséklet-beállítás. Beállítja a célhőmérséklet módosításának alsó határát.",
           "max_temp": "A megengedett legmagasabb hőmérséklet-beállítás. Beállítja a célhőmérséklet módosításának felső határát.",
           "target_temp": "Alapértelmezett célhőmérséklet, amikor nincs aktív előbeállítás.",
@@ -777,8 +777,8 @@
               "heat_cool_mode": "Fűtés/hűtés üzemmód engedélyezése kettős hőmérséklet-szabályozással. Bekapcsolva automatikus váltást tesz lehetővé fűtés és hűtés között a kényelmes hőmérséklet-tartomány fenntartásához.",
               "heat_tolerance": "Tűréshatár a fűtéshez. Felülírja a régi cold_tolerance beállítást kifejezetten fűtési üzemmódhoz. Ha be van állítva, ezt az értéket használja a cold_tolerance helyett annak meghatározásához, mikor indul a fűtés (alapértelmezett: a cold_tolerance értékét használja, ha nincs megadva).",
               "cool_tolerance": "Tűréshatár a hűtéshez. Felülírja a régi hot_tolerance beállítást kifejezetten hűtési üzemmódhoz. Ha be van állítva, ezt az értéket használja a hot_tolerance helyett annak meghatározásához, mikor indul a hűtés (alapértelmezett: a hot_tolerance értékét használja, ha nincs megadva).",
-              "auto_outside_delta_boost": "Amikor az AUTO üzemmód be van kapcsolva, és a belső/külső hőmérséklet-különbség eléri ezt a küszöböt, a normál szintű fűtés vagy hűtés sürgősként kezelődik. Csak akkor aktív, ha külső érzékelő van konfigurálva. Alapértelmezett: 8°C / 14°F.",
-              "use_apparent_temp": "Bekapcsolva és páratartalom-érzékelő konfigurálása esetén az AUTO és az önálló COOL üzemmód a hőindex alapján dönt a nyers hőmérséklet helyett. 27°C / 80°F felett a páratartalom melegebbé teszi a szoba érzetét, így a hűtő agresszívebben működik. A tényleges érzékelt hőmérséklet továbbra is megjelenik a felületen."
+              "auto_outside_delta_boost": "Amikor az AUTO üzemmód be van kapcsolva, és a belső/külső hőmérséklet-különbség eléri ezt a küszöböt, a normál szintű fűtés vagy hűtés sürgősként kezelődik. Csak akkor aktív, ha külső érzékelő van konfigurálva. Alapértelmezett: 14°F.",
+              "use_apparent_temp": "Bekapcsolva és páratartalom-érzékelő konfigurálása esetén az AUTO és az önálló COOL üzemmód a hőindex alapján dönt a nyers hőmérséklet helyett. 80°F felett a páratartalom melegebbé teszi a szoba érzetét, így a hűtő agresszívebben működik. A tényleges érzékelt hőmérséklet továbbra is megjelenik a felületen."
             }
           }
         }
@@ -817,8 +817,8 @@
           "heater": "A légkondicionáló kapcsolójának entitásazonosítója, kapcsolható eszköznek kell lennie. Hűtésre szolgál, amikor a hőmérséklet a célérték fölé emelkedik.",
           "sensor": "A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
           "target_sensor": "A jelenlegi hőmérsékletet tükröző hőmérséklet-érzékelő entitásazonosítója. Az érzékelő állapotának hőmérsékletnek kell lennie.",
-          "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor áll le, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-          "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a hűtés akkor indul, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+          "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor áll le, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+          "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a hűtés akkor indul, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
           "heat_cool_mode": "Fűtés/hűtés üzemmód engedélyezése. Az első fokozatú fűtés („heater”) hűtéssé, a második fokozat („heater_2”) fűtéssé válik. Egyidejű fűtés- és hűtésszabályozást tesz lehetővé.",
           "min_cycle_duration": "Az a minimális idő, ameddig a hűtés kapcsolójának az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a hűtőberendezést."
         },
@@ -832,8 +832,8 @@
               "min_cycle_duration": "Minimális ciklusidő"
             },
             "data_description": {
-              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása vagy a hűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a változás akkor következik be, amikor az érzékelő eléri a 24,5°C-ot vagy az alá kerül (alapértelmezett: 0,3°C).",
-              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása vagy a fűtés kikapcsolása előtt. Például ha a cél 25°C és a tűréshatár 0,5°C, a változás akkor következik be, amikor az érzékelő eléri a 25,5°C-ot vagy fölé kerül (alapértelmezett: 0,3°C).",
+              "cold_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a fűtés bekapcsolása vagy a hűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a változás akkor következik be, amikor az érzékelő eléri a 71°F-ot vagy az alá kerül (alapértelmezett: 0,5°F).",
+              "hot_tolerance": "Az érzékelő mért értéke és a célérték közötti minimális különbség a hűtés bekapcsolása vagy a fűtés kikapcsolása előtt. Például ha a cél 72°F és a tűréshatár 1°F, a változás akkor következik be, amikor az érzékelő eléri a 73°F-ot vagy fölé kerül (alapértelmezett: 0,5°F).",
               "min_cycle_duration": "Az a minimális idő, ameddig a rendszer kapcsolójának az aktuális állapotában kell maradnia, mielőtt átkapcsolna. Megakadályozza a gyors be-/kikapcsolgatást, és védi a berendezést (alapértelmezett: 300 másodperc)."
             }
           }
@@ -866,8 +866,8 @@
         },
         "data_description": {
           "floor_sensor": "A padlóhőmérséklet-érzékelő entitásazonosítója. Figyeli a padló hőmérsékletét a biztonság és a szabályozás érdekében.",
-          "max_floor_temp": "A megengedett legmagasabb padlóhőmérséklet a védelemhez. Megelőzi a padlóburkolat károsodását. (Alapértelmezett: 28°C)",
-          "min_floor_temp": "A fenntartandó legalacsonyabb padlóhőmérséklet. Fagyvédelmet biztosít a padlófűtési rendszer számára. (Alapértelmezett: 5°C)",
+          "max_floor_temp": "A megengedett legmagasabb padlóhőmérséklet a védelemhez. Megelőzi a padlóburkolat károsodását. (Alapértelmezett: 82°F)",
+          "min_floor_temp": "A fenntartandó legalacsonyabb padlóhőmérséklet. Fagyvédelmet biztosít a padlófűtési rendszer számára. (Alapértelmezett: 41°F)",
           "floor_tolerance": "Hiszterézis minden padlóhőmérséklet-határértékhez (minimum, maximum, komfort). Egy határérték a küszöbértéken lép életbe, és csak akkor szűnik meg, ha a padló hőmérséklete ennyivel visszatért, így megelőzi a gyakori be- és kikapcsolást. A 0 megtartja a korábbi működést. (Alapértelmezett: 0)",
           "comfort_floor_temp": "A fűtés addig működik, amíg a padló ennél hidegebb, akkor is, ha a szoba már elérte a célhőmérsékletet. Hagyd üresen a kikapcsoláshoz. A maximális padlóhőmérséklet mindig elsőbbséget élvez. Csak fűtés módban működik (hűtés/fűtés és hőszivattyú módban nem).",
           "comfort_floor_max_air_overshoot": "Mennyivel emelkedhet a szobahőmérséklet a célhőmérséklet fölé a komfort padlófűtés közben. A padló fűtése akkor folytatódik, amikor a szobahőmérséklet a hideg tűréshatárral e határ alá csökken. (Alapértelmezett: 1.0)"
@@ -891,7 +891,7 @@
           "fan_on_with_ac": "Automatikusan bekapcsolja a ventilátort, amikor a hűtés (AC) aktív. Javítja a hűtés hatékonyságát.",
           "fan_on_with_heater": "Automatikusan bekapcsolja a ventilátort, amíg a fűtés vagy a hőszivattyú aktív (pl. ha a ventilátor a berendezés légkezelője). Kikapcsolva a ventilátor csak ventilátor üzemmódban működik.",
           "fan_air_outside": "Engedélyezi a külső levegő keringetését, amikor a külső hőmérséklet kedvezőbb a belsőnél.",
-          "fan_hot_tolerance": "A célérték feletti hőmérséklet-tartomány, ahol AC helyett ventilátort használ. Alapértelmezett: 0,5°C.",
+          "fan_hot_tolerance": "A célérték feletti hőmérséklet-tartomány, ahol AC helyett ventilátort használ. Alapértelmezett: 1°F.",
           "fan_hot_tolerance_toggle": "Opcionális input_boolean entitásazonosító a fan_hot_tolerance funkció be-/kikapcsolásához."
         }
       },

@@ -1,5 +1,0 @@
-Fahrenheit setup, icon, clearer floor heating wording (v1.1.0)
-
-Show every setup example and default in Fahrenheit and convert the
-Celsius default values for Fahrenheit users. Add the Dynamic Thermostat
-icon (light and dark). Reword the floor heating section.

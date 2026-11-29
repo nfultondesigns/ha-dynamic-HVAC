@@ -119,8 +119,8 @@
           "target_sensor": "[Sensorer] Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
           "heater": "[Kontrollenheter] Enhets-ID for varmebryter, må være en av/på-enhet. Blir klimaanleggets bryter når AC-modus er aktivert.",
           "heat_cool_mode": "[Kontrollinnstillinger] Aktiver varme/kjøle-modus med dobbel temperaturkontroll. Når aktivert, tillates automatisk veksling mellom oppvarming og kjøling for å opprettholde et behagelig temperaturområde.",
-          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter varmeapparatet når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av eller kjøling slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper varmeapparatet når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter varmeapparatet når sensoren når 71°F eller lavere (standard: 0,5°F).",
+          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av eller kjøling slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper varmeapparatet når sensoren når 73°F eller høyere (standard: 0,5°F).",
           "min_cycle_duration": "[Temperaturinnstillinger] Minste tid bryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter utstyret."
         },
         "sections": {
@@ -133,8 +133,8 @@
               "min_cycle_duration": "Minimum syklusvarighet"
             },
             "data_description": {
-              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter varmeapparatet når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper varmeapparatet når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter varmeapparatet når sensoren når 71°F eller lavere (standard: 0,5°F).",
+              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper varmeapparatet når sensoren når 73°F eller høyere (standard: 0,5°F).",
               "min_cycle_duration": "Minste tid varmebryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter oppvarmingsutstyret (standard: 300 sekunder)."
             }
           }
@@ -155,8 +155,8 @@
           "name": "[Grunnleggende informasjon] Navn på termostatenheten (standard: Dynamic Thermostat).",
           "target_sensor": "[Sensorer] Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
           "heater": "[Kontrollenheter] Enhets-ID for klimaanleggsbryter, må være en av/på-enhet. Brukes til kjøling når temperaturen stiger over målet.",
-          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter varmeapparatet når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av eller kjøling slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper varmeapparatet når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter varmeapparatet når sensoren når 71°F eller lavere (standard: 0,5°F).",
+          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av eller kjøling slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper varmeapparatet når sensoren når 73°F eller høyere (standard: 0,5°F).",
           "min_cycle_duration": "[Temperaturinnstillinger] Minste tid bryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter utstyret."
         },
         "sections": {
@@ -170,8 +170,8 @@
               "keep_alive": "Hold-i-live-intervall"
             },
             "data_description": {
-              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås av. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper kjøling når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter kjøling når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås av. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper kjøling når sensoren når 71°F eller lavere (standard: 0,5°F).",
+              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter kjøling når sensoren når 73°F eller høyere (standard: 0,5°F).",
               "min_cycle_duration": "Minste tid kjølebryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter kjøleutstyret (standard: 300 sekunder).",
               "keep_alive": "Maksimal tid mellom oppdateringer for måltemperatursensoren. Tvinger periodisk veksling for å sikre at kjøleenheten ikke slår seg av uventet (standard: 300 sekunder)."
             }
@@ -231,8 +231,8 @@
               "min_cycle_duration": "Minimum syklusvarighet"
             },
             "data_description": {
-              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming aktiveres eller kjøling deaktiveres. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, skjer endringer når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling aktiveres eller oppvarming deaktiveres. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, skjer endringer når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming aktiveres eller kjøling deaktiveres. For eksempel, hvis målet er 72°F og toleransen er 1°F, skjer endringer når sensoren når 71°F eller lavere (standard: 0,5°F).",
+              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling aktiveres eller oppvarming deaktiveres. For eksempel, hvis målet er 72°F og toleransen er 1°F, skjer endringer når sensoren når 73°F eller høyere (standard: 0,5°F).",
               "heat_tolerance": "Modusspesifikk toleranse for oppvarmingsoperasjoner. Overstyrer cold_tolerance i oppvarmingsmodus for finere kontroll. Når satt, bestemmer denne verdien når oppvarming aktiveres i stedet for å bruke cold_tolerance (standard: bruker cold_tolerance hvis ikke angitt).",
               "cool_tolerance": "Modusspesifikk toleranse for kjøleoperasjoner. Overstyrer hot_tolerance i kjølemodus for finere kontroll. Når satt, bestemmer denne verdien når kjøling aktiveres i stedet for å bruke hot_tolerance (standard: bruker hot_tolerance hvis ikke angitt).",
               "min_cycle_duration": "Minste tid systembryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter utstyret (standard: 300 sekunder)."
@@ -257,8 +257,8 @@
           "heater": "[Kontrollenheter] Enhets-ID for varmepumpebryter. Styrer varmepumpeenheten for både oppvarming og kjøling. Den samme bryteren brukes uansett modus.",
           "target_sensor": "[Sensorer] Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
           "heat_pump_cooling": "[Kontrollenheter] Enhets-ID for kjøletilstandssensor (sensor, binary_sensor eller input_boolean). Når 'on', kjører varmepumpen i kjølemodus. Når 'off', kjører den i oppvarmingsmodus. Denne sensoren bestemmer hvilken modus varmepumpen bruker. Kan være en manuell input_boolean for styring eller en enhet levert av varmepumpesystemet ditt.",
-          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til oppvarmingsmodus. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter oppvarming når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til kjølemodus. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter kjøling når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+          "cold_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til oppvarmingsmodus. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter oppvarming når sensoren når 71°F eller lavere (standard: 0,5°F).",
+          "hot_tolerance": "[Temperaturinnstillinger] Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til kjølemodus. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter kjøling når sensoren når 73°F eller høyere (standard: 0,5°F).",
           "min_cycle_duration": "[Temperaturinnstillinger] Minste tid varmepumpen må forbli i sin nåværende tilstand før den byttes. Kritisk for varmepumpebeskyttelse, da hyppig veksling kan skade kompressoren (standard: 300 sekunder)."
         },
         "sections": {
@@ -273,8 +273,8 @@
               "min_cycle_duration": "Minimum syklusvarighet"
             },
             "data_description": {
-              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til oppvarmingsmodus. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter oppvarming når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til kjølemodus. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter kjøling når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til oppvarmingsmodus. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter oppvarming når sensoren når 71°F eller lavere (standard: 0,5°F).",
+              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før varmepumpen byttes til kjølemodus. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter kjøling når sensoren når 73°F eller høyere (standard: 0,5°F).",
               "heat_tolerance": "Modusspesifikk toleranse for oppvarmingsoperasjoner. Overstyrer cold_tolerance i oppvarmingsmodus for finere kontroll. Når satt, bestemmer denne verdien når oppvarming aktiveres i stedet for å bruke cold_tolerance (standard: bruker cold_tolerance hvis ikke angitt).",
               "cool_tolerance": "Modusspesifikk toleranse for kjøleoperasjoner. Overstyrer hot_tolerance i kjølemodus for finere kontroll. Når satt, bestemmer denne verdien når kjøling aktiveres i stedet for å bruke hot_tolerance (standard: bruker hot_tolerance hvis ikke angitt).",
               "min_cycle_duration": "Minste tid varmepumpen må forbli i sin nåværende tilstand før den byttes. Kritisk for varmepumpebeskyttelse, da hyppig veksling kan skade kompressoren (standard: 300 sekunder)."
@@ -297,8 +297,8 @@
           "name": "Navn på termostatenheten (standard: Dynamic Thermostat).",
           "heater": "Enhets-ID for primær varmebryter, må være en av/på-enhet. Dette blir det første trinnets varmeapparat som er i drift mesteparten av tiden.",
           "target_sensor": "Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
-          "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før primær oppvarming slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter det primære varmeapparatet når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-          "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper varmeapparatet når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+          "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før primær oppvarming slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter det primære varmeapparatet når sensoren når 71°F eller lavere (standard: 0,5°F).",
+          "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming slås av. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper varmeapparatet når sensoren når 73°F eller høyere (standard: 0,5°F).",
           "min_cycle_duration": "Minste tid det primære varmeapparatet må forbli i sin nåværende tilstand før det byttes. Hindrer rask av/på-veksling og beskytter utstyret."
         }
       },
@@ -355,8 +355,8 @@
         },
         "data_description": {
           "floor_sensor": "Enhets-ID for gulvtemperatursensor. Overvåker gulvtemperaturen for å sikre trygg drift og beskytte gulvmaterialer mot overoppheting eller ekstrem kulde.",
-          "max_floor_temp": "Maksimal tillatt gulvtemperatur for beskyttelse. Gulvvarmen slås av når denne temperaturen nås, uavhengig av romtemperaturen, for å hindre skade på gulvmaterialer. (Standard: 28°C)",
-          "min_floor_temp": "Minimum gulvtemperatur som skal opprettholdes. Gulvvarmen aktiveres når gulvtemperaturen faller under denne verdien, og gir frostbeskyttelse for gulvvarmesystemet. (Standard: 5°C)",
+          "max_floor_temp": "Maksimal tillatt gulvtemperatur for beskyttelse. Gulvvarmen slås av når denne temperaturen nås, uavhengig av romtemperaturen, for å hindre skade på gulvmaterialer. (Standard: 82°F)",
+          "min_floor_temp": "Minimum gulvtemperatur som skal opprettholdes. Gulvvarmen aktiveres når gulvtemperaturen faller under denne verdien, og gir frostbeskyttelse for gulvvarmesystemet. (Standard: 41°F)",
           "floor_tolerance": "Hysterese for alle gulvgrenser (minimum, maksimum, komfort). En grense slår inn ved terskelverdien og slippes først når gulvtemperaturen har gått så mye tilbake, noe som hindrer hyppig av/på-kobling. 0 beholder tidligere oppførsel. (Standard: 0)",
           "comfort_floor_temp": "Fortsetter oppvarmingen så lenge gulvet er under denne temperaturen, også etter at rommet har nådd måltemperaturen. La stå tomt for å deaktivere. Maksimal gulvtemperatur har alltid forrang. Gjelder kun i varmemodus (ikke varme/kjøling eller varmepumpe).",
           "comfort_floor_max_air_overshoot": "Hvor mye romtemperaturen kan stige over måltemperaturen mens det varmes for gulvkomfort. Oppvarmingen for gulvet fortsetter når romtemperaturen har falt under denne grensen med kuldetoleransen. (Standard: 1.0)"
@@ -466,7 +466,7 @@
           "fan_on_with_ac": "Slå automatisk på viften når kjøling (AC) er aktiv. Forbedrer kjøleeffektivitet og luftsirkulasjon under kjølesykluser.",
           "fan_on_with_heater": "Kjør viften automatisk mens varmeren eller varmepumpen er aktiv (f.eks. når viften er enhetens luftbehandler). Når av kjører viften bare i viftemodus.",
           "fan_air_outside": "Aktiver sirkulasjon av uteluft når utetemperaturen er gunstigere enn innetemperaturen. Krever at en utetemperatursensor er konfigurert for intelligent bruk av uteluft.",
-          "fan_hot_tolerance": "Temperaturområde over målet der viften brukes i stedet for AC. For eksempel, med mål 25°C, hot_tolerance 1°C og fan_hot_tolerance 0,5°C: viften aktiveres ved 26°C (mål + hot_tolerance), AC aktiveres ved 26,5°C (mål + hot_tolerance + fan_hot_tolerance). Standard: 0,5°C.",
+          "fan_hot_tolerance": "Temperaturområde over målet der viften brukes i stedet for AC. For eksempel, med mål 72°F, hot_tolerance 2°F og fan_hot_tolerance 1°F: viften aktiveres ved 74°F (mål + hot_tolerance), AC aktiveres ved 75°F (mål + hot_tolerance + fan_hot_tolerance). Standard: 1°F.",
           "fan_hot_tolerance_toggle": "Valgfri enhets-ID for en input_boolean for dynamisk å aktivere/deaktivere fan_hot_tolerance-funksjonen. Når av, brukes AC umiddelbart i stedet for å prøve viften først. Når ikke konfigurert, er fan_hot_tolerance-funksjonen alltid aktivert."
         }
       },
@@ -520,7 +520,7 @@
           "keep_alive": "Hold-i-live-varighet for periodisk veksling. Sett dette hvis bryteren din trenger et hjerteslag for å holde den 'i live'. For eksempel slår noen brytere seg av automatisk etter en viss tid.",
           "initial_hvac_mode": "Innledende HVAC-modus ved oppstart av Home Assistant. Setter standard driftsmodus ved oppstart (varme, kjøle, auto, av osv.).",
           "precision": "Temperaturpresisjon for visning og kontroll. Bestemmer desimalpresisjonen for temperaturverdier (0,1, 0,5, 1,0 grader).",
-          "target_temp_step": "Temperaturtrinnstørrelse for justeringer. Styrer hvor mye måltemperaturen endres med hver justering (f.eks. trinn på 0,5°C eller 1°C).",
+          "target_temp_step": "Temperaturtrinnstørrelse for justeringer. Styrer hvor mye måltemperaturen endres med hver justering (f.eks. trinn på 0,5°F eller 1°F).",
           "min_temp": "Minste tillatte temperaturinnstilling. Setter den nedre grensen for måltemperatur for å hindre utrygg eller ineffektiv drift.",
           "max_temp": "Maksimalt tillatte temperaturinnstilling. Setter den øvre grensen for måltemperatur for å hindre utrygg eller ineffektiv drift.",
           "target_temp": "Innledende måltemperatur når termostaten konfigureres for første gang. Dette blir standardtemperaturen når ingen forhåndsinnstilling er aktiv."
@@ -746,8 +746,8 @@
           "keep_alive": "Hold-i-live-intervall"
         },
         "data_description": {
-          "cold_tolerance": "Minste temperaturforskjell under målet før oppvarming aktiveres. Lavere verdier gjør oppvarmingen mer responsiv (standard: 0,3°C).",
-          "hot_tolerance": "Minste temperaturforskjell over målet før kjøling aktiveres. Lavere verdier gjør kjølingen mer responsiv (standard: 0,3°C).",
+          "cold_tolerance": "Minste temperaturforskjell under målet før oppvarming aktiveres. Lavere verdier gjør oppvarmingen mer responsiv (standard: 0,5°F).",
+          "hot_tolerance": "Minste temperaturforskjell over målet før kjøling aktiveres. Lavere verdier gjør kjølingen mer responsiv (standard: 0,5°F).",
           "min_temp": "Minste tillatte temperaturinnstilling. Setter den nedre grensen for justeringer av måltemperatur.",
           "max_temp": "Maksimalt tillatte temperaturinnstilling. Setter den øvre grensen for justeringer av måltemperatur.",
           "target_temp": "Standard måltemperatur når ingen forhåndsinnstilling er aktiv.",
@@ -777,8 +777,8 @@
               "heat_cool_mode": "Aktiver varme/kjøle-modus med dobbel temperaturkontroll. Når aktivert, tillates automatisk veksling mellom oppvarming og kjøling for å opprettholde et behagelig temperaturområde.",
               "heat_tolerance": "Toleranse for oppvarmingsoperasjoner. Overstyrer den eldre cold_tolerance-innstillingen spesifikt for oppvarmingsmodus. Når satt, brukes denne verdien i stedet for cold_tolerance for å bestemme når oppvarming aktiveres (standard: bruker cold_tolerance hvis ikke angitt).",
               "cool_tolerance": "Toleranse for kjøleoperasjoner. Overstyrer den eldre hot_tolerance-innstillingen spesifikt for kjølemodus. Når satt, brukes denne verdien i stedet for hot_tolerance for å bestemme når kjøling aktiveres (standard: bruker hot_tolerance hvis ikke angitt).",
-              "auto_outside_delta_boost": "Når AUTO-modus er på og temperaturforskjellen mellom inne og ute når denne terskelen, behandles normalnivå oppvarming eller kjøling som hastende. Kun aktiv når en utesensor er konfigurert. Standard: 8°C / 14°F.",
-              "use_apparent_temp": "Når aktivert og en fuktighetssensor er konfigurert, baserer AUTO og frittstående KJØL beslutninger på varmeindeksen i stedet for rå temperatur. Over 27°C / 80°F gjør fuktighet at rommet føles varmere, så kjøleren kjører mer aggressivt. Den faktiske sensortemperaturen vises fortsatt i grensesnittet."
+              "auto_outside_delta_boost": "Når AUTO-modus er på og temperaturforskjellen mellom inne og ute når denne terskelen, behandles normalnivå oppvarming eller kjøling som hastende. Kun aktiv når en utesensor er konfigurert. Standard: 14°F.",
+              "use_apparent_temp": "Når aktivert og en fuktighetssensor er konfigurert, baserer AUTO og frittstående KJØL beslutninger på varmeindeksen i stedet for rå temperatur. Over 80°F gjør fuktighet at rommet føles varmere, så kjøleren kjører mer aggressivt. Den faktiske sensortemperaturen vises fortsatt i grensesnittet."
             }
           }
         }
@@ -817,8 +817,8 @@
           "heater": "Enhets-ID for klimaanleggsbryter, må være en av/på-enhet. Brukes til kjøling når temperaturen stiger over målet.",
           "sensor": "Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
           "target_sensor": "Enhets-ID for temperatursensor som gjenspeiler den aktuelle temperaturen. Sensortilstanden må være temperatur.",
-          "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås av. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, stopper kjøling når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-          "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås på. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, starter kjøling når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+          "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås av. For eksempel, hvis målet er 72°F og toleransen er 1°F, stopper kjøling når sensoren når 71°F eller lavere (standard: 0,5°F).",
+          "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling slås på. For eksempel, hvis målet er 72°F og toleransen er 1°F, starter kjøling når sensoren når 73°F eller høyere (standard: 0,5°F).",
           "heat_cool_mode": "Aktiver varme/kjøle-modus. Det første trinnets varmeapparat 'heater' blir kjøling og det andre trinnet 'heater_2' blir oppvarming. Tillater samtidig styring av oppvarming og kjøling.",
           "min_cycle_duration": "Minste tid kjølebryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter kjøleutstyret."
         },
@@ -832,8 +832,8 @@
               "min_cycle_duration": "Minimum syklusvarighet"
             },
             "data_description": {
-              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming aktiveres eller kjøling deaktiveres. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, skjer endringer når sensoren når 24,5°C eller lavere (standard: 0,3°C).",
-              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling aktiveres eller oppvarming deaktiveres. For eksempel, hvis målet er 25°C og toleransen er 0,5°C, skjer endringer når sensoren når 25,5°C eller høyere (standard: 0,3°C).",
+              "cold_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før oppvarming aktiveres eller kjøling deaktiveres. For eksempel, hvis målet er 72°F og toleransen er 1°F, skjer endringer når sensoren når 71°F eller lavere (standard: 0,5°F).",
+              "hot_tolerance": "Minste temperaturforskjell mellom sensoravlesning og mål før kjøling aktiveres eller oppvarming deaktiveres. For eksempel, hvis målet er 72°F og toleransen er 1°F, skjer endringer når sensoren når 73°F eller høyere (standard: 0,5°F).",
               "min_cycle_duration": "Minste tid systembryteren må forbli i sin nåværende tilstand før den byttes. Hindrer rask av/på-veksling og beskytter utstyret (standard: 300 sekunder)."
             }
           }
@@ -866,8 +866,8 @@
         },
         "data_description": {
           "floor_sensor": "Enhets-ID for gulvtemperatursensor. Overvåker gulvtemperaturen for sikkerhet og kontroll.",
-          "max_floor_temp": "Maksimal tillatt gulvtemperatur for beskyttelse. Hindrer skade på gulvmaterialer. (Standard: 28°C)",
-          "min_floor_temp": "Minimum gulvtemperatur som skal opprettholdes. Gir frostbeskyttelse for gulvvarmesystemet. (Standard: 5°C)",
+          "max_floor_temp": "Maksimal tillatt gulvtemperatur for beskyttelse. Hindrer skade på gulvmaterialer. (Standard: 82°F)",
+          "min_floor_temp": "Minimum gulvtemperatur som skal opprettholdes. Gir frostbeskyttelse for gulvvarmesystemet. (Standard: 41°F)",
           "floor_tolerance": "Hysterese for alle gulvgrenser (minimum, maksimum, komfort). En grense slår inn ved terskelverdien og slippes først når gulvtemperaturen har gått så mye tilbake, noe som hindrer hyppig av/på-kobling. 0 beholder tidligere oppførsel. (Standard: 0)",
           "comfort_floor_temp": "Fortsetter oppvarmingen så lenge gulvet er under denne temperaturen, også etter at rommet har nådd måltemperaturen. La stå tomt for å deaktivere. Maksimal gulvtemperatur har alltid forrang. Gjelder kun i varmemodus (ikke varme/kjøling eller varmepumpe).",
           "comfort_floor_max_air_overshoot": "Hvor mye romtemperaturen kan stige over måltemperaturen mens det varmes for gulvkomfort. Oppvarmingen for gulvet fortsetter når romtemperaturen har falt under denne grensen med kuldetoleransen. (Standard: 1.0)"
@@ -891,7 +891,7 @@
           "fan_on_with_ac": "Slå automatisk på viften når kjøling (AC) er aktiv. Forbedrer kjøleeffektiviteten.",
           "fan_on_with_heater": "Kjør viften automatisk mens varmeren eller varmepumpen er aktiv (f.eks. når viften er enhetens luftbehandler). Når av kjører viften bare i viftemodus.",
           "fan_air_outside": "Aktiver sirkulasjon av uteluft når utetemperaturen er gunstigere enn innetemperaturen.",
-          "fan_hot_tolerance": "Temperaturområde over målet der viften brukes i stedet for AC. Standard: 0,5°C.",
+          "fan_hot_tolerance": "Temperaturområde over målet der viften brukes i stedet for AC. Standard: 1°F.",
           "fan_hot_tolerance_toggle": "Valgfri enhets-ID for en input_boolean for å slå fan_hot_tolerance-funksjonen av/på."
         }
       },

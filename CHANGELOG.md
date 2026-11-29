@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+- Setup works in Fahrenheit: every example and default in the setup screens is shown in °F, and the default values filled in for °F users are real °F values (for example a 68°F target instead of 20).
+- New Dynamic Thermostat icon, with a dark mode version.
+- Clearer wording for the floor heating section, which is only for heat built into the floor and can be left off.
+
 ## v1.0.0
 
 First release of Dynamic Thermostat.

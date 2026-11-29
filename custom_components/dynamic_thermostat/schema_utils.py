@@ -31,6 +31,35 @@ def seconds_to_duration(seconds: int) -> dict[str, int]:
     return {"hours": hours, "minutes": minutes, "seconds": secs}
 
 
+def _uses_fahrenheit(hass: HomeAssistant | None) -> bool:
+    """Whether Home Assistant is set to Fahrenheit."""
+    return (
+        hass is not None
+        and hass.config.units.temperature_unit == UnitOfTemperature.FAHRENHEIT
+    )
+
+
+def default_temperature(hass: HomeAssistant | None, celsius: float) -> float:
+    """A default temperature, written in Celsius, in the user's unit.
+
+    Fahrenheit defaults are rounded to whole degrees (20°C becomes 68°F).
+    """
+    if _uses_fahrenheit(hass):
+        return float(round(celsius * 9 / 5 + 32))
+    return celsius
+
+
+def default_tolerance(hass: HomeAssistant | None, celsius_delta: float) -> float:
+    """A default temperature difference, written in Celsius, in the user's unit.
+
+    Fahrenheit defaults are rounded to the nearest half degree (0.3°C becomes
+    0.5°F).
+    """
+    if _uses_fahrenheit(hass):
+        return round(celsius_delta * 1.8 * 2) / 2
+    return celsius_delta
+
+
 def get_temperature_selector(
     hass: HomeAssistant | None = None,
     min_value: float = 5.0,

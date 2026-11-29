@@ -119,8 +119,8 @@
           "target_sensor": "[Sensores] ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
           "heater": "[Dispositivos de controlo] ID da entidade do interruptor do aquecedor, tem de ser um dispositivo comutável. Torna-se o interruptor do ar condicionado quando o modo AC está ativado.",
           "heat_cool_mode": "[Definições de controlo] Ative o modo aquecimento/arrefecimento com controlo de temperatura dupla. Quando ativado, permite a alternância automática entre aquecimento e arrefecimento para manter uma faixa de temperatura confortável.",
-          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor liga quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento ou ligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor desliga quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor liga quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento ou ligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor desliga quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
           "min_cycle_duration": "[Definições de temperatura] Tempo mínimo que o interruptor tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento."
         },
         "sections": {
@@ -133,8 +133,8 @@
               "min_cycle_duration": "Duração mínima do ciclo"
             },
             "data_description": {
-              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor liga quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor desliga quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor liga quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor desliga quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
               "min_cycle_duration": "Tempo mínimo que o interruptor do aquecedor tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento de aquecimento (predefinição: 300 segundos)."
             }
           }
@@ -155,8 +155,8 @@
           "name": "[Informação básica] Nome da entidade do termóstato (predefinição: Dynamic Thermostat).",
           "target_sensor": "[Sensores] ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
           "heater": "[Dispositivos de controlo] ID da entidade do interruptor do ar condicionado, tem de ser um dispositivo comutável. Usado para arrefecimento quando a temperatura sobe acima do alvo.",
-          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor liga quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento ou ligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor desliga quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor liga quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento ou ligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor desliga quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
           "min_cycle_duration": "[Definições de temperatura] Tempo mínimo que o interruptor tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento."
         },
         "sections": {
@@ -170,8 +170,8 @@
               "keep_alive": "Intervalo de manutenção de atividade"
             },
             "data_description": {
-              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento para quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento começa quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento para quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento começa quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
               "min_cycle_duration": "Tempo mínimo que o interruptor de arrefecimento tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento de arrefecimento (predefinição: 300 segundos).",
               "keep_alive": "Tempo máximo entre atualizações para o sensor de temperatura alvo. Força a comutação periódica para garantir que o dispositivo de arrefecimento não se desliga inesperadamente (predefinição: 300 segundos)."
             }
@@ -231,8 +231,8 @@
               "min_cycle_duration": "Duração mínima do ciclo"
             },
             "data_description": {
-              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o aquecimento ou desativar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, as alterações ocorrem quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o arrefecimento ou desativar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, as alterações ocorrem quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o aquecimento ou desativar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, as alterações ocorrem quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o arrefecimento ou desativar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, as alterações ocorrem quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
               "heat_tolerance": "Tolerância específica do modo para operações de aquecimento. Substitui cold_tolerance no modo de aquecimento para um controlo mais fino. Quando definida, este valor determina quando o aquecimento é ativado em vez de usar cold_tolerance (predefinição: usa cold_tolerance se não for especificado).",
               "cool_tolerance": "Tolerância específica do modo para operações de arrefecimento. Substitui hot_tolerance no modo de arrefecimento para um controlo mais fino. Quando definida, este valor determina quando o arrefecimento é ativado em vez de usar hot_tolerance (predefinição: usa hot_tolerance se não for especificado).",
               "min_cycle_duration": "Tempo mínimo que o interruptor do sistema tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento (predefinição: 300 segundos)."
@@ -257,8 +257,8 @@
           "heater": "[Dispositivos de controlo] ID da entidade do interruptor da bomba de calor. Controla a unidade da bomba de calor tanto para aquecimento como para arrefecimento. É usado o mesmo interruptor independentemente do modo.",
           "target_sensor": "[Sensores] ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
           "heat_pump_cooling": "[Dispositivos de controlo] ID da entidade do sensor de estado de arrefecimento (sensor, binary_sensor ou input_boolean). Quando 'on', a bomba de calor opera em modo de arrefecimento. Quando 'off', opera em modo de aquecimento. Este sensor determina qual o modo que a bomba de calor utiliza. Pode ser um input_boolean manual para controlo ou uma entidade fornecida pelo seu sistema de bomba de calor.",
-          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecimento começa quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento começa quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+          "cold_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecimento começa quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+          "hot_tolerance": "[Definições de temperatura] Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento começa quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
           "min_cycle_duration": "[Definições de temperatura] Tempo mínimo que a bomba de calor tem de permanecer no seu estado atual antes de ser comutada. Fundamental para a proteção da bomba de calor, pois a comutação frequente pode danificar o compressor (predefinição: 300 segundos)."
         },
         "sections": {
@@ -273,8 +273,8 @@
               "min_cycle_duration": "Duração mínima do ciclo"
             },
             "data_description": {
-              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecimento começa quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento começa quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecimento começa quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de mudar a bomba de calor para o modo de arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento começa quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
               "heat_tolerance": "Tolerância específica do modo para operações de aquecimento. Substitui cold_tolerance no modo de aquecimento para um controlo mais fino. Quando definida, este valor determina quando o aquecimento é ativado em vez de usar cold_tolerance (predefinição: usa cold_tolerance se não for especificado).",
               "cool_tolerance": "Tolerância específica do modo para operações de arrefecimento. Substitui hot_tolerance no modo de arrefecimento para um controlo mais fino. Quando definida, este valor determina quando o arrefecimento é ativado em vez de usar hot_tolerance (predefinição: usa hot_tolerance se não for especificado).",
               "min_cycle_duration": "Tempo mínimo que a bomba de calor tem de permanecer no seu estado atual antes de ser comutada. Fundamental para a proteção da bomba de calor, pois a comutação frequente pode danificar o compressor (predefinição: 300 segundos)."
@@ -297,8 +297,8 @@
           "name": "Nome da entidade do termóstato (predefinição: Dynamic Thermostat).",
           "heater": "ID da entidade do interruptor do aquecedor principal, tem de ser um dispositivo comutável. Este será o aquecedor de primeiro estágio que opera a maior parte do tempo.",
           "target_sensor": "ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
-          "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento principal. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor principal liga quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-          "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o aquecedor desliga quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+          "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o aquecimento principal. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor principal liga quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+          "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o aquecedor desliga quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
           "min_cycle_duration": "Tempo mínimo que o aquecedor principal tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento."
         }
       },
@@ -355,8 +355,8 @@
         },
         "data_description": {
           "floor_sensor": "ID da entidade do sensor de temperatura do piso. Monitoriza a temperatura do piso para garantir um funcionamento seguro e proteger os materiais do pavimento de sobreaquecimento ou frio extremo.",
-          "max_floor_temp": "Temperatura máxima permitida do piso para proteção. O aquecimento de piso desliga-se quando esta temperatura é atingida, independentemente da temperatura ambiente, para evitar danos nos materiais do pavimento. (Predefinição: 28°C)",
-          "min_floor_temp": "Temperatura mínima do piso a manter. O aquecimento de piso é ativado quando a temperatura do piso desce abaixo deste valor, fornecendo proteção contra congelamento para o sistema de aquecimento de piso. (Predefinição: 5°C)",
+          "max_floor_temp": "Temperatura máxima permitida do piso para proteção. O aquecimento de piso desliga-se quando esta temperatura é atingida, independentemente da temperatura ambiente, para evitar danos nos materiais do pavimento. (Predefinição: 82°F)",
+          "min_floor_temp": "Temperatura mínima do piso a manter. O aquecimento de piso é ativado quando a temperatura do piso desce abaixo deste valor, fornecendo proteção contra congelamento para o sistema de aquecimento de piso. (Predefinição: 41°F)",
           "floor_tolerance": "Histerese aplicada a todos os limites de temperatura do piso (mínimo, máximo, conforto). Um limite ativa-se no seu valor e só é libertado depois de a temperatura do piso recuar esta quantidade, evitando ligar e desligar repetidamente. 0 mantém o comportamento anterior. (Predefinição: 0)",
           "comfort_floor_temp": "Continua a aquecer enquanto o piso estiver abaixo desta temperatura, mesmo depois de a divisão atingir a temperatura alvo. Deixe vazio para desativar. A temperatura máxima do piso prevalece sempre. Apenas no modo de aquecimento (não em aquecimento/arrefecimento nem bomba de calor).",
           "comfort_floor_max_air_overshoot": "Quanto a temperatura ambiente pode subir acima da temperatura alvo durante o aquecimento para conforto do piso. O aquecimento para o piso é retomado quando a temperatura ambiente desce abaixo desse limite pela tolerância de frio. (Predefinição: 1.0)"
@@ -466,7 +466,7 @@
           "fan_on_with_ac": "Ligue automaticamente a ventoinha quando o arrefecimento (AC) está ativo. Melhora a eficiência do arrefecimento e a circulação de ar durante os ciclos de arrefecimento.",
           "fan_on_with_heater": "Ligar automaticamente a ventoinha enquanto o aquecedor ou a bomba de calor está ativo (por exemplo, quando a ventoinha é a unidade de tratamento de ar). Quando desativado, a ventoinha só funciona no modo de ventoinha.",
           "fan_air_outside": "Ative a circulação de ar exterior quando a temperatura exterior é mais favorável do que a interior. Requer um sensor de temperatura exterior configurado para uma utilização inteligente do ar exterior.",
-          "fan_hot_tolerance": "Faixa de temperatura acima do alvo em que a ventoinha é usada em vez do AC. Por exemplo, com alvo 25°C, hot_tolerance 1°C e fan_hot_tolerance 0,5°C: a ventoinha é ativada a 26°C (alvo + hot_tolerance), o AC é ativado a 26,5°C (alvo + hot_tolerance + fan_hot_tolerance). Predefinição: 0,5°C.",
+          "fan_hot_tolerance": "Faixa de temperatura acima do alvo em que a ventoinha é usada em vez do AC. Por exemplo, com alvo 72°F, hot_tolerance 2°F e fan_hot_tolerance 1°F: a ventoinha é ativada a 74°F (alvo + hot_tolerance), o AC é ativado a 75°F (alvo + hot_tolerance + fan_hot_tolerance). Predefinição: 1°F.",
           "fan_hot_tolerance_toggle": "ID de entidade opcional para um input_boolean que ativa/desativa dinamicamente a funcionalidade fan_hot_tolerance. Quando desativado, o AC é usado imediatamente em vez de tentar primeiro a ventoinha. Quando não configurado, a funcionalidade fan_hot_tolerance está sempre ativada."
         }
       },
@@ -520,7 +520,7 @@
           "keep_alive": "Duração da manutenção de atividade para comutação periódica. Defina isto se o seu interruptor precisar de um sinal periódico para se manter 'ativo'. Por exemplo, alguns interruptores desligam-se automaticamente após um período de tempo.",
           "initial_hvac_mode": "Modo HVAC inicial ao iniciar o Home Assistant. Define o modo de funcionamento predefinido no arranque (aquecimento, arrefecimento, automático, desligado, etc.).",
           "precision": "Precisão da temperatura para visualização e controlo. Determina a precisão decimal dos valores de temperatura (0,1, 0,5, 1,0 graus).",
-          "target_temp_step": "Tamanho do incremento de temperatura para ajustes. Controla o quanto a temperatura alvo muda a cada ajuste (por exemplo, incrementos de 0,5°C ou 1°C).",
+          "target_temp_step": "Tamanho do incremento de temperatura para ajustes. Controla o quanto a temperatura alvo muda a cada ajuste (por exemplo, incrementos de 0,5°F ou 1°F).",
           "min_temp": "Definição de temperatura mínima permitida. Define o limite inferior da temperatura alvo para evitar um funcionamento inseguro ou ineficiente.",
           "max_temp": "Definição de temperatura máxima permitida. Define o limite superior da temperatura alvo para evitar um funcionamento inseguro ou ineficiente.",
           "target_temp": "Temperatura alvo inicial quando o termóstato é configurado pela primeira vez. Torna-se a temperatura predefinida quando nenhuma predefinição está ativa."
@@ -746,8 +746,8 @@
           "keep_alive": "Intervalo de manutenção de atividade"
         },
         "data_description": {
-          "cold_tolerance": "Diferença mínima de temperatura abaixo do alvo antes de ativar o aquecimento. Valores mais baixos tornam o aquecimento mais reativo (predefinição: 0,3°C).",
-          "hot_tolerance": "Diferença mínima de temperatura acima do alvo antes de ativar o arrefecimento. Valores mais baixos tornam o arrefecimento mais reativo (predefinição: 0,3°C).",
+          "cold_tolerance": "Diferença mínima de temperatura abaixo do alvo antes de ativar o aquecimento. Valores mais baixos tornam o aquecimento mais reativo (predefinição: 0,5°F).",
+          "hot_tolerance": "Diferença mínima de temperatura acima do alvo antes de ativar o arrefecimento. Valores mais baixos tornam o arrefecimento mais reativo (predefinição: 0,5°F).",
           "min_temp": "Definição de temperatura mínima permitida. Define o limite inferior para os ajustes da temperatura alvo.",
           "max_temp": "Definição de temperatura máxima permitida. Define o limite superior para os ajustes da temperatura alvo.",
           "target_temp": "Temperatura alvo predefinida quando nenhuma predefinição está ativa.",
@@ -777,8 +777,8 @@
               "heat_cool_mode": "Ative o modo aquecimento/arrefecimento com controlo de temperatura dupla. Quando ativado, permite a alternância automática entre aquecimento e arrefecimento para manter uma faixa de temperatura confortável.",
               "heat_tolerance": "Tolerância para operações de aquecimento. Substitui a definição antiga cold_tolerance especificamente para o modo de aquecimento. Quando definida, este valor é usado em vez de cold_tolerance para determinar quando o aquecimento é ativado (predefinição: usa cold_tolerance se não for especificado).",
               "cool_tolerance": "Tolerância para operações de arrefecimento. Substitui a definição antiga hot_tolerance especificamente para o modo de arrefecimento. Quando definida, este valor é usado em vez de hot_tolerance para determinar quando o arrefecimento é ativado (predefinição: usa hot_tolerance se não for especificado).",
-              "auto_outside_delta_boost": "Quando o modo AUTO está ativo e a diferença de temperatura interior/exterior atinge este limiar, o aquecimento ou arrefecimento de nível normal é tratado como urgente. Só está ativo quando um sensor exterior está configurado. Predefinição: 8°C / 14°F.",
-              "use_apparent_temp": "Quando ativado e um sensor de humidade está configurado, os modos AUTO e COOL autónomo decidem com base no índice de calor em vez da temperatura bruta. Acima de 27°C / 80°F, a humidade faz o ambiente parecer mais quente, pelo que o arrefecedor funciona de forma mais agressiva. A temperatura real do sensor continua a ser apresentada na interface."
+              "auto_outside_delta_boost": "Quando o modo AUTO está ativo e a diferença de temperatura interior/exterior atinge este limiar, o aquecimento ou arrefecimento de nível normal é tratado como urgente. Só está ativo quando um sensor exterior está configurado. Predefinição: 14°F.",
+              "use_apparent_temp": "Quando ativado e um sensor de humidade está configurado, os modos AUTO e COOL autónomo decidem com base no índice de calor em vez da temperatura bruta. Acima de 80°F, a humidade faz o ambiente parecer mais quente, pelo que o arrefecedor funciona de forma mais agressiva. A temperatura real do sensor continua a ser apresentada na interface."
             }
           }
         }
@@ -817,8 +817,8 @@
           "heater": "ID da entidade do interruptor do ar condicionado, tem de ser um dispositivo comutável. Usado para arrefecimento quando a temperatura sobe acima do alvo.",
           "sensor": "ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
           "target_sensor": "ID da entidade do sensor de temperatura que reflete a temperatura atual. O estado do sensor tem de ser temperatura.",
-          "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento para quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-          "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, o arrefecimento começa quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+          "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de desligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento para quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+          "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ligar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, o arrefecimento começa quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
           "heat_cool_mode": "Ative o modo aquecimento/arrefecimento. O aquecedor de primeiro estágio 'heater' passa a arrefecimento e o de segundo estágio 'heater_2' passa a aquecimento. Permite o controlo simultâneo de aquecimento e arrefecimento.",
           "min_cycle_duration": "Tempo mínimo que o interruptor de arrefecimento tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento de arrefecimento."
         },
@@ -832,8 +832,8 @@
               "min_cycle_duration": "Duração mínima do ciclo"
             },
             "data_description": {
-              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o aquecimento ou desativar o arrefecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, as alterações ocorrem quando o sensor atinge 24,5°C ou menos (predefinição: 0,3°C).",
-              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o arrefecimento ou desativar o aquecimento. Por exemplo, se o alvo for 25°C e a tolerância 0,5°C, as alterações ocorrem quando o sensor atinge 25,5°C ou mais (predefinição: 0,3°C).",
+              "cold_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o aquecimento ou desativar o arrefecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, as alterações ocorrem quando o sensor atinge 71°F ou menos (predefinição: 0,5°F).",
+              "hot_tolerance": "Diferença mínima de temperatura entre a leitura do sensor e o alvo antes de ativar o arrefecimento ou desativar o aquecimento. Por exemplo, se o alvo for 72°F e a tolerância 1°F, as alterações ocorrem quando o sensor atinge 73°F ou mais (predefinição: 0,5°F).",
               "min_cycle_duration": "Tempo mínimo que o interruptor do sistema tem de permanecer no seu estado atual antes de ser comutado. Evita ciclos rápidos de ligar/desligar e protege o equipamento (predefinição: 300 segundos)."
             }
           }
@@ -866,8 +866,8 @@
         },
         "data_description": {
           "floor_sensor": "ID da entidade do sensor de temperatura do piso. Monitoriza a temperatura do piso para segurança e controlo.",
-          "max_floor_temp": "Temperatura máxima permitida do piso para proteção. Evita danos nos materiais do pavimento. (Predefinição: 28°C)",
-          "min_floor_temp": "Temperatura mínima do piso a manter. Fornece proteção contra congelamento para o sistema de aquecimento de piso. (Predefinição: 5°C)",
+          "max_floor_temp": "Temperatura máxima permitida do piso para proteção. Evita danos nos materiais do pavimento. (Predefinição: 82°F)",
+          "min_floor_temp": "Temperatura mínima do piso a manter. Fornece proteção contra congelamento para o sistema de aquecimento de piso. (Predefinição: 41°F)",
           "floor_tolerance": "Histerese aplicada a todos os limites de temperatura do piso (mínimo, máximo, conforto). Um limite ativa-se no seu valor e só é libertado depois de a temperatura do piso recuar esta quantidade, evitando ligar e desligar repetidamente. 0 mantém o comportamento anterior. (Predefinição: 0)",
           "comfort_floor_temp": "Continua a aquecer enquanto o piso estiver abaixo desta temperatura, mesmo depois de a divisão atingir a temperatura alvo. Deixe vazio para desativar. A temperatura máxima do piso prevalece sempre. Apenas no modo de aquecimento (não em aquecimento/arrefecimento nem bomba de calor).",
           "comfort_floor_max_air_overshoot": "Quanto a temperatura ambiente pode subir acima da temperatura alvo durante o aquecimento para conforto do piso. O aquecimento para o piso é retomado quando a temperatura ambiente desce abaixo desse limite pela tolerância de frio. (Predefinição: 1.0)"
@@ -891,7 +891,7 @@
           "fan_on_with_ac": "Ligue automaticamente a ventoinha quando o arrefecimento (AC) está ativo. Melhora a eficiência do arrefecimento.",
           "fan_on_with_heater": "Ligar automaticamente a ventoinha enquanto o aquecedor ou a bomba de calor está ativo (por exemplo, quando a ventoinha é a unidade de tratamento de ar). Quando desativado, a ventoinha só funciona no modo de ventoinha.",
           "fan_air_outside": "Ative a circulação de ar exterior quando a temperatura exterior é mais favorável do que a interior.",
-          "fan_hot_tolerance": "Faixa de temperatura acima do alvo em que a ventoinha é usada em vez do AC. Predefinição: 0,5°C.",
+          "fan_hot_tolerance": "Faixa de temperatura acima do alvo em que a ventoinha é usada em vez do AC. Predefinição: 1°F.",
           "fan_hot_tolerance_toggle": "ID de entidade opcional para um input_boolean que ativa/desativa a funcionalidade fan_hot_tolerance."
         }
       },

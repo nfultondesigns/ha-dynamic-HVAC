@@ -81,6 +81,8 @@ from .const import (
     SystemType,
 )
 from .schema_utils import (
+    default_temperature,
+    default_tolerance,
     get_boolean_selector,
     get_entity_selector,
     get_multi_select_selector,
@@ -252,8 +254,12 @@ def get_tolerance_fields(
     schema_dict = {}
 
     # Common tolerance fields (present in all system types)
-    cold_tol_value = defaults.get(CONF_COLD_TOLERANCE, DEFAULT_TOLERANCE)
-    hot_tol_value = defaults.get(CONF_HOT_TOLERANCE, DEFAULT_TOLERANCE)
+    cold_tol_value = defaults.get(
+        CONF_COLD_TOLERANCE, default_tolerance(hass, DEFAULT_TOLERANCE)
+    )
+    hot_tol_value = defaults.get(
+        CONF_HOT_TOLERANCE, default_tolerance(hass, DEFAULT_TOLERANCE)
+    )
 
     schema_dict[vol.Optional(CONF_COLD_TOLERANCE, default=cold_tol_value)] = (
         get_tolerance_selector(hass=hass, min_value=0, max_value=10, step=0.05)
@@ -662,10 +668,14 @@ def get_floor_heating_schema(hass=None, defaults: dict[str, Any] | None = None):
                 CONF_FLOOR_SENSOR, default=defaults.get(CONF_FLOOR_SENSOR)
             ): get_entity_selector(SENSOR_DOMAIN),
             vol.Optional(
-                CONF_MAX_FLOOR_TEMP, default=defaults.get(CONF_MAX_FLOOR_TEMP, 28)
+                CONF_MAX_FLOOR_TEMP,
+                default=defaults.get(
+                    CONF_MAX_FLOOR_TEMP, default_temperature(hass, 28)
+                ),
             ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
             vol.Optional(
-                CONF_MIN_FLOOR_TEMP, default=defaults.get(CONF_MIN_FLOOR_TEMP, 5)
+                CONF_MIN_FLOOR_TEMP,
+                default=defaults.get(CONF_MIN_FLOOR_TEMP, default_temperature(hass, 5)),
             ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
             vol.Optional(
                 CONF_FLOOR_TOLERANCE, default=defaults.get(CONF_FLOOR_TOLERANCE, 0)
@@ -679,7 +689,7 @@ def get_floor_heating_schema(hass=None, defaults: dict[str, Any] | None = None):
                 CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
                 default=defaults.get(
                     CONF_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
-                    DEFAULT_COMFORT_FLOOR_MAX_AIR_OVERSHOOT,
+                    default_tolerance(hass, DEFAULT_COMFORT_FLOOR_MAX_AIR_OVERSHOOT),
                 ),
             ): get_tolerance_selector(hass=hass, min_value=0, max_value=5, step=0.1),
         }
@@ -910,13 +920,17 @@ def get_core_schema(
     schema_dict[
         vol.Optional(
             CONF_COLD_TOLERANCE,
-            default=defaults.get(CONF_COLD_TOLERANCE, DEFAULT_TOLERANCE),
+            default=defaults.get(
+                CONF_COLD_TOLERANCE, default_tolerance(hass, DEFAULT_TOLERANCE)
+            ),
         )
     ] = get_tolerance_selector(hass=hass, min_value=0, max_value=10, step=0.05)
     schema_dict[
         vol.Optional(
             CONF_HOT_TOLERANCE,
-            default=defaults.get(CONF_HOT_TOLERANCE, DEFAULT_TOLERANCE),
+            default=defaults.get(
+                CONF_HOT_TOLERANCE, default_tolerance(hass, DEFAULT_TOLERANCE)
+            ),
         )
     ] = get_tolerance_selector(hass=hass, min_value=0, max_value=10, step=0.05)
     # Convert seconds to duration dict format for DurationSelector
@@ -1028,7 +1042,9 @@ def get_fan_schema(hass=None, defaults: dict[str, Any] | None = None):
             ): get_boolean_selector(),
             vol.Optional(
                 CONF_FAN_HOT_TOLERANCE,
-                default=defaults.get(CONF_FAN_HOT_TOLERANCE, 0.5),
+                default=defaults.get(
+                    CONF_FAN_HOT_TOLERANCE, default_tolerance(hass, 0.5)
+                ),
             ): get_tolerance_selector(
                 hass=hass, min_value=0.1, max_value=10.0, step=0.05
             ),
@@ -1096,32 +1112,32 @@ def get_advanced_settings_schema(hass=None):
     """Get advanced settings configuration schema."""
     return vol.Schema(
         {
-            vol.Optional(CONF_MIN_TEMP, default=7): get_temperature_selector(
-                hass=hass, min_value=5, max_value=35
-            ),
-            vol.Optional(CONF_MAX_TEMP, default=35): get_temperature_selector(
-                hass=hass, min_value=5, max_value=50
-            ),
-            vol.Optional(CONF_TARGET_TEMP, default=20): get_temperature_selector(
-                hass=hass, min_value=5, max_value=35
-            ),
-            vol.Optional(CONF_TARGET_TEMP_HIGH, default=26): get_temperature_selector(
-                hass=hass, min_value=5, max_value=35
-            ),
-            vol.Optional(CONF_TARGET_TEMP_LOW, default=21): get_temperature_selector(
-                hass=hass, min_value=5, max_value=35
-            ),
             vol.Optional(
-                CONF_COLD_TOLERANCE, default=DEFAULT_TOLERANCE
+                CONF_MIN_TEMP, default=default_temperature(hass, 7)
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
+            vol.Optional(
+                CONF_MAX_TEMP, default=default_temperature(hass, 35)
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=50),
+            vol.Optional(
+                CONF_TARGET_TEMP, default=default_temperature(hass, 20)
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
+            vol.Optional(
+                CONF_TARGET_TEMP_HIGH, default=default_temperature(hass, 26)
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
+            vol.Optional(
+                CONF_TARGET_TEMP_LOW, default=default_temperature(hass, 21)
+            ): get_temperature_selector(hass=hass, min_value=5, max_value=35),
+            vol.Optional(
+                CONF_COLD_TOLERANCE, default=default_tolerance(hass, DEFAULT_TOLERANCE)
             ): get_tolerance_selector(hass=hass, min_value=0, max_value=10, step=0.05),
             vol.Optional(
-                CONF_HOT_TOLERANCE, default=DEFAULT_TOLERANCE
+                CONF_HOT_TOLERANCE, default=default_tolerance(hass, DEFAULT_TOLERANCE)
             ): get_tolerance_selector(hass=hass, min_value=0, max_value=10, step=0.05),
             vol.Optional(
-                CONF_HEAT_TOLERANCE, default=DEFAULT_TOLERANCE
+                CONF_HEAT_TOLERANCE, default=default_tolerance(hass, DEFAULT_TOLERANCE)
             ): get_tolerance_selector(hass=hass, min_value=0, max_value=5.0, step=0.05),
             vol.Optional(
-                CONF_COOL_TOLERANCE, default=DEFAULT_TOLERANCE
+                CONF_COOL_TOLERANCE, default=default_tolerance(hass, DEFAULT_TOLERANCE)
             ): get_tolerance_selector(hass=hass, min_value=0, max_value=5.0, step=0.05),
             # Convert seconds to duration dict format for DurationSelector
             vol.Optional(

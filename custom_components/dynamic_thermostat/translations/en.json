@@ -80,8 +80,8 @@
                     "target_sensor": "[Sensors] Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
                     "heater": "[Control Devices] Entity ID for heater switch, must be a toggle device. Becomes air conditioning switch when AC mode is enabled.",
                     "heat_cool_mode": "[Control Settings] Enable heat/cool mode with dual temperature control. When enabled, allows automatic switching between heating and cooling to maintain a comfortable temperature range.",
-                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 25°C and tolerance is 0.5°C, heater starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning off heating or turning on cooling. For example, if target is 25°C and tolerance is 0.5°C, heater stops when sensor reaches 25.5°C or above (default: 0.3°C).",
+                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 72°F and tolerance is 1°F, heater starts when sensor reaches 71°F or below (default: 0.5°F).",
+                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning off heating or turning on cooling. For example, if target is 72°F and tolerance is 1°F, heater stops when sensor reaches 73°F or above (default: 0.5°F).",
                     "min_cycle_duration": "[Temperature Settings] Minimum time the switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects equipment."
                 },
                 "sections": {
@@ -94,8 +94,8 @@
                             "min_cycle_duration": "Minimum cycle duration"
                         },
                         "data_description": {
-                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 25°C and tolerance is 0.5°C, heater starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning off heating. For example, if target is 25°C and tolerance is 0.5°C, heater stops when sensor reaches 25.5°C or above (default: 0.3°C).",
+                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 72°F and tolerance is 1°F, heater starts when sensor reaches 71°F or below (default: 0.5°F).",
+                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning off heating. For example, if target is 72°F and tolerance is 1°F, heater stops when sensor reaches 73°F or above (default: 0.5°F).",
                             "min_cycle_duration": "Minimum time the heater switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects heating equipment (default: 300 seconds)."
                         }
                     }
@@ -116,8 +116,8 @@
                     "name": "[Basic Information] Name of the thermostat entity (default: Dynamic Thermostat).",
                     "target_sensor": "[Sensors] Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
                     "heater": "[Control Devices] Entity ID for air conditioning switch, must be a toggle device. Used for cooling when temperature rises above target.",
-                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 25°C and tolerance is 0.5°C, heater starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning off heating or turning on cooling. For example, if target is 25°C and tolerance is 0.5°C, heater stops when sensor reaches 25.5°C or above (default: 0.3°C).",
+                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning on heating. For example, if target is 72°F and tolerance is 1°F, heater starts when sensor reaches 71°F or below (default: 0.5°F).",
+                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before turning off heating or turning on cooling. For example, if target is 72°F and tolerance is 1°F, heater stops when sensor reaches 73°F or above (default: 0.5°F).",
                     "min_cycle_duration": "[Temperature Settings] Minimum time the switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects equipment."
                 },
                 "sections": {
@@ -131,8 +131,8 @@
                             "keep_alive": "Keep alive interval"
                         },
                         "data_description": {
-                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning off cooling. For example, if target is 25°C and tolerance is 0.5°C, cooling stops when sensor reaches 24.5°C or below (default: 0.3°C).",
-                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning on cooling. For example, if target is 25°C and tolerance is 0.5°C, cooling starts when sensor reaches 25.5°C or above (default: 0.3°C).",
+                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning off cooling. For example, if target is 72°F and tolerance is 1°F, cooling stops when sensor reaches 71°F or below (default: 0.5°F).",
+                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning on cooling. For example, if target is 72°F and tolerance is 1°F, cooling starts when sensor reaches 73°F or above (default: 0.5°F).",
                             "min_cycle_duration": "Minimum time the cooling switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects cooling equipment (default: 300 seconds).",
                             "keep_alive": "Maximum time between updates for the target temperature sensor. Forces periodic switching to ensure the cooling device doesn't turn off unexpectedly (default: 300 seconds)."
                         }
@@ -147,14 +147,14 @@
                     "configure_humidity": "Configure humidity control",
                     "configure_openings": "Configure window/door sensors",
                     "configure_presets": "Configure temperature presets",
-                    "configure_floor_heating": "Configure floor heating protection"
+                    "configure_floor_heating": "Floor heating (only for heat built into the floor)"
                 },
                 "data_description": {
                     "configure_fan": "Enable configuration of fan settings. This allows you to set up a separate fan entity that can run independently for air circulation.",
                     "configure_humidity": "Enable configuration of humidity monitoring and control. This allows you to set up humidity sensors and dry mode operation.",
                     "configure_openings": "Enable configuration of window and door sensors so the thermostat can pause operation when openings are detected.",
                     "configure_presets": "Enable configuration of temperature presets like Away, Comfort, and Eco for quick mode changes.",
-                    "configure_floor_heating": "Enable configuration of floor temperature protection. When enabled you can set a floor sensor and max/min limits to protect your flooring."
+                    "configure_floor_heating": "Only for radiant heat built into the floor, with its own floor temperature sensor. Leave this off to skip it. When it's on, you can stop the heat before the floor gets hot enough to damage it, and keep the floor from getting too cold."
                 }
             },
             "heater_cooler": {
@@ -192,8 +192,8 @@
                             "min_cycle_duration": "Minimum cycle duration"
                         },
                         "data_description": {
-                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before activating heating or deactivating cooling. For example, if target is 25°C and tolerance is 0.5°C, changes occur when sensor reaches 24.5°C or below (default: 0.3°C).",
-                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before activating cooling or deactivating heating. For example, if target is 25°C and tolerance is 0.5°C, changes occur when sensor reaches 25.5°C or above (default: 0.3°C).",
+                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before activating heating or deactivating cooling. For example, if target is 72°F and tolerance is 1°F, changes occur when sensor reaches 71°F or below (default: 0.5°F).",
+                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before activating cooling or deactivating heating. For example, if target is 72°F and tolerance is 1°F, changes occur when sensor reaches 73°F or above (default: 0.5°F).",
                             "heat_tolerance": "Mode-specific tolerance for heating operations. Overrides cold_tolerance when in heating mode for finer control. When set, this value determines when heating activates instead of using cold_tolerance (default: uses cold_tolerance if not specified).",
                             "cool_tolerance": "Mode-specific tolerance for cooling operations. Overrides hot_tolerance when in cooling mode for finer control. When set, this value determines when cooling activates instead of using hot_tolerance (default: uses hot_tolerance if not specified).",
                             "min_cycle_duration": "Minimum time the system switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects equipment (default: 300 seconds)."
@@ -218,8 +218,8 @@
                     "heater": "[Control Devices] Entity ID for heat pump switch. Controls the heat pump unit for both heating and cooling. The same switch is used regardless of mode.",
                     "target_sensor": "[Sensors] Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
                     "heat_pump_cooling": "[Control Devices] Entity ID for cooling state sensor (sensor, binary_sensor, or input_boolean). When 'on', the heat pump operates in cooling mode. When 'off', it operates in heating mode. This sensor determines which mode the heat pump uses. Can be a manual input_boolean for control or an entity provided by your heat pump system.",
-                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before switching heat pump to heating mode. For example, if target is 25°C and tolerance is 0.5°C, heating starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before switching heat pump to cooling mode. For example, if target is 25°C and tolerance is 0.5°C, cooling starts when sensor reaches 25.5°C or above (default: 0.3°C).",
+                    "cold_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before switching heat pump to heating mode. For example, if target is 72°F and tolerance is 1°F, heating starts when sensor reaches 71°F or below (default: 0.5°F).",
+                    "hot_tolerance": "[Temperature Settings] Minimum temperature difference between sensor reading and target before switching heat pump to cooling mode. For example, if target is 72°F and tolerance is 1°F, cooling starts when sensor reaches 73°F or above (default: 0.5°F).",
                     "min_cycle_duration": "[Temperature Settings] Minimum time the heat pump must stay in its current state before being switched. Critical for heat pump protection as frequent switching can damage the compressor (default: 300 seconds)."
                 },
                 "sections": {
@@ -234,8 +234,8 @@
                             "min_cycle_duration": "Minimum cycle duration"
                         },
                         "data_description": {
-                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before switching heat pump to heating mode. For example, if target is 25°C and tolerance is 0.5°C, heating starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before switching heat pump to cooling mode. For example, if target is 25°C and tolerance is 0.5°C, cooling starts when sensor reaches 25.5°C or above (default: 0.3°C).",
+                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before switching heat pump to heating mode. For example, if target is 72°F and tolerance is 1°F, heating starts when sensor reaches 71°F or below (default: 0.5°F).",
+                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before switching heat pump to cooling mode. For example, if target is 72°F and tolerance is 1°F, cooling starts when sensor reaches 73°F or above (default: 0.5°F).",
                             "heat_tolerance": "Mode-specific tolerance for heating operations. Overrides cold_tolerance when in heating mode for finer control. When set, this value determines when heating activates instead of using cold_tolerance (default: uses cold_tolerance if not specified).",
                             "cool_tolerance": "Mode-specific tolerance for cooling operations. Overrides hot_tolerance when in cooling mode for finer control. When set, this value determines when cooling activates instead of using hot_tolerance (default: uses hot_tolerance if not specified).",
                             "min_cycle_duration": "Minimum time the heat pump must stay in its current state before being switched. Critical for heat pump protection as frequent switching can damage the compressor (default: 300 seconds)."
@@ -258,8 +258,8 @@
                     "name": "Name of the thermostat entity (default: Dynamic Thermostat).",
                     "heater": "Entity ID for primary heater switch, must be a toggle device. This will be the first stage heater that operates most of the time.",
                     "target_sensor": "Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
-                    "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning on primary heating. For example, if target is 25°C and tolerance is 0.5°C, primary heater starts when sensor reaches 24.5°C or below (default: 0.3°C).",
-                    "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning off heating. For example, if target is 25°C and tolerance is 0.5°C, heater stops when sensor reaches 25.5°C or above (default: 0.3°C).",
+                    "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning on primary heating. For example, if target is 72°F and tolerance is 1°F, primary heater starts when sensor reaches 71°F or below (default: 0.5°F).",
+                    "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning off heating. For example, if target is 72°F and tolerance is 1°F, heater stops when sensor reaches 73°F or above (default: 0.5°F).",
                     "min_cycle_duration": "Minimum time the primary heater must stay in its current state before being switched. Prevents rapid on/off cycling and protects equipment."
                 }
             },
@@ -304,8 +304,8 @@
                 }
             },
             "floor_config": {
-                "title": "Floor Temperature Protection",
-                "description": "Configure floor temperature monitoring and limits.",
+                "title": "Floor heating (heat built into the floor)",
+                "description": "Only needed if you have radiant heat built into the floor with a temperature sensor in the floor. Maximum floor temperature: heating stops when the floor reaches it, even if the room is still cold, so the flooring isn't damaged. Minimum floor temperature: heating comes on when the floor drops below it, even if the room is warm enough.",
                 "data": {
                     "floor_sensor": "Floor temperature sensor",
                     "max_floor_temp": "Maximum floor temperature",
@@ -316,8 +316,8 @@
                 },
                 "data_description": {
                     "floor_sensor": "Entity ID for floor temperature sensor. Monitors floor temperature to ensure safe operation and protect flooring materials from overheating or extreme cold.",
-                    "max_floor_temp": "Maximum allowed floor temperature for protection. Floor heating will turn off when this temperature is reached, regardless of room temperature, to prevent damage to flooring materials. (Default: 28°C)",
-                    "min_floor_temp": "Minimum floor temperature to maintain. Floor heating will activate when floor temperature drops below this value, providing freeze protection for the floor heating system. (Default: 5°C)",
+                    "max_floor_temp": "Maximum allowed floor temperature for protection. Floor heating will turn off when this temperature is reached, regardless of room temperature, to prevent damage to flooring materials. (Default: 82°F)",
+                    "min_floor_temp": "Minimum floor temperature to maintain. Floor heating will activate when floor temperature drops below this value, providing freeze protection for the floor heating system. (Default: 41°F)",
                     "floor_tolerance": "Hysteresis for every floor threshold (min, max, comfort). A limit engages at its threshold and releases only after the floor moves this far back, preventing rapid on/off cycling. 0 keeps the legacy behaviour. (Default: 0)",
                     "comfort_floor_temp": "Keep heating while the floor is below this temperature, even after the room target is reached. Leave empty to disable. The max floor temperature always wins. Heat mode only (not heat/cool or heat pump).",
                     "comfort_floor_max_air_overshoot": "How far the room may rise above its target while heating for floor comfort. Heating for the floor resumes once the room has dropped below that limit by the cold tolerance. (Default: 1.0)"
@@ -427,7 +427,7 @@
                     "fan_on_with_ac": "Automatically turn on fan when cooling (AC) is active. Improves cooling efficiency and air circulation during cooling cycles.",
                     "fan_on_with_heater": "Automatically run the fan while the heater or heat pump is active (e.g. when the fan is the unit's air handler). When off, the fan only runs in fan mode.",
                     "fan_air_outside": "Enable outside air circulation when outside temperature is more favorable than inside temperature. Requires outside temperature sensor to be configured for intelligent outside air usage.",
-                    "fan_hot_tolerance": "Temperature range above target where fan is used instead of AC. For example, with target 25°C, hot_tolerance 1°C, and fan_hot_tolerance 0.5°C: fan activates at 26°C (target + hot_tolerance), AC activates at 26.5°C (target + hot_tolerance + fan_hot_tolerance). Default: 0.5°C.",
+                    "fan_hot_tolerance": "Temperature range above target where fan is used instead of AC. For example, with target 72°F, hot_tolerance 2°F, and fan_hot_tolerance 1°F: fan activates at 74°F (target + hot_tolerance), AC activates at 75°F (target + hot_tolerance + fan_hot_tolerance). Default: 1°F.",
                     "fan_hot_tolerance_toggle": "Optional entity ID for input_boolean to dynamically enable/disable the fan_hot_tolerance feature. When off, AC is used immediately instead of trying fan first. When not configured, the fan_hot_tolerance feature is always enabled."
                 }
             },
@@ -481,7 +481,7 @@
                     "keep_alive": "Keep alive duration for periodic switching. Set this if your switch needs a heartbeat to keep it 'alive'. For example, some switches turn off automatically after a period of time.",
                     "initial_hvac_mode": "Initial HVAC mode when starting Home Assistant. Sets the default operation mode on startup (heat, cool, auto, off, etc.).",
                     "precision": "Temperature precision for display and control. Determines the decimal precision for temperature values (0.1, 0.5, 1.0 degrees).",
-                    "target_temp_step": "Temperature step size for adjustments. Controls how much the target temperature changes with each adjustment (e.g., 0.5°C or 1°C steps).",
+                    "target_temp_step": "Temperature step size for adjustments. Controls how much the target temperature changes with each adjustment (e.g., 0.5°F or 1°F steps).",
                     "min_temp": "Minimum allowed temperature setting. Sets the lower bound for target temperature to prevent unsafe or inefficient operation.",
                     "max_temp": "Maximum allowed temperature setting. Sets the upper bound for target temperature to prevent unsafe or inefficient operation.",
                     "target_temp": "Initial target temperature when the thermostat is first configured. This becomes the default temperature when no preset is active."
@@ -707,8 +707,8 @@
                     "keep_alive": "Keep alive interval"
                 },
                 "data_description": {
-                    "cold_tolerance": "Minimum temperature difference below target before activating heating. Lower values make heating more responsive (default: 0.3°C).",
-                    "hot_tolerance": "Minimum temperature difference above target before activating cooling. Lower values make cooling more responsive (default: 0.3°C).",
+                    "cold_tolerance": "Minimum temperature difference below target before activating heating. Lower values make heating more responsive (default: 0.5°F).",
+                    "hot_tolerance": "Minimum temperature difference above target before activating cooling. Lower values make cooling more responsive (default: 0.5°F).",
                     "min_temp": "Minimum allowed temperature setting. Sets the lower bound for target temperature adjustments.",
                     "max_temp": "Maximum allowed temperature setting. Sets the upper bound for target temperature adjustments.",
                     "target_temp": "Default target temperature when no preset is active.",
@@ -738,8 +738,8 @@
                             "heat_cool_mode": "Enable heat/cool mode with dual temperature control. When enabled, allows automatic switching between heating and cooling to maintain a comfortable temperature range.",
                             "heat_tolerance": "Tolerance for heating operations. Overrides the legacy cold_tolerance setting specifically for heating mode. When set, this value is used instead of cold_tolerance to determine when heating activates (default: uses cold_tolerance if not specified).",
                             "cool_tolerance": "Tolerance for cooling operations. Overrides the legacy hot_tolerance setting specifically for cooling mode. When set, this value is used instead of hot_tolerance to determine when cooling activates (default: uses hot_tolerance if not specified).",
-                            "auto_outside_delta_boost": "When AUTO mode is on and the inside/outside temperature difference meets this threshold, normal-tier heating or cooling is treated as urgent. Only active when an outside sensor is configured. Default: 8°C / 14°F.",
-                            "use_apparent_temp": "When enabled and a humidity sensor is configured, AUTO and standalone COOL decide based on the heat index instead of raw temperature. Above 27°C / 80°F humidity makes the room feel hotter, so the cooler runs more aggressively. The actual sensor temperature continues to be shown in the UI."
+                            "auto_outside_delta_boost": "When AUTO mode is on and the inside/outside temperature difference meets this threshold, normal-tier heating or cooling is treated as urgent. Only active when an outside sensor is configured. Default: 14°F.",
+                            "use_apparent_temp": "When enabled and a humidity sensor is configured, AUTO and standalone COOL decide based on the heat index instead of raw temperature. Above 80°F humidity makes the room feel hotter, so the cooler runs more aggressively. The actual sensor temperature continues to be shown in the UI."
                         }
                     }
                 }
@@ -752,14 +752,14 @@
                     "configure_humidity": "Configure humidity control",
                     "configure_openings": "Configure window/door sensors",
                     "configure_presets": "Configure temperature presets",
-                    "configure_floor_heating": "Configure floor heating protection"
+                    "configure_floor_heating": "Floor heating (only for heat built into the floor)"
                 },
                 "data_description": {
                     "configure_fan": "Enable configuration of fan settings. This allows you to set up a separate fan entity that can run independently for air circulation.",
                     "configure_humidity": "Enable configuration of humidity monitoring and control. This allows you to set up humidity sensors and dry mode operation.",
                     "configure_openings": "Enable configuration of window and door sensors so the thermostat can pause operation when openings are detected.",
                     "configure_presets": "Enable configuration of temperature presets like Away, Comfort, and Eco for quick mode changes.",
-                    "configure_floor_heating": "Enable configuration of floor temperature protection. When enabled you can set a floor sensor and max/min limits to protect your flooring."
+                    "configure_floor_heating": "Only for radiant heat built into the floor, with its own floor temperature sensor. Leave this off to skip it. When it's on, you can stop the heat before the floor gets hot enough to damage it, and keep the floor from getting too cold."
                 }
             },
             "basic": {
@@ -778,8 +778,8 @@
                     "heater": "Entity ID for air conditioning switch, must be a toggle device. Used for cooling when temperature rises above target.",
                     "sensor": "Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
                     "target_sensor": "Entity ID for temperature sensor that reflects the current temperature. The sensor state must be temperature.",
-                    "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning off cooling. For example, if target is 25°C and tolerance is 0.5°C, cooling stops when sensor reaches 24.5°C or below (default: 0.3°C).",
-                    "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning on cooling. For example, if target is 25°C and tolerance is 0.5°C, cooling starts when sensor reaches 25.5°C or above (default: 0.3°C).",
+                    "cold_tolerance": "Minimum temperature difference between sensor reading and target before turning off cooling. For example, if target is 72°F and tolerance is 1°F, cooling stops when sensor reaches 71°F or below (default: 0.5°F).",
+                    "hot_tolerance": "Minimum temperature difference between sensor reading and target before turning on cooling. For example, if target is 72°F and tolerance is 1°F, cooling starts when sensor reaches 73°F or above (default: 0.5°F).",
                     "heat_cool_mode": "Enable heat/cool mode. The first stage heater 'heater' becomes cooling and the second stage 'heater_2' becomes heating. Allows simultaneous heating and cooling control.",
                     "min_cycle_duration": "Minimum time the cooling switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects cooling equipment."
                 },
@@ -793,8 +793,8 @@
                             "min_cycle_duration": "Minimum cycle duration"
                         },
                         "data_description": {
-                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before activating heating or deactivating cooling. For example, if target is 25°C and tolerance is 0.5°C, changes occur when sensor reaches 24.5°C or below (default: 0.3°C).",
-                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before activating cooling or deactivating heating. For example, if target is 25°C and tolerance is 0.5°C, changes occur when sensor reaches 25.5°C or above (default: 0.3°C).",
+                            "cold_tolerance": "Minimum temperature difference between sensor reading and target before activating heating or deactivating cooling. For example, if target is 72°F and tolerance is 1°F, changes occur when sensor reaches 71°F or below (default: 0.5°F).",
+                            "hot_tolerance": "Minimum temperature difference between sensor reading and target before activating cooling or deactivating heating. For example, if target is 72°F and tolerance is 1°F, changes occur when sensor reaches 73°F or above (default: 0.5°F).",
                             "min_cycle_duration": "Minimum time the system switch must stay in its current state before being switched. Prevents rapid on/off cycling and protects equipment (default: 300 seconds)."
                         }
                     }
@@ -815,8 +815,8 @@
                 }
             },
             "floor_options": {
-                "title": "Floor Heating Options",
-                "description": "Modify floor heating settings.",
+                "title": "Floor heating (heat built into the floor)",
+                "description": "Only needed if you have radiant heat built into the floor with a temperature sensor in the floor.",
                 "data": {
                     "floor_sensor": "Floor temperature sensor",
                     "max_floor_temp": "Maximum floor temperature",
@@ -827,8 +827,8 @@
                 },
                 "data_description": {
                     "floor_sensor": "Entity ID for floor temperature sensor. Monitors floor temperature for safety and control.",
-                    "max_floor_temp": "Maximum allowed floor temperature for protection. Prevents damage to flooring materials. (Default: 28°C)",
-                    "min_floor_temp": "Minimum floor temperature to maintain. Provides freeze protection for the floor heating system. (Default: 5°C)",
+                    "max_floor_temp": "Maximum allowed floor temperature for protection. Prevents damage to flooring materials. (Default: 82°F)",
+                    "min_floor_temp": "Minimum floor temperature to maintain. Provides freeze protection for the floor heating system. (Default: 41°F)",
                     "floor_tolerance": "Hysteresis for every floor threshold (min, max, comfort). A limit engages at its threshold and releases only after the floor moves this far back, preventing rapid on/off cycling. 0 keeps the legacy behaviour. (Default: 0)",
                     "comfort_floor_temp": "Keep heating while the floor is below this temperature, even after the room target is reached. Leave empty to disable. The max floor temperature always wins. Heat mode only (not heat/cool or heat pump).",
                     "comfort_floor_max_air_overshoot": "How far the room may rise above its target while heating for floor comfort. Heating for the floor resumes once the room has dropped below that limit by the cold tolerance. (Default: 1.0)"
@@ -852,7 +852,7 @@
                     "fan_on_with_ac": "Automatically turn on fan when cooling (AC) is active. Improves cooling efficiency.",
                     "fan_on_with_heater": "Automatically run the fan while the heater or heat pump is active. When off, the fan only runs in fan mode.",
                     "fan_air_outside": "Enable outside air circulation when outside temperature is more favorable than inside temperature.",
-                    "fan_hot_tolerance": "Temperature range above target where fan is used instead of AC. Default: 0.5°C.",
+                    "fan_hot_tolerance": "Temperature range above target where fan is used instead of AC. Default: 1°F.",
                     "fan_hot_tolerance_toggle": "Optional entity ID for input_boolean to toggle the fan_hot_tolerance feature on/off."
                 }
             },
