@@ -1,6 +1,9 @@
 {
   "domain": "dynamic_thermostat",
   "name": "Dynamic Thermostat",
+  "categories": [
+    "climate.thermostats_heating"
+  ],
   "codeowners": [
     "@nfultondesigns"
   ],
